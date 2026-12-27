@@ -1,0 +1,3163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="가블리트" />
+  <meta name="theme-color" content="#6EBCE8" id="metaThemeColor" />
+  <title>가블리트 가블러즈 (지브리 에디션)</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #4A3728;
+      --paper: #FFFDF7;
+      --paper-warm: #FAF3E6;
+      --wood-light: #E2AC70;
+      --wood-mid: #C4884E;
+      --wood-dark: #8C592B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background: #6EBCE8;
+      touch-action: manipulation;
+    }
+
+    .font-title {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+
+    /* ==================== TIME-OF-DAY GHIBLI BACKGROUNDS ==================== */
+    .ghibli-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      transition: background 1.2s ease;
+    }
+    .ghibli-bg.theme-morning {
+      background: linear-gradient(180deg, #98C5E8 0%, #C9E2EC 34%, #FBE6D4 60%, #CBE3B4 76%, #8BC479 90%, #6AA85C 100%);
+    }
+    .ghibli-bg.theme-day {
+      background: linear-gradient(180deg, #6EBCE8 0%, #9AD4F2 36%, #CBEAF7 58%, #B4DF86 72%, #7CC059 88%, #5CA142 100%);
+    }
+    .ghibli-bg.theme-sunset {
+      background: linear-gradient(180deg, #5C528A 0%, #A96B7F 28%, #E99B6B 54%, #F6CB87 70%, #8E9E56 86%, #61783A 100%);
+    }
+    .ghibli-bg.theme-night {
+      background: linear-gradient(180deg, #161F42 0%, #243464 38%, #344D7D 62%, #294B47 78%, #1E3B34 92%, #152B25 100%);
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: cloudDrift linear infinite;
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18vw); }
+      100% { transform: translateX(118vw); }
+    }
+
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: petalFloat linear infinite;
+    }
+    @keyframes petalFloat {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translate3d(24vw, 108vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    .firefly {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF8B5 0%, #FCE068 45%, rgba(252,224,104,0) 75%);
+      animation: fireflyDrift ease-in-out infinite;
+    }
+    @keyframes fireflyDrift {
+      0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.2; }
+      50% { transform: translate(18px, -22px) scale(1.25); opacity: 0.95; }
+    }
+
+    .star-twinkle {
+      animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* ==================== WASHI PAPER CARDS & BUTTONS ==================== */
+    .washi-card {
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.96) 0%, rgba(250, 243, 230, 0.94) 100%);
+      border: 1.8px solid rgba(74, 55, 40, 0.24);
+      box-shadow: 0 6px 18px rgba(59, 44, 32, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn-ghibli {
+      border: 1.8px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(74, 55, 40, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-ghibli:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(74, 55, 40, 0.25);
+    }
+
+    .btn-ghibli-sm {
+      border: 1.6px solid var(--ink);
+      box-shadow: 0 2.5px 0 rgba(74, 55, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-ghibli-sm:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 1px 0 rgba(74, 55, 40, 0.22);
+    }
+
+    /* ==================== STRICT MOBILE MODAL BOUNDS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(36, 28, 22, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    .washi-modal {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF3E6 100%);
+      border: 2px solid #C9B597;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(45, 34, 24, 0.32), inset 0 1px 0 #FFFFFF;
+      width: min(92vw, 420px);
+      max-width: calc(100vw - 24px);
+      max-height: 86dvh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .washi-modal *,
+    .modal-scroll,
+    .modal-scroll > * {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .modal-scroll {
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .join-code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .join-code-input {
+      flex: 1 1 0%;
+      min-width: 0 !important;
+      width: 0;
+      max-width: 100%;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      padding: 11px 8px;
+      text-align: center;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .join-code-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 11px 15px;
+      font-size: 15px;
+    }
+
+    .char-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+    }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+
+    /* ==================== DUAL BOARD STAGE (2D FLAT vs 2.5D PERSPECTIVE) ==================== */
+    .board-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    /* 1) FLAT 2D SQUARE BOARD (viewBox 0 0 400 400, 100% Symmetric) */
+    .flat-board-shell {
+      position: relative;
+      width: min(86vw, 42dvh, 376px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      flex-shrink: 0;
+      transition: transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
+      touch-action: none;
+    }
+    .flat-board-shell.board-rotated {
+      transform: rotate(180deg);
+    }
+
+    .flat-cells-layer {
+      position: absolute;
+      inset: 5.5%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      z-index: 20;
+    }
+
+    .flat-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin: 4px;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .flat-cell.valid-drop {
+      background: rgba(255, 250, 220, 0.34);
+      box-shadow: inset 0 0 0 2px rgba(255, 236, 150, 0.85);
+    }
+    .flat-cell.hover-empty {
+      background: rgba(154, 235, 140, 0.56);
+      box-shadow: inset 0 0 0 3px #FFFDF5, 0 0 12px rgba(130, 220, 115, 0.65);
+    }
+    .flat-cell.hover-gobble {
+      background: rgba(255, 168, 88, 0.58);
+      box-shadow: inset 0 0 0 3px #FFFDF5, 0 0 14px rgba(242, 132, 56, 0.72);
+    }
+    .flat-cell.win-cell {
+      background: rgba(255, 240, 145, 0.62);
+      box-shadow: inset 0 0 0 3px #FFFDF5, 0 0 16px rgba(255, 224, 102, 0.75);
+    }
+
+    /* 2) PRECISION 2.5D PERSPECTIVE BOARD (viewBox 0 0 400 320) */
+    .persp-board-wrap {
+      position: relative;
+      width: min(92vw, calc(43dvh * 400 / 320), 406px);
+      aspect-ratio: 400 / 320;
+      height: auto;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .persp-piece-anchor {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      transform-origin: 50% 100%;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Board Shake */
+    .board-shake {
+      animation: boardShakeAnim 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes boardShakeAnim {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-5px, 3px, 0); }
+      40% { transform: translate3d(5px, -3px, 0); }
+      60% { transform: translate3d(-4px, 2px, 0); }
+      80% { transform: translate3d(3px, -1px, 0); }
+    }
+
+    /* ==================== PIECE & CREATIVE ANIMATIONS ==================== */
+    .reserve-zone {
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    .piece-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+    }
+
+    .piece-selected {
+      transform: translateY(-9px) scale(1.09) !important;
+      filter: drop-shadow(0 8px 6px rgba(74, 55, 40, 0.34));
+    }
+
+    .piece-dragging-origin {
+      opacity: 0.25;
+      transform: scale(0.92);
+    }
+
+    .piece-scared {
+      animation: scaredTremble 0.2s infinite;
+    }
+    @keyframes scaredTremble {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-2px) rotate(-2.8deg); }
+      75% { transform: translateX(2px) rotate(2.8deg); }
+    }
+
+    .piece-belly-jiggle {
+      animation: bellyJiggle 0.65s ease-in-out;
+    }
+    @keyframes bellyJiggle {
+      0%, 100% { transform: scale(1, 1); }
+      25% { transform: scale(1.11, 0.91); }
+      55% { transform: scale(0.94, 1.07); }
+      80% { transform: scale(1.05, 0.96); }
+    }
+
+    .idle-sleep { animation: idleSleep 2.6s ease-in-out infinite; }
+    @keyframes idleSleep {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(0.93) scaleX(1.05) translateY(1.5px); }
+    }
+
+    .idle-yawn { animation: idleYawn 2.2s ease-in-out infinite; }
+    @keyframes idleYawn {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scaleY(1.09) scaleX(0.94) translateY(-2px); }
+    }
+
+    .idle-look { animation: idleLook 2.4s ease-in-out infinite; }
+    @keyframes idleLook {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg) translateX(-1.5px); }
+      75% { transform: rotate(6deg) translateX(1.5px); }
+    }
+
+    .idle-hop { animation: idleHop 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    @keyframes idleHop {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      40% { transform: translateY(-6px) scaleY(1.06); }
+      70% { transform: translateY(0) scaleY(0.94); }
+    }
+
+    .anim-gobble-slam { animation: gobbleSlam 0.44s cubic-bezier(0.22, 1.4, 0.36, 1); }
+    @keyframes gobbleSlam {
+      0% { transform: translateY(-24px) scale(1.26, 0.84); }
+      45% { transform: translateY(3px) scale(1.2, 0.76); }
+      75% { transform: translateY(-4px) scale(0.94, 1.08); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .anim-reveal-pop { animation: revealPop 0.56s cubic-bezier(0.34, 1.65, 0.64, 1); }
+    @keyframes revealPop {
+      0% { transform: scale(0.45) translateY(10px) rotate(-12deg); opacity: 0.3; }
+      55% { transform: scale(1.15) translateY(-6px) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    /* Floating FX & Emote Bubbles */
+    .fx-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 120;
+      transform: translate(-50%, -50%);
+      animation: fxFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fxFloatUp {
+      0% { transform: translate(-50%, -15%) scale(0.5); opacity: 0; }
+      20% { transform: translate(-50%, -58%) scale(1.12); opacity: 1; }
+      100% { transform: translate(-50%, -135%) scale(1); opacity: 0; }
+    }
+
+    .fx-emote-bubble {
+      position: fixed;
+      pointer-events: none;
+      z-index: 130;
+      transform: translate(-50%, -50%);
+      animation: emotePop 2.1s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+    @keyframes emotePop {
+      0% { transform: translate(-50%, 10px) scale(0.4); opacity: 0; }
+      16% { transform: translate(-50%, -8px) scale(1.08); opacity: 1; }
+      80% { transform: translate(-50%, -18px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -36px) scale(0.92); opacity: 0; }
+    }
+
+    .fx-leaf {
+      position: fixed;
+      pointer-events: none;
+      z-index: 115;
+      animation: fxLeafBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fxLeafBurst {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.08) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Finger-Offset Drag Ghost (+42px upward offset so finger doesn't hide character) */
+    #dragGhost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 150;
+      transform: translate(-50%, calc(-75% - 42px));
+      filter: drop-shadow(0 16px 12px rgba(74, 55, 40, 0.34));
+    }
+
+    .quirk-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Jua', sans-serif;
+      font-size: 10.5px;
+      color: #4A3728;
+      text-shadow: 0 1px 0 #FFFDF5, 0 -1px 0 #FFFDF5, 1px 0 0 #FFFDF5, -1px 0 0 #FFFDF5;
+      animation: quirkFloat 1.8s ease-in-out infinite;
+    }
+    @keyframes quirkFloat {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.95; }
+      50% { transform: translate(-50%, -4px); opacity: 1; }
+    }
+
+    .soul-float { animation: soulDrift 2.2s ease-in-out infinite; }
+    @keyframes soulDrift {
+      0%, 100% { transform: translateY(0) rotate(-4deg); opacity: 0.88; }
+      50% { transform: translateY(-10px) rotate(5deg); opacity: 1; }
+    }
+
+    .rain-drop { animation: rainFall 0.9s linear infinite; }
+    @keyframes rainFall {
+      0% { transform: translateY(-4px); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(22px); opacity: 0; }
+    }
+
+    .trophy-bounce { animation: trophyBounce 1.5s ease-in-out infinite; }
+    @keyframes trophyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.06); }
+    }
+
+    #toastBox {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 200;
+      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+      max-width: 90vw;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LIVING TIME-OF-DAY GHIBLI BACKGROUND ==================== -->
+  <div id="ghibliBg" class="ghibli-bg theme-day" aria-hidden="true">
+    <!-- Celestial Layer (Sun / Moon / Stars) -->
+    <svg id="bgCelestial" class="absolute inset-0 w-full h-[55vh] pointer-events-none" preserveAspectRatio="none" viewBox="0 0 400 240" fill="none"></svg>
+
+    <!-- Drifting Cumulus Clouds -->
+    <svg id="bgCloud1" class="cloud" style="top:6%; left:0; width:170px; animation-duration:54s; animation-delay:-14s;" viewBox="0 0 180 70" fill="none">
+      <path d="M22 58 H156 C168 58 174 49 170 40 C166 32 156 30 148 32 C144 16 126 8 110 14 C101 4 80 4 70 16 C56 12 40 20 38 34 C24 32 14 40 16 50 C17 55 19 58 22 58 Z" fill="#FFFDF8" fill-opacity="0.88"/>
+    </svg>
+    <svg id="bgCloud2" class="cloud" style="top:18%; left:0; width:126px; animation-duration:68s; animation-delay:-40s;" viewBox="0 0 150 60" fill="none">
+      <path d="M18 48 H130 C140 48 144 40 140 33 C136 27 128 26 121 28 C117 15 102 10 88 15 C80 7 63 8 56 18 C44 15 32 22 30 32 C19 31 12 37 14 44 C15 47 16 48 18 48 Z" fill="#FFFDF8" fill-opacity="0.78"/>
+    </svg>
+
+    <!-- Painted Meadow & Hills (Colors dynamically tinted per theme) -->
+    <svg id="bgMeadowSvg" class="absolute bottom-0 left-0 w-full h-[42vh]" preserveAspectRatio="none" viewBox="0 0 400 220" fill="none">
+      <path id="hillBack" d="M0 115 Q85 65 180 100 T400 90 L400 220 L0 220 Z" fill="#89C79B" fill-opacity="0.58"/>
+      <path id="hillMid" d="M0 135 Q120 98 245 128 T400 118 L400 220 L0 220 Z" fill="#86CA64"/>
+      <path id="hillFront" d="M0 165 Q140 138 275 162 T400 155 L400 220 L0 220 Z" fill="#6BB34B"/>
+      <g opacity="0.9">
+        <path d="M36 216 Q35 196 32 184" stroke="#4D8634" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="32" cy="182" r="3.4" fill="#FFFDF5" stroke="#4A3728" stroke-width="0.9"/>
+        <circle cx="32" cy="182" r="1.3" fill="#F6CA54"/>
+        <path d="M52 218 Q54 202 57 192" stroke="#4D8634" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="57" cy="190" r="3" fill="#FBC4D0" stroke="#4A3728" stroke-width="0.9"/>
+        <path d="M356 218 Q358 200 362 188" stroke="#4D8634" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="362" cy="186" r="3.3" fill="#FFFDF5" stroke="#4A3728" stroke-width="0.9"/>
+        <circle cx="362" cy="186" r="1.2" fill="#F6CA54"/>
+      </g>
+    </svg>
+
+    <!-- Drifting Petals / Fireflies Layer -->
+    <div id="bgAmbientLayer" class="absolute inset-0 pointer-events-none"></div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="washi-card px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#4A3728] flex items-center gap-2 shadow-lg">
+    <span id="toastText">알림</span>
+  </div>
+
+  <!-- ==================== DRAG GHOST (+42px FINGER OFFSET) ==================== -->
+  <div id="dragGhost" class="hidden"></div>
+
+  <!-- ==================== 1. LOBBY SCREEN ==================== -->
+  <main id="lobbyScreen" class="relative z-10 w-full h-[100dvh] flex flex-col items-center justify-between px-4 pt-3 pb-[78px] overflow-y-auto">
+    <!-- Top Utility Bar (Version Badge Left + Time Theme, BGM, SFX, Rules Right) -->
+    <div class="w-full max-w-[430px] flex items-center justify-between gap-1.5 shrink-0">
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-tight text-[#4A3728]/80 bg-[#FFFDF7]/75 border border-[#4A3728]/15 backdrop-blur-[2px] whitespace-nowrap shrink-0">
+        tjnoh_ver.20261227
+      </span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnLobbyTheme" type="button" aria-label="시간대 테마 변경"
+          class="washi-card btn-ghibli-sm h-9 px-2.5 rounded-full flex items-center gap-1 text-xs font-bold text-[#4A3728] cursor-pointer"></button>
+        <button id="btnLobbyBgm" type="button" aria-label="배경음악 켜기/끄기"
+          class="washi-card btn-ghibli-sm w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"></button>
+        <button id="btnLobbySound" type="button" aria-label="효과음 켜기/끄기"
+          class="washi-card btn-ghibli-sm w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"></button>
+        <button id="btnLobbyRules" type="button"
+          class="washi-card btn-ghibli-sm h-9 px-3 rounded-full flex items-center gap-1 text-xs font-bold text-[#4A3728] cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5 C4 4.7 4.7 4 5.5 4 H11 C11.6 4 12 4.4 12 5 V19 C12 18.4 11.4 18 10.8 18 H5.5 C4.7 18 4 17.3 4 16.5 V5.5 Z" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M20 5.5 C20 4.7 19.3 4 18.5 4 H13 C12.4 4 12 4.4 12 5 V19 C12 18.4 12.6 18 13.2 18 H18.5 C19.3 18 20 17.3 20 16.5 V5.5 Z" fill="#F8EEDB" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M15.5 4 V11 L17 9.6 L18.5 11 V4" fill="#E3655B" stroke="#4A3728" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <span>규칙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Hero: 3 Prominent Characters + Bold Title (No top badge or subtitle pill) -->
+    <div class="w-full max-w-[430px] flex flex-col items-center justify-center my-auto py-2">
+      <div class="flex items-end justify-center gap-3 sm:gap-4 mb-2">
+        <div id="heroCharLeft" class="w-20 h-24 sm:w-24 sm:h-28 idle-look"></div>
+        <div id="heroCharCenter" class="w-28 h-32 sm:w-32 sm:h-36 -mb-1 idle-hop"></div>
+        <div id="heroCharRight" class="w-20 h-24 sm:w-24 sm:h-28 idle-yawn"></div>
+      </div>
+      <h1 class="font-title text-[42px] sm:text-[48px] leading-none tracking-tight text-[#2B8A9C] drop-shadow-[0_3px_0_#FFFDF5] mb-5"
+          style="-webkit-text-stroke: 1.5px #4A3728; paint-order: stroke fill;">
+        가블리트 가블러즈
+      </h1>
+
+      <!-- 3 Clean Mode Cards -->
+      <div class="w-full flex flex-col gap-3">
+        <!-- 1P AI Mode -->
+        <button id="btnOpenAI" type="button"
+          class="washi-card btn-ghibli w-full rounded-2xl px-3.5 py-3 flex items-center gap-3.5 text-left cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-[#E8F6FA] border border-[#B7DCE6] flex items-center justify-center shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+              <path d="M20 7 V11" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M20 7 C17 4 14 5 15 8 C16 10 19 9 20 7 Z" fill="#82C46C" stroke="#4A3728" stroke-width="1.3"/>
+              <path d="M20 7 C23 4 26 5 25 8 C24 10 21 9 20 7 Z" fill="#9BD682" stroke="#4A3728" stroke-width="1.3"/>
+              <rect x="9" y="11" width="22" height="19" rx="7" fill="#6BB6C8" stroke="#4A3728" stroke-width="1.8"/>
+              <rect x="13" y="15" width="14" height="8" rx="4" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.4"/>
+              <circle cx="17" cy="19" r="2" fill="#4A3728"/><circle cx="23" cy="19" r="2" fill="#4A3728"/>
+              <circle cx="17.6" cy="18.3" r="0.6" fill="#FFFFFF"/><circle cx="23.6" cy="18.3" r="0.6" fill="#FFFFFF"/>
+              <path d="M16 26 H24" stroke="#4A3728" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="7" cy="20" r="2.2" fill="#E69A50" stroke="#4A3728" stroke-width="1.4"/>
+              <circle cx="33" cy="20" r="2.2" fill="#E69A50" stroke="#4A3728" stroke-width="1.4"/>
+              <path d="M15 30 V34 M25 30 V34" stroke="#4A3728" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-title text-[19px] text-[#286B7D] leading-tight">1인용 AI 대전</div>
+            <div class="text-xs text-[#6E5C49] mt-0.5 truncate">목표 승수 · 3단계 AI · 보너스 규칙</div>
+          </div>
+          <svg class="w-5 h-5 text-[#8C735B] shrink-0" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- 2P Facing Local Mode -->
+        <button id="btnOpenLocal" type="button"
+          class="washi-card btn-ghibli w-full rounded-2xl px-3.5 py-3 flex items-center gap-3.5 text-left cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-[#FFF3E3] border border-[#ECCBA6] flex items-center justify-center shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+              <rect x="12" y="7" width="16" height="26" rx="4" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.8"/>
+              <line x1="12" y1="20" x2="28" y2="20" stroke="#D4B595" stroke-width="1.4" stroke-dasharray="2 2"/>
+              <circle cx="20" cy="13.5" r="3.2" fill="#F0944D" stroke="#4A3728" stroke-width="1.3"/>
+              <circle cx="20" cy="26.5" r="3.2" fill="#4BA8BD" stroke="#4A3728" stroke-width="1.3"/>
+              <path d="M8 14 C6 18 6 22 8 26" stroke="#D97C2B" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6.2 24.5 L8.2 26.8 L10 24.2" stroke="#D97C2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 26 C34 22 34 18 32 14" stroke="#3B8FA3" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M30 15.8 L31.8 13.2 L33.8 15.5" stroke="#3B8FA3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-title text-[19px] text-[#B85E1E] leading-tight">2인용 기기 공유 대전</div>
+            <div class="text-xs text-[#6E5C49] mt-0.5 truncate">위아래 마주보고 목표 승수 대결</div>
+          </div>
+          <svg class="w-5 h-5 text-[#8C735B] shrink-0" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- 2P Online Friend Mode -->
+        <button id="btnOpenOnline" type="button"
+          class="washi-card btn-ghibli w-full rounded-2xl px-3.5 py-3 flex items-center gap-3.5 text-left cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-[#ECF8E8] border border-[#BEE0B5] flex items-center justify-center shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+              <path d="M12 20 C12 13 18 10 24 13 C27 14.5 29 17 30 19 L34 18 L31 22 C29 26 24 28 18 28 C13 28 9 25 7 22 C9.5 22 11 21 12 20 Z" fill="#6BBFE0" stroke="#4A3728" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M16 18 C17 14 21 13 23 16" stroke="#FFFDF5" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="25.5" cy="16.5" r="1.4" fill="#4A3728"/>
+              <rect x="19" y="24" width="14" height="10" rx="2" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.5"/>
+              <path d="M19 25 L26 30 L33 25" stroke="#4A3728" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="26" cy="29.5" r="2.1" fill="#E3655B" stroke="#4A3728" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-title text-[19px] text-[#3E7A38] leading-tight">2인용 온라인 친구 대전</div>
+            <div class="text-xs text-[#6E5C49] mt-0.5 truncate">방 코드 · 초대 링크 · 실시간 이모티콘</div>
+          </div>
+          <svg class="w-5 h-5 text-[#8C735B] shrink-0" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Hand Pointer Tip -->
+    <div class="w-full max-w-[430px] flex items-center justify-center gap-2 text-xs font-bold text-[#FFFDF5] drop-shadow-[0_1.5px_2px_rgba(30,45,25,0.75)] shrink-0 pt-2">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
+        <path d="M10.5 4.5 C10.5 3.4 11.4 2.5 12.5 2.5 C13.6 2.5 14.5 3.4 14.5 4.5 V11 H15.5 C16.6 11 17.5 11.9 17.5 13 V14.5 C18.5 14.8 19.2 15.7 19.2 16.8 V18.5 C19.2 20.5 17.6 22 15.6 22 H11.2 C9.4 22 7.8 20.9 7.1 19.2 L5.3 15 C4.9 14 5.4 12.8 6.4 12.4 C7.4 12 8.5 12.5 8.9 13.5 L10.5 15.5 V4.5 Z" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12.5 1 V0 M8 3 L7 2 M17 3 L18 2" stroke="#FCE7A2" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>손으로 끌어다 놓거나 탭해서 플레이하세요</span>
+    </div>
+  </main>
+
+  <!-- ==================== 2. GAME SCREEN ==================== -->
+  <section id="gameScreen" class="hidden relative z-10 w-full h-[100dvh] flex flex-col items-center justify-between px-2.5 pt-2 pb-3 overflow-hidden">
+    <!-- Top Utility Header (Left padding 50px keeps clear of mobile close button) -->
+    <header class="w-full max-w-[440px] pl-[48px] flex items-center justify-between gap-1 shrink-0">
+      <button id="btnBackLobby" type="button"
+        class="washi-card btn-ghibli-sm h-8 px-2 rounded-full flex items-center gap-1 text-[11px] font-bold text-[#4A3728] cursor-pointer shrink-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+          <path d="M4 11 L12 4.5 L20 11 V19.5 H4 V11 Z" fill="#F8E2C4" stroke="#4A3728" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M2.5 11.5 L12 4 L21.5 11.5" stroke="#D96B43" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>로비</span>
+      </button>
+
+      <!-- Compact Round / Target / Timer / Connection Pill -->
+      <div class="flex items-center gap-1 min-w-0">
+        <div id="roundBadge" class="washi-card h-8 px-2.5 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#4A3728] truncate">
+          <span id="roundBadgeText">R1 · 3선승</span>
+          <span id="onlineConnBadge" class="hidden items-center gap-1 text-[10px] pl-1 border-l border-[#4A3728]/20"></span>
+        </div>
+        <div id="blitzTimerBadge" class="hidden washi-card h-8 px-2 rounded-full items-center gap-1 text-xs font-title text-[#B85E1E] shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="13" r="8" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.8"/>
+            <path d="M12 9 V13 L15 15 M9 3 H15" stroke="#D96B43" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="blitzTimerText">10</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnTogglePersp" type="button"
+          class="hidden washi-card btn-ghibli-sm h-8 px-2 rounded-full flex items-center gap-1 text-[11px] font-bold text-[#286B7D] cursor-pointer">
+          <span id="perspToggleLabel">원근 ON</span>
+        </button>
+        <button id="btnToggleRotate" type="button"
+          class="hidden washi-card btn-ghibli-sm h-8 px-2 rounded-full flex items-center gap-1 text-[11px] font-bold text-[#B85E1E] cursor-pointer">
+          <span id="rotateToggleLabel">회전 OFF</span>
+        </button>
+        <button id="btnGameTheme" type="button" aria-label="테마"
+          class="washi-card btn-ghibli-sm w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"></button>
+        <button id="btnGameBgm" type="button" aria-label="BGM"
+          class="washi-card btn-ghibli-sm w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"></button>
+        <button id="btnGameSound" type="button" aria-label="효과음"
+          class="washi-card btn-ghibli-sm w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"></button>
+      </div>
+    </header>
+
+    <!-- Active Rule Badges Strip (Touch-Move / Fog / Replay) -->
+    <div id="activeRuleBadges" class="w-full max-w-[440px] flex items-center justify-center gap-1.5 min-h-[18px] mt-0.5 shrink-0"></div>
+
+    <!-- TOP PLAYER RESERVE & SCOREBOARD STRIP (P2 / AI / Opponent) -->
+    <div id="topPlayerArea" class="reserve-zone w-full max-w-[440px] flex flex-col items-center justify-center shrink-0 transition-transform duration-300">
+      <div id="topReserveRow" class="flex items-end justify-center gap-1.5 sm:gap-2 min-h-[54px] px-2 pt-2.5"></div>
+      <div class="flex items-center flex-wrap justify-center gap-1.5 mt-0.5">
+        <span id="topColorDot" class="w-3 h-3 rounded-full border-[1.5px] border-[#4A3728]"></span>
+        <span id="topPlayerName" class="font-title text-[13px] text-[#4A3728] drop-shadow-[0_1px_0_rgba(255,253,245,0.9)]">AI (P2)</span>
+        <span id="topRecordBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#FFFDF5]/90 border border-[#4A3728]/25 text-[#4A3728]">0승 0패</span>
+        <div id="topStarPips" class="flex items-center gap-0.5"></div>
+        <span id="topTurnPill" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728]/30 bg-[#FFFDF5]/85 text-[#6E5C49]">대기 중</span>
+      </div>
+    </div>
+
+    <!-- CENTER BOARD STAGE: STRICTLY SEPARATED 2.5D PERSPECTIVE vs FLAT 2D BOARD -->
+    <div id="boardStage" class="board-stage flex-1 min-h-0 my-0.5">
+      <!-- 1) 2.5D PERSPECTIVE BOARD (AI & Online Default) -->
+      <div id="perspBoardWrap" class="hidden persp-board-wrap select-none">
+        <svg id="perspBoardSvg" class="w-full h-full block overflow-visible" viewBox="0 0 400 320" fill="none"></svg>
+        <div id="perspPiecesLayer" class="absolute inset-0 pointer-events-none"></div>
+      </div>
+
+      <!-- 2) FLAT 2D SQUARE BOARD (viewBox 0 0 400 400, 100% Symmetric) -->
+      <div id="flatBoardShell" class="hidden flat-board-shell select-none">
+        <svg class="w-full h-full block pointer-events-none" viewBox="0 0 400 400" fill="none">
+          <defs>
+            <linearGradient id="flatWoodFrame" x1="200" y1="8" x2="200" y2="392" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E5B278"/><stop offset="0.86" stop-color="#C68A4F"/><stop offset="1" stop-color="#9A6432"/>
+            </linearGradient>
+            <linearGradient id="flatGrassGrad" x1="200" y1="22" x2="200" y2="378" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9BD976"/><stop offset="0.55" stop-color="#7DC35D"/><stop offset="1" stop-color="#68AF4C"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="384" height="384" rx="24" fill="url(#flatWoodFrame)" stroke="#4A3728" stroke-width="2.4"/>
+          <rect x="22" y="22" width="356" height="356" rx="15" fill="url(#flatGrassGrad)" stroke="#7C4F26" stroke-width="2"/>
+          <g opacity="0.9">
+            <circle cx="35" cy="35" r="3.2" fill="#FFFDF5"/><circle cx="35" cy="35" r="1.3" fill="#F6CA54"/>
+            <circle cx="365" cy="35" r="3.2" fill="#FBC4D0"/><circle cx="365" cy="35" r="1.3" fill="#FFFDF5"/>
+            <circle cx="35" cy="365" r="3.2" fill="#FFFDF5"/><circle cx="35" cy="365" r="1.3" fill="#F6CA54"/>
+            <circle cx="365" cy="365" r="3.2" fill="#FBC4D0"/><circle cx="365" cy="365" r="1.3" fill="#FFFDF5"/>
+          </g>
+          <!-- '#' Wooden Bars strictly inside y/x = 28..372 (Zero protrusion) -->
+          <line x1="142" y1="30" x2="142" y2="372" stroke="#3E6B29" stroke-width="7.5" stroke-linecap="round" opacity="0.25"/>
+          <line x1="140" y1="28" x2="140" y2="372" stroke="#6E4420" stroke-width="9" stroke-linecap="round"/>
+          <line x1="140" y1="28" x2="140" y2="372" stroke="#DDA366" stroke-width="6" stroke-linecap="round"/>
+
+          <line x1="262" y1="30" x2="262" y2="372" stroke="#3E6B29" stroke-width="7.5" stroke-linecap="round" opacity="0.25"/>
+          <line x1="260" y1="28" x2="260" y2="372" stroke="#6E4420" stroke-width="9" stroke-linecap="round"/>
+          <line x1="260" y1="28" x2="260" y2="372" stroke="#DDA366" stroke-width="6" stroke-linecap="round"/>
+
+          <line x1="28" y1="142" x2="372" y2="142" stroke="#3E6B29" stroke-width="7.5" stroke-linecap="round" opacity="0.25"/>
+          <line x1="28" y1="140" x2="372" y2="140" stroke="#6E4420" stroke-width="9" stroke-linecap="round"/>
+          <line x1="28" y1="140" x2="372" y2="140" stroke="#DDA366" stroke-width="6" stroke-linecap="round"/>
+
+          <line x1="28" y1="262" x2="372" y2="262" stroke="#3E6B29" stroke-width="7.5" stroke-linecap="round" opacity="0.25"/>
+          <line x1="28" y1="260" x2="372" y2="260" stroke="#6E4420" stroke-width="9" stroke-linecap="round"/>
+          <line x1="28" y1="260" x2="372" y2="260" stroke="#DDA366" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div id="flatBoardGrid" class="flat-cells-layer"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM PLAYER RESERVE & SCOREBOARD STRIP (P1 / Me) -->
+    <div id="bottomPlayerArea" class="reserve-zone w-full max-w-[440px] flex flex-col items-center justify-center shrink-0">
+      <div id="bottomReserveRow" class="flex items-end justify-center gap-1.5 sm:gap-2 min-h-[56px] px-2 pt-2.5"></div>
+      <div class="flex items-center flex-wrap justify-center gap-1.5 mt-0.5">
+        <span id="bottomColorDot" class="w-3 h-3 rounded-full border-[1.5px] border-[#4A3728]"></span>
+        <span id="bottomPlayerName" class="font-title text-[13px] text-[#FFFDF5] drop-shadow-[0_1.5px_2px_rgba(30,45,25,0.85)]">나 (P1)</span>
+        <span id="bottomRecordBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#FFFDF5]/95 border border-[#4A3728]/30 text-[#4A3728]">0승 0패</span>
+        <div id="bottomStarPips" class="flex items-center gap-0.5"></div>
+        <span id="bottomTurnPill" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728] bg-[#FCE7A2] text-[#4A3728]">내 차례</span>
+      </div>
+    </div>
+
+    <!-- REPLAY CONTROL BAR (Shown only during Move-by-Move Highlight Replay) -->
+    <div id="replayControlBar" class="hidden w-full max-w-[440px] washi-card rounded-2xl px-3 py-2 mt-1 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-sm text-[#286B7D]">한 수씩 복기</span>
+        <span id="replayStepLabel" class="text-xs font-bold text-[#4A3728]">수 0 / 0</span>
+        <button id="btnExitReplay" type="button" class="btn-ghibli-sm px-2.5 py-1 rounded-xl bg-[#FCE7A2] text-[11px] font-bold text-[#4A3728] cursor-pointer">결과로 돌아가기</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnReplayPrev" type="button" class="btn-ghibli-sm w-8 h-8 rounded-xl bg-white flex items-center justify-center cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M12.5 5 L7.5 10 L12.5 15" stroke="#4A3728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btnReplayPlay" type="button" class="btn-ghibli-sm w-9 h-8 rounded-xl bg-[#55B4C8] text-white flex items-center justify-center cursor-pointer shrink-0"></button>
+        <button id="btnReplayNext" type="button" class="btn-ghibli-sm w-8 h-8 rounded-xl bg-white flex items-center justify-center cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M7.5 5 L12.5 10 L7.5 15" stroke="#4A3728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input id="replaySlider" type="range" min="0" max="0" value="0" class="flex-1 min-w-0 accent-[#3E9FB3] cursor-pointer" />
+      </div>
+    </div>
+
+    <!-- NORMAL BOTTOM HUD (Status + Emote Picker Trigger + Rematch) -->
+    <footer id="normalFooterBar" class="relative w-full max-w-[440px] flex items-center justify-between gap-1.5 pt-1 shrink-0">
+      <!-- Emote Popup Menu -->
+      <div id="emoteMenu" class="hidden absolute bottom-11 left-0 washi-card rounded-2xl p-2 flex items-center gap-1.5 shadow-xl z-40">
+        <button data-emote="hurry" type="button" class="btn-ghibli-sm px-2.5 py-1.5 rounded-xl bg-[#FFF6E5] text-[11px] font-bold text-[#B85E1E] cursor-pointer whitespace-nowrap">빨리 둬~!</button>
+        <button data-emote="shock" type="button" class="btn-ghibli-sm px-2.5 py-1.5 rounded-xl bg-[#EDF8FB] text-[11px] font-bold text-[#286B7D] cursor-pointer whitespace-nowrap">헐?!</button>
+        <button data-emote="tease" type="button" class="btn-ghibli-sm px-2.5 py-1.5 rounded-xl bg-[#FCEEF2] text-[11px] font-bold text-[#BA566D] cursor-pointer whitespace-nowrap">메롱~</button>
+        <button data-emote="clap"  type="button" class="btn-ghibli-sm px-2.5 py-1.5 rounded-xl bg-[#ECF8E8] text-[11px] font-bold text-[#3E7A38] cursor-pointer whitespace-nowrap">짝짝!</button>
+      </div>
+
+      <button id="btnEmoteToggle" type="button" aria-label="이모티콘 장난치기"
+        class="washi-card btn-ghibli-sm h-8 px-2.5 rounded-full flex items-center gap-1 text-[11px] font-bold text-[#4A3728] cursor-pointer shrink-0">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+          <path d="M4 11.5 C4 7.4 7.6 4.5 12 4.5 C16.4 4.5 20 7.4 20 11.5 C20 15.6 16.4 18.5 12 18.5 C10.8 18.5 9.6 18.3 8.6 17.9 L4.5 19.5 L5.8 16.1 C4.7 14.8 4 13.2 4 11.5 Z" fill="#FCE7A2" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="9.2" cy="11.2" r="1.2" fill="#4A3728"/><circle cx="14.8" cy="11.2" r="1.2" fill="#4A3728"/>
+          <path d="M9.8 14 Q12 15.6 14.2 14" stroke="#4A3728" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span>표현</span>
+      </button>
+
+      <p id="statusHint" class="text-[11.5px] font-bold text-[#FFFDF5] drop-shadow-[0_1.5px_2px_rgba(30,45,25,0.85)] truncate flex-1 text-center">
+        말을 드래그하거나 탭해서 놓아보세요!
+      </p>
+
+      <button id="btnRematchBar" type="button"
+        class="washi-card btn-ghibli-sm h-8 px-2.5 rounded-full flex items-center gap-1 text-[11px] font-bold text-[#4A3728] cursor-pointer shrink-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 12 A7.5 7.5 0 1 1 7.2 17.8" stroke="#4A3728" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4.5 7.5 V12.5 H9.5" stroke="#4A3728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>새 판</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1) AI SETUP MODAL -->
+  <div id="modalAI" class="modal-backdrop hidden">
+    <div class="washi-modal">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-title text-2xl text-[#4A3728]">1인용 AI 대전</h2>
+        <button data-close-modal="modalAI" type="button" class="w-8 h-8 rounded-full bg-[#F3E9D8] border border-[#D4C0A5] flex items-center justify-center text-[#4A3728] font-bold cursor-pointer">×</button>
+      </div>
+
+      <div class="modal-scroll flex flex-col gap-2.5">
+        <!-- Difficulty -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#6E5C49] mb-1.5">AI 난이도</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-ai-diff="easy" type="button" class="ai-diff-btn py-1.5 rounded-xl text-xs font-bold border border-[#D4C0A5] bg-white text-[#4A3728] cursor-pointer">쉬움</button>
+            <button data-ai-diff="medium" type="button" class="ai-diff-btn py-1.5 rounded-xl text-xs font-bold border border-[#4A3728] bg-[#FCE7A2] text-[#4A3728] cursor-pointer">보통</button>
+            <button data-ai-diff="hard" type="button" class="ai-diff-btn py-1.5 rounded-xl text-xs font-bold border border-[#D4C0A5] bg-white text-[#4A3728] cursor-pointer">어려움</button>
+          </div>
+        </div>
+
+        <!-- Target Wins -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#6E5C49] mb-1.5">목표 승수</div>
+          <div id="aiTargetRow" class="grid grid-cols-5 gap-1"></div>
+        </div>
+
+        <!-- Bonus Rules -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#6E5C49] mb-1.5">보너스 규칙 (선택)</div>
+          <div id="aiRulesRow" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- P1 Picker -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#4A3728]">내 캐릭터 & 색상</span>
+            <div id="aiP1Preview" class="w-8 h-9"></div>
+          </div>
+          <div id="aiP1CharRow" class="char-picker-grid mb-1.5"></div>
+          <div id="aiP1ColorRow" class="color-picker-grid"></div>
+        </div>
+
+        <!-- AI Picker -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#4A3728]">AI 캐릭터 & 색상</span>
+            <div id="aiP2Preview" class="w-8 h-9"></div>
+          </div>
+          <div id="aiP2CharRow" class="char-picker-grid mb-1.5"></div>
+          <div id="aiP2ColorRow" class="color-picker-grid"></div>
+        </div>
+
+        <button id="btnStartAI" type="button"
+          class="btn-ghibli w-full py-2.5 rounded-2xl bg-gradient-to-b from-[#55B4C8] to-[#368CA1] text-white font-title text-lg cursor-pointer">
+          AI와 대결 시작!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) 2P FACING LOCAL SETUP MODAL -->
+  <div id="modalLocal" class="modal-backdrop hidden">
+    <div class="washi-modal">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-title text-2xl text-[#4A3728]">2인용 기기 공유</h2>
+        <button data-close-modal="modalLocal" type="button" class="w-8 h-8 rounded-full bg-[#F3E9D8] border border-[#D4C0A5] flex items-center justify-center text-[#4A3728] font-bold cursor-pointer">×</button>
+      </div>
+
+      <div class="modal-scroll flex flex-col gap-2.5">
+        <!-- Target Wins -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#6E5C49] mb-1.5">목표 승수</div>
+          <div id="localTargetRow" class="grid grid-cols-5 gap-1"></div>
+        </div>
+
+        <!-- Bonus Rules -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#6E5C49] mb-1.5">보너스 규칙 (선택)</div>
+          <div id="localRulesRow" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#4A3728]">아래 플레이어 (P1 · 선공)</span>
+            <div id="localP1Preview" class="w-8 h-9"></div>
+          </div>
+          <div id="localP1CharRow" class="char-picker-grid mb-1.5"></div>
+          <div id="localP1ColorRow" class="color-picker-grid"></div>
+        </div>
+
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#4A3728]">위 플레이어 (P2 · 후공)</span>
+            <div id="localP2Preview" class="w-8 h-9"></div>
+          </div>
+          <div id="localP2CharRow" class="char-picker-grid mb-1.5"></div>
+          <div id="localP2ColorRow" class="color-picker-grid"></div>
+        </div>
+
+        <button id="btnStartLocal" type="button"
+          class="btn-ghibli w-full py-2.5 rounded-2xl bg-gradient-to-b from-[#F5AE65] to-[#D97C2B] text-white font-title text-lg cursor-pointer">
+          마주보고 대결 시작!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) ONLINE FRIEND MODAL -->
+  <div id="modalOnline" class="modal-backdrop hidden">
+    <div class="washi-modal">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-title text-2xl text-[#4A3728]">온라인 친구 대전</h2>
+        <button data-close-modal="modalOnline" type="button" class="w-8 h-8 rounded-full bg-[#F3E9D8] border border-[#D4C0A5] flex items-center justify-center text-[#4A3728] font-bold cursor-pointer">×</button>
+      </div>
+
+      <div class="modal-scroll flex flex-col gap-2.5">
+        <!-- My Character Picker -->
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#4A3728]">내 캐릭터 & 색상</span>
+            <div id="onlineMyPreview" class="w-8 h-9"></div>
+          </div>
+          <div id="onlineMyCharRow" class="char-picker-grid mb-1.5"></div>
+          <div id="onlineMyColorRow" class="color-picker-grid"></div>
+        </div>
+
+        <!-- 1. Create Room (Host sets Target Wins & Bonus Rules) -->
+        <div class="bg-[#EDF8FB] border border-[#BBDCE6] rounded-2xl p-2.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#286B7D]">1. 방 만들기 (선공 · 규칙 설정)</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#BBDCE6] text-[#286B7D]">실시간 P2P</span>
+          </div>
+          <div id="onlineTargetRow" class="grid grid-cols-5 gap-1"></div>
+          <div id="onlineRulesRow" class="grid grid-cols-3 gap-1.5"></div>
+          <button id="btnCreateRoom" type="button"
+            class="btn-ghibli-sm w-full py-2.5 rounded-xl bg-gradient-to-b from-[#55B4C8] to-[#368CA1] text-white font-title text-base cursor-pointer">
+            방 만들고 코드 받기
+          </button>
+
+          <!-- Waiting Room Panel -->
+          <div id="waitingRoomBox" class="hidden pt-2 border-t border-[#CBE4EC] flex flex-col gap-2">
+            <div class="flex items-center justify-between bg-white border border-[#BBDCE6] rounded-xl px-3 py-1.5">
+              <span class="text-xs font-bold text-[#6E5C49]">내 방 코드</span>
+              <span id="displayRoomCode" class="font-title text-2xl tracking-[0.2em] text-[#286B7D]">----</span>
+            </div>
+            <p id="onlineWaitMsg" class="text-[11px] text-[#4A6B75] font-semibold text-center">친구가 코드를 입력하면 자동으로 시작됩니다...</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnCopyInvite" type="button" class="btn-ghibli-sm py-2 rounded-xl bg-[#FCE7A2] text-[#4A3728] text-xs font-bold cursor-pointer">카톡 초대 문구 복사</button>
+              <button id="btnSmsInvite" type="button" class="btn-ghibli-sm py-2 rounded-xl bg-white text-[#4A3728] text-xs font-bold cursor-pointer">문자로 보내기</button>
+            </div>
+            <textarea id="inviteTextArea" readonly rows="2" class="w-full text-[11px] bg-white border border-[#D4C0A5] rounded-xl p-2 text-[#4A3728] select-text resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- 2. Join Room -->
+        <div class="bg-[#FFF6EB] border border-[#E7C9A9] rounded-2xl p-2.5">
+          <div class="text-xs font-bold text-[#B85E1E] mb-1.5">2. 친구 방 입장하기 (후공)</div>
+          <div class="join-code-row">
+            <input id="inputJoinCode" type="text" maxlength="4" placeholder="코드 4자리"
+              class="join-code-input bg-white border border-[#D4C0A5] rounded-xl font-title uppercase text-[#4A3728] focus:outline-none" />
+            <button id="btnJoinRoom" type="button"
+              class="join-code-btn btn-ghibli-sm rounded-xl bg-gradient-to-b from-[#F5AE65] to-[#D97C2B] text-white font-title flex items-center justify-center gap-1 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                <circle cx="8.5" cy="12" r="4" fill="#FCE7A2" stroke="#4A3728" stroke-width="1.6"/>
+                <path d="M12.5 12 H20.5 M17.5 12 V15.5 M20 12 V14.5" stroke="#FFFDF5" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <span>입장</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) RULES MODAL -->
+  <div id="modalRules" class="modal-backdrop hidden">
+    <div class="washi-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-title text-2xl text-[#4A3728]">게임 규칙</h2>
+        <button data-close-modal="modalRules" type="button" class="w-8 h-8 rounded-full bg-[#F3E9D8] border border-[#D4C0A5] flex items-center justify-center text-[#4A3728] font-bold cursor-pointer">×</button>
+      </div>
+      <div class="modal-scroll flex flex-col gap-2 text-xs sm:text-sm text-[#4A3728] leading-relaxed">
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-xl p-2.5">
+          <strong class="text-[#286B7D]">1. 승리 & 목표 승수</strong><br/>
+          내 색깔의 말을 가로·세로·대각선 3목으로 먼저 완성하면 라운드 승리! 먼저 목표 승수에 도달하면 최종 우승합니다.
+        </div>
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-xl p-2.5">
+          <strong class="text-[#B85E1E]">2. 꿀꺽! 덮어씌우기 & 들어올리기</strong><br/>
+          더 큰 말은 빈칸이나 더 작은 말 위를 덮을 수 있습니다. 보드 위 내 말을 들어 올릴 때 아래 숨어 있던 상대 말이 3목을 완성하면, 내가 든 말로 그 줄을 막지 않는 한 즉시 상대가 승리합니다.
+        </div>
+        <div class="bg-[#FAF5EC] border border-[#DFD3C0] rounded-xl p-2.5">
+          <strong class="text-[#3E7A38]">3. 보너스 규칙 & 무승부</strong><br/>
+          동일한 국면이 3번 반복되면 무승부 처리됩니다. 설정에서 터치 무브(만진 말 필수 이동), 10초 블리츠, 안개 기억력 모드를 켤 수 있어요.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5) RESULT MODAL (ROUND RESULT & GRAND MATCH CHAMPION) -->
+  <div id="modalResult" class="modal-backdrop hidden">
+    <div class="washi-modal items-center text-center">
+      <div id="resultScene" class="relative w-full h-36 flex items-center justify-center mb-1 overflow-visible"></div>
+      <h2 id="resultTitle" class="font-title text-3xl text-[#286B7D] mb-1">라운드 승리!</h2>
+      <div id="resultScorePill" class="px-3.5 py-1 rounded-full bg-[#FAF3E6] border border-[#D4C0A5] text-xs font-bold text-[#4A3728] mb-1.5">
+        현재 전적 1승 0패 · 목표 3선승
+      </div>
+      <p id="resultSub" class="text-xs font-bold text-[#6E5C49] mb-3.5">다음 라운드에서는 선공이 바뀝니다!</p>
+
+      <!-- Replay Button -->
+      <button id="btnStartReplay" type="button"
+        class="btn-ghibli-sm w-full py-2 rounded-xl bg-[#FCE7A2] text-[#4A3728] font-title text-sm mb-2 flex items-center justify-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.5" fill="#FFFDF5" stroke="#4A3728" stroke-width="1.6"/>
+          <polygon points="10,8.5 16.5,12 10,15.5" fill="#3E9FB3" stroke="#4A3728" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+        <span>한 수씩 복기하기</span>
+      </button>
+
+      <div class="w-full grid grid-cols-2 gap-2">
+        <button id="btnResultLobby" type="button"
+          class="btn-ghibli py-2.5 rounded-2xl bg-[#FAF3E6] text-[#4A3728] font-title text-base cursor-pointer">로비로</button>
+        <button id="btnResultPrimary" type="button"
+          class="btn-ghibli py-2.5 rounded-2xl bg-gradient-to-b from-[#55B4C8] to-[#368CA1] text-white font-title text-base cursor-pointer">다음 라운드</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN GAME ENGINE SCRIPT (STANDALONE-SAFE) ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==================== CONSTANTS ==================== */
+      const CHARACTERS = [
+        { id: 'gobbler', name: '가블러' },
+        { id: 'chick',   name: '병아리' },
+        { id: 'duck',    name: '뒤뚱오리' },
+        { id: 'cat',     name: '숲고양이' },
+        { id: 'rabbit',  name: '아기토끼' }
+      ];
+
+      const COLORS = [
+        { id: 'teal',   name: '청록', main: '#3E9FB3', light: '#6FC7D8', dark: '#277485', accent: '#F2A154' },
+        { id: 'orange', name: '주황', main: '#EC8A3E', light: '#F8B579', dark: '#BD601E', accent: '#53B4C7' },
+        { id: 'yellow', name: '노랑', main: '#F2C64D', light: '#FCE08B', dark: '#C49222', accent: '#E87A48' },
+        { id: 'pink',   name: '분홍', main: '#E8859A', light: '#F7B3C2', dark: '#BA566D', accent: '#F7D26A' },
+        { id: 'green',  name: '초록', main: '#69B86B', light: '#99DA9A', dark: '#428745', accent: '#F5B553' },
+        { id: 'purple', name: '보라', main: '#9680CF', light: '#BEB0E8', dark: '#6750A3', accent: '#F5C45E' }
+      ];
+
+      const TARGET_OPTIONS = [
+        { val: 1, label: '1승' },
+        { val: 2, label: '2선승' },
+        { val: 3, label: '3선승' },
+        { val: 5, label: '5선승' },
+        { val: 0, label: '무제한' }
+      ];
+
+      const BONUS_RULES = [
+        { key: 'touchMove', label: '터치 무브' },
+        { key: 'blitz10',   label: '10초 블리츠' },
+        { key: 'fogMemory', label: '안개 기억력' }
+      ];
+
+      const TIME_THEMES = ['auto', 'morning', 'day', 'sunset', 'night'];
+      const THEME_LABELS = { auto: '자동', morning: '아침', day: '낮', sunset: '노을', night: '별밤' };
+
+      const EMOTES = {
+        hurry: { text: '빨리 둬~!', bg: '#FFF6E5', border: '#D97C2B', color: '#B85E1E' },
+        shock: { text: '헐?!',      bg: '#EDF8FB', border: '#3E9FB3', color: '#286B7D' },
+        tease: { text: '메롱~',     bg: '#FCEEF2', border: '#E8859A', color: '#BA566D' },
+        clap:  { text: '짝짝!',     bg: '#ECF8E8', border: '#69B86B', color: '#3E7A38' }
+      };
+
+      const WIN_LINES = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+
+      const QUIRKS = [
+        { cls: 'idle-sleep', badge: 'zZz', expr: 'sleep' },
+        { cls: 'idle-yawn',  badge: '하암~', expr: 'yawn' },
+        { cls: 'idle-look',  badge: '♪ ?', expr: 'idle' },
+        { cls: 'idle-hop',   badge: '♥ ✦', expr: 'happy' }
+      ];
+
+      /* ==================== PRECISION 2.5D PERSPECTIVE GEOMETRY ==================== */
+      const PERSP = {
+        vbW: 400,
+        vbH: 320,
+        topY: 24,
+        botY: 282,
+        topLeftX: 64,
+        topRightX: 336,
+        botLeftX: 22,
+        botRightX: 378,
+        vStops: [0.0, 0.31, 0.64, 1.0],
+        uStops: [0.0, 1 / 3, 2 / 3, 1.0],
+        rowFootYPct: [29.5, 56.5, 83.5],
+        rowScale: [0.93, 1.00, 1.06],
+        rowZ: [10, 20, 30],
+        sizeBasePct: { 1: 14.0, 2: 20.4, 3: 26.8 }
+      };
+
+      function projectUV(u, v) {
+        const y = PERSP.topY + (PERSP.botY - PERSP.topY) * v;
+        const leftX = PERSP.topLeftX + (PERSP.botLeftX - PERSP.topLeftX) * v;
+        const rightX = PERSP.topRightX + (PERSP.botRightX - PERSP.topRightX) * v;
+        return { x: leftX + (rightX - leftX) * u, y };
+      }
+
+      /* ==================== APPLICATION STATE ==================== */
+      const state = {
+        screen: 'lobby',
+        mode: 'ai',
+        aiDiff: 'medium',
+        soundOn: true,
+        bgmOn: false,
+        themeSetting: 'auto',
+        usePerspective: true,
+        rotateOnTurn: false,
+
+        // Series / Scoreboard state
+        targetWins: 3, // 0 = unlimited
+        roundNum: 1,
+        p1Wins: 0,
+        p2Wins: 0,
+        draws: 0,
+        firstPlayer: 1,
+
+        // Active rules
+        rules: { touchMove: false, blitz10: false, fogMemory: false },
+
+        // Round state
+        turn: 1,
+        winner: null, // 1 | 2 | 'draw' | null
+        winReason: '',
+        winLine: null,
+        board: Array.from({ length: 9 }, () => []),
+        reserves: { 1: [3, 3, 2, 2, 1, 1], 2: [3, 3, 2, 2, 1, 1] },
+        stateCounts: new Map(),
+        moveHistory: [], // Snapshots for replay
+
+        // Replay state
+        replay: { active: false, index: 0, timer: null },
+
+        // Blitz timer
+        blitz: { remaining: 10, interval: null },
+
+        profiles: {
+          1: { char: 'gobbler', color: 'teal', name: '나 (P1)' },
+          2: { char: 'duck', color: 'orange', name: 'AI (P2)' }
+        },
+        prefs: {
+          aiP1: { char: 'gobbler', color: 'teal' },
+          aiP2: { char: 'duck', color: 'orange' },
+          localP1: { char: 'gobbler', color: 'teal' },
+          localP2: { char: 'chick', color: 'orange' },
+          onlineMy: { char: 'gobbler', color: 'teal' },
+          aiTarget: 3,
+          localTarget: 3,
+          onlineTarget: 3,
+          aiRules: { touchMove: false, blitz10: false, fogMemory: false },
+          localRules: { touchMove: false, blitz10: false, fogMemory: false },
+          onlineRules: { touchMove: false, blitz10: false, fogMemory: false }
+        },
+        selected: null,
+        lockedTouchPiece: null, // Enforced when touchMove is ON
+        lastGobbleCell: -1,
+        lastRevealCell: -1,
+        aiBusy: false,
+        online: { active: false, roomCode: null, myRole: 1, connected: false, pingTimer: null, lastPong: 0 },
+        reserveQuirks: { 1: [0, 2, 1, 3, 2, 0], 2: [1, 3, 0, 2, 3, 1] }
+      };
+
+      /* ==================== PWA INLINE ICON & MANIFEST ==================== */
+      function initPWA() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#6EBCE8"/>
+          <path d="M0 84 Q64 68 128 84 L128 128 L0 128 Z" fill="#7CC059"/>
+          <path d="M66 28 C70 12 84 8 87 16 C90 22 80 30 70 32 Z" fill="#F2A154" stroke="#4A3728" stroke-width="3"/>
+          <path d="M28 106 C27 64 31 28 64 28 C97 28 101 64 100 106 C100 112 87 115 64 115 C41 115 28 112 28 106 Z" fill="#3E9FB3" stroke="#4A3728" stroke-width="3.2"/>
+          <ellipse cx="53" cy="56" rx="10" ry="11" fill="#FFFDF5" stroke="#4A3728" stroke-width="2.5"/>
+          <ellipse cx="75" cy="56" rx="10" ry="11" fill="#FFFDF5" stroke="#4A3728" stroke-width="2.5"/>
+          <circle cx="55" cy="56" r="4" fill="#4A3728"/><circle cx="73" cy="56" r="4" fill="#4A3728"/>
+          <path d="M44 74 Q64 70 84 74 C84 94 75 101 64 101 C53 101 44 94 44 74 Z" fill="#422920" stroke="#4A3728" stroke-width="2.5"/>
+          <rect x="59" y="73" width="10" height="8" rx="2" fill="#FFFDF5"/>
+        </svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        document.getElementById('faviconLink').href = iconUrl;
+        document.getElementById('appleIconLink').href = iconUrl;
+
+        try {
+          const manifest = {
+            name: '가블리트 가블러즈',
+            short_name: '가블리트',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#6EBCE8',
+            theme_color: '#6EBCE8',
+            icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+      }
+
+      /* ==================== WEB AUDIO SFX + PROCEDURAL GHIBLI WALTZ BGM ==================== */
+      let audioCtx = null;
+      let bgmTimer = null;
+      let bgmStep = 0;
+
+      function unlockAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      // iOS Safari immediate audio unlock on very first pointerdown/touchstart
+      ['pointerdown', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, () => { unlockAudio(); }, { once: true, passive: true });
+      });
+
+      function playSound(type) {
+        if (!state.soundOn) return;
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === 'select') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(540, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now); osc.stop(now + 0.09);
+          } else if (type === 'place') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(290, now);
+            osc.frequency.exponentialRampToValueAtTime(440, now + 0.09);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            osc.start(now); osc.stop(now + 0.12);
+          } else if (type === 'gobble') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.14);
+            osc.frequency.exponentialRampToValueAtTime(560, now + 0.28);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.32);
+          } else if (type === 'reveal') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
+            gain.gain.setValueAtTime(0.13, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.start(now); osc.stop(now + 0.19);
+          } else if (type === 'tick') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now); osc.stop(now + 0.06);
+          } else if (type === 'emote') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(920, now + 0.1);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.start(now); osc.stop(now + 0.14);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = 'triangle'; o.connect(g); g.connect(ctx.destination);
+              const t = now + idx * 0.09;
+              o.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.15, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+              o.start(t); o.stop(t + 0.34);
+            });
+          } else if (type === 'lose') {
+            [392, 349.23, 311.13, 261.63].forEach((freq, idx) => {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = 'sine'; o.connect(g); g.connect(ctx.destination);
+              const t = now + idx * 0.12;
+              o.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.13, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+              o.start(t); o.stop(t + 0.3);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // Cozy 3/4 Ghibli Music-Box Waltz Melody (C Major / A minor gentle loop)
+      const WALTZ_MELODY = [
+        523.25, 659.25, 783.99,  880.00, 783.99, 659.25,
+        587.33, 698.46, 880.00,  783.99, 0,      659.25,
+        523.25, 659.25, 783.99,  1046.5, 987.77, 880.00,
+        783.99, 659.25, 587.33,  523.25, 0,      0
+      ];
+      const WALTZ_BASS = [
+        261.63, 329.63, 329.63,  220.00, 261.63, 261.63,
+        174.61, 220.00, 220.00,  196.00, 246.94, 246.94,
+        261.63, 329.63, 329.63,  220.00, 261.63, 261.63,
+        196.00, 246.94, 246.94,  261.63, 329.63, 261.63
+      ];
+
+      function startBGM() {
+        stopBGM();
+        if (!state.bgmOn) return;
+        bgmTimer = setInterval(() => {
+          if (!state.bgmOn) return;
+          const ctx = unlockAudio();
+          if (!ctx || ctx.state !== 'running') return;
+          const now = ctx.currentTime;
+          const mFreq = WALTZ_MELODY[bgmStep % WALTZ_MELODY.length];
+          const bFreq = WALTZ_BASS[bgmStep % WALTZ_BASS.length];
+          bgmStep++;
+
+          if (mFreq > 0) {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(mFreq, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.045, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now); o.stop(now + 0.58);
+          }
+          if (bFreq > 0) {
+            const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+            o2.type = 'triangle';
+            o2.frequency.setValueAtTime(bFreq, now);
+            g2.gain.setValueAtTime(0.02, now);
+            g2.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+            o2.connect(g2); g2.connect(ctx.destination);
+            o2.start(now); o2.stop(now + 0.45);
+          }
+        }, 430);
+      }
+
+      function stopBGM() {
+        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      }
+
+      /* ==================== LIVING TIME-OF-DAY MEADOW THEMES ==================== */
+      function resolveActiveTheme() {
+        if (state.themeSetting !== 'auto') return state.themeSetting;
+        const h = new Date().getHours();
+        if (h >= 5 && h <= 8) return 'morning';
+        if (h >= 9 && h <= 16) return 'day';
+        if (h >= 17 && h <= 19) return 'sunset';
+        return 'night';
+      }
+
+      function applyTimeTheme() {
+        const active = resolveActiveTheme();
+        const bg = document.getElementById('ghibliBg');
+        bg.className = `ghibli-bg theme-${active}`;
+
+        const metaTheme = document.getElementById('metaThemeColor');
+        const celestial = document.getElementById('bgCelestial');
+        const ambient = document.getElementById('bgAmbientLayer');
+        const hillBack = document.getElementById('hillBack');
+        const hillMid = document.getElementById('hillMid');
+        const hillFront = document.getElementById('hillFront');
+
+        if (active === 'morning') {
+          metaTheme.content = '#98C5E8';
+          hillBack.setAttribute('fill', '#A6CFA8');
+          hillMid.setAttribute('fill', '#97CE7F');
+          hillFront.setAttribute('fill', '#74B260');
+          celestial.innerHTML = `<circle cx="325" cy="95" r="34" fill="#FFF2C6" fill-opacity="0.72"/>
+            <rect x="0" y="160" width="400" height="80" fill="url(#mistGrad)"/>
+            <defs><linearGradient id="mistGrad" x1="0" y1="160" x2="0" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF8" stop-opacity="0"/><stop offset="1" stop-color="#FFFDF8" stop-opacity="0.5"/></linearGradient></defs>`;
+          ambient.innerHTML = createPetalsHTML('#FFFDF5', '#FDE2E9');
+        } else if (active === 'day') {
+          metaTheme.content = '#6EBCE8';
+          hillBack.setAttribute('fill', '#89C79B');
+          hillMid.setAttribute('fill', '#86CA64');
+          hillFront.setAttribute('fill', '#6BB34B');
+          celestial.innerHTML = '';
+          ambient.innerHTML = createPetalsHTML('#FFFDF5', '#FDE2E9');
+        } else if (active === 'sunset') {
+          metaTheme.content = '#5C528A';
+          hillBack.setAttribute('fill', '#9A8363');
+          hillMid.setAttribute('fill', '#8D9E53');
+          hillFront.setAttribute('fill', '#63783A');
+          celestial.innerHTML = `<circle cx="310" cy="145" r="42" fill="#FFE09C" fill-opacity="0.55"/><circle cx="310" cy="145" r="26" fill="#FFF3C4" fill-opacity="0.88"/>`;
+          ambient.innerHTML = createPetalsHTML('#FFE4B8', '#FBC4A8');
+        } else {
+          // Starry Firefly Night
+          metaTheme.content = '#161F42';
+          hillBack.setAttribute('fill', '#284A49');
+          hillMid.setAttribute('fill', '#244A3D');
+          hillFront.setAttribute('fill', '#19362C');
+          celestial.innerHTML = `
+            <path d="M325 46 A20 20 0 1 0 348 72 A15 15 0 1 1 325 46 Z" fill="#FFF6C4" opacity="0.92"/>
+            <circle cx="62" cy="44" r="2" fill="#FFFDF5" class="star-twinkle"/>
+            <circle cx="145" cy="30" r="1.6" fill="#FFFDF5" class="star-twinkle" style="animation-delay:0.7s"/>
+            <circle cx="220" cy="58" r="2.2" fill="#FCE7A2" class="star-twinkle" style="animation-delay:1.3s"/>
+            <circle cx="280" cy="34" r="1.5" fill="#FFFDF5" class="star-twinkle" style="animation-delay:0.4s"/>
+            <circle cx="95" cy="86" r="1.6" fill="#FCE7A2" class="star-twinkle" style="animation-delay:1.8s"/>`;
+          ambient.innerHTML = [
+            { l: '14%', b: '18%', s: 9, d: 4.5 }, { l: '32%', b: '26%', s: 7, d: 5.2 },
+            { l: '64%', b: '20%', s: 10, d: 4.1 }, { l: '82%', b: '30%', s: 8, d: 5.8 },
+            { l: '48%', b: '12%', s: 8, d: 4.9 }
+          ].map((f, i) => `<div class="firefly" style="left:${f.l}; bottom:${f.b}; width:${f.s}px; height:${f.s}px; animation-duration:${f.d}s; animation-delay:-${i * 1.1}s;"></div>`).join('');
+        }
+        updateHeaderIcons();
+      }
+
+      function createPetalsHTML(c1, c2) {
+        return `
+          <svg class="petal" style="left:14%; width:11px; animation-duration:15s; animation-delay:-2s;" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2" fill="${c1}"/></svg>
+          <svg class="petal" style="left:50%; width:11px; animation-duration:18s; animation-delay:-8s;" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="4.5" ry="2.6" fill="${c2}" transform="rotate(-25 8 8)"/></svg>
+          <svg class="petal" style="left:78%; width:10px; animation-duration:14s; animation-delay:-5s;" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="${c1}"/></svg>`;
+      }
+
+      /* ==================== CUSTOM HAND-DRAWN GHIBLI SVG ICONS ==================== */
+      function getThemeSVG(setting) {
+        const active = setting === 'auto' ? resolveActiveTheme() : setting;
+        if (active === 'night') {
+          return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M15.5 5 A7 7 0 1 0 19 15.5 A5.5 5.5 0 1 1 15.5 5 Z" fill="#FCE068" stroke="#4A3728" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+        }
+        if (active === 'sunset') {
+          return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4 16 H20" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/><path d="M7 16 A5 5 0 0 1 17 16" fill="#F0944D" stroke="#4A3728" stroke-width="1.5"/></svg>`;
+        }
+        return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#FCE068" stroke="#4A3728" stroke-width="1.5"/><path d="M12 3.5 V5.5 M12 18.5 V20.5 M3.5 12 H5.5 M18.5 12 H20.5 M6 6 L7.5 7.5 M16.5 16.5 L18 18 M18 6 L16.5 7.5 M7.5 16.5 L6 18" stroke="#4A3728" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+      }
+
+      function getBgmSVG(on) {
+        return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+          <path d="M9 17.5 V7 L19 5 V15.5" stroke="#4A3728" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6.8" cy="17.5" r="2.4" fill="${on ? '#55B4C8' : '#D5C8B8'}" stroke="#4A3728" stroke-width="1.5"/>
+          <circle cx="16.8" cy="15.5" r="2.4" fill="${on ? '#55B4C8' : '#D5C8B8'}" stroke="#4A3728" stroke-width="1.5"/>
+          ${on ? '' : '<path d="M4 4 L20 20" stroke="#D9534F" stroke-width="1.8" stroke-linecap="round"/>'}
+        </svg>`;
+      }
+
+      function getSpeakerSVG(on) {
+        if (on) {
+          return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+            <path d="M4 9.5 H8 L13.5 5.2 V18.8 L8 14.5 H4 C3.4 14.5 3 14.1 3 13.5 V10.5 C3 9.9 3.4 9.5 4 9.5 Z" fill="#F0B166" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16.5 9 C18 10.5 18 13.5 16.5 15" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19 6.5 C21.5 9.5 21.5 14.5 19 17.5" stroke="#3E9FB3" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`;
+        }
+        return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+          <path d="M4 9.5 H8 L13.5 5.2 V18.8 L8 14.5 H4 C3.4 14.5 3 14.1 3 13.5 V10.5 C3 9.9 3.4 9.5 4 9.5 Z" fill="#D5C8B8" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16.5 9.5 L21 14.5 M21 9.5 L16.5 14.5" stroke="#D9534F" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      function getStarPipSVG(filled) {
+        return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2 L12.3 7 L17.8 7.6 L13.6 11.3 L14.8 16.8 L10 14 L5.2 16.8 L6.4 11.3 L2.2 7.6 L7.7 7 Z"
+            fill="${filled ? '#FCE068' : 'rgba(255,253,245,0.65)'}" stroke="#4A3728" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function getColorObj(colorId) {
+        return COLORS.find(c => c.id === colorId) || COLORS[0];
+      }
+
+      function createCharacterSVG(charId, colorId, expr = 'idle') {
+        const c = getColorObj(colorId);
+        const ink = '#4A3728';
+        let crest = '', body = '', eyes = '', mouth = '';
+
+        if (charId === 'gobbler') {
+          crest = `<path d="M51 22 C54 10 64 7 66 13 C68 18 61 24 54 25 Z" fill="${c.accent}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>`;
+          body = `<path d="M22 92 C21 56 24 24 50 24 C76 24 79 56 78 92 C78 96 68 98 50 98 C32 98 22 96 22 92 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M31 35 C34 29 44 27 52 28" stroke="${c.light}" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>`;
+        } else if (charId === 'chick') {
+          crest = `<path d="M46 25 C44 15 48 13 50 19 C52 13 56 15 54 25" fill="${c.main}" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+          body = `<path d="M21 91 C19 60 25 25 50 25 C75 25 81 60 79 91 C79 96 68 98 50 98 C32 98 21 96 21 91 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M24 68 C17 65 17 76 24 78" fill="${c.light}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M76 68 C83 65 83 76 76 78" fill="${c.light}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+        } else if (charId === 'duck') {
+          crest = `<path d="M48 25 C47 16 53 14 54 24" fill="${c.main}" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+          body = `<path d="M22 92 C21 58 27 25 50 25 C73 25 79 58 78 92 C78 96 68 98 50 98 C32 98 22 96 22 92 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>
+                  <ellipse cx="42" cy="36" rx="8" ry="4" fill="${c.light}" opacity="0.65" transform="rotate(-18 42 36)"/>`;
+        } else if (charId === 'cat') {
+          crest = `<path d="M29 36 L25 14 L42 26 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+                   <path d="M71 36 L75 14 L58 26 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+                   <path d="M30 30 L28 19 L38 26 Z" fill="#F7C6CF"/><path d="M70 30 L72 19 L62 26 Z" fill="#F7C6CF"/>`;
+          body = `<path d="M23 92 C22 58 25 26 50 26 C75 26 78 58 77 92 C77 96 67 98 50 98 C33 98 23 96 23 92 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M45 27 V34 M50 26 V35 M55 27 V34" stroke="${c.dark}" stroke-width="2.2" stroke-linecap="round"/>`;
+        } else {
+          crest = `<ellipse cx="40" cy="18" rx="6.5" ry="15" transform="rotate(-8 40 18)" fill="${c.main}" stroke="${ink}" stroke-width="2.2"/>
+                   <ellipse cx="60" cy="18" rx="6.5" ry="15" transform="rotate(8 60 18)" fill="${c.main}" stroke="${ink}" stroke-width="2.2"/>
+                   <ellipse cx="40" cy="19" rx="3" ry="9" transform="rotate(-8 40 19)" fill="#F7C6CF"/>
+                   <ellipse cx="60" cy="19" rx="3" ry="9" transform="rotate(8 60 19)" fill="#F7C6CF"/>`;
+          body = `<path d="M23 92 C22 60 26 28 50 28 C74 28 78 60 77 92 C77 96 67 98 50 98 C33 98 23 96 23 92 Z" fill="${c.main}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>`;
+        }
+
+        const cheeks = `<ellipse cx="32" cy="58" rx="4.5" ry="2.6" fill="#F497A9" opacity="0.65"/><ellipse cx="68" cy="58" rx="4.5" ry="2.6" fill="#F497A9" opacity="0.65"/>`;
+
+        if (expr === 'sleep') {
+          eyes = `<path d="M35 49 Q41 53 46 49" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M54 49 Q59 53 65 49" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" fill="none"/>`;
+        } else if (expr === 'dizzy') {
+          eyes = `<circle cx="40" cy="48" r="6" fill="#FFFDF5" stroke="${ink}" stroke-width="1.8"/><path d="M38 48 C38 46 42 46 42 48 C42 50 37 50 37 47" stroke="${ink}" stroke-width="1.5" fill="none"/><circle cx="60" cy="48" r="6" fill="#FFFDF5" stroke="${ink}" stroke-width="1.8"/><path d="M58 48 C58 46 62 46 62 48 C62 50 57 50 57 47" stroke="${ink}" stroke-width="1.5" fill="none"/>`;
+        } else if (expr === 'win') {
+          eyes = `<path d="M40 41 L42 46 L47 47 L42.5 50 L44 55 L40 52 L36 55 L37.5 50 L33 47 L38 46 Z" fill="#FCE068" stroke="${ink}" stroke-width="1.4"/><path d="M60 41 L62 46 L67 47 L62.5 50 L64 55 L60 52 L56 55 L57.5 50 L53 47 L58 46 Z" fill="#FCE068" stroke="${ink}" stroke-width="1.4"/>`;
+        } else if (expr === 'lose') {
+          eyes = `<path d="M35 46 L45 51 M45 46 L35 51" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M55 46 L65 51 M65 46 L55 51" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M36 53 V74 M42 53 V72 M58 53 V72 M64 53 V74" stroke="#7CCAF2" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>`;
+        } else if (expr === 'scared') {
+          eyes = `<circle cx="40" cy="48" r="6.5" fill="#FFFDF5" stroke="${ink}" stroke-width="2"/><circle cx="60" cy="48" r="6.5" fill="#FFFDF5" stroke="${ink}" stroke-width="2"/><circle cx="40" cy="48" r="2" fill="${ink}"/><circle cx="60" cy="48" r="2" fill="${ink}"/><path d="M72 34 C76 39 76 44 72 44 C68 44 68 39 72 34 Z" fill="#8CD4F7" stroke="${ink}" stroke-width="1.4"/>`;
+        } else if (expr === 'happy') {
+          eyes = `<path d="M35 50 Q40 43 45 50" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M55 50 Q60 43 65 50" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+        } else {
+          if (charId === 'gobbler') {
+            eyes = `<ellipse cx="42" cy="47" rx="8.5" ry="9.5" fill="#FFFDF5" stroke="${ink}" stroke-width="2"/><ellipse cx="58" cy="47" rx="8.5" ry="9.5" fill="#FFFDF5" stroke="${ink}" stroke-width="2"/><circle cx="43" cy="47" r="3.2" fill="${ink}"/><circle cx="57" cy="47" r="3.2" fill="${ink}"/><circle cx="44.2" cy="45.6" r="1.2" fill="#FFFFFF"/><circle cx="58.2" cy="45.6" r="1.2" fill="#FFFFFF"/>`;
+          } else {
+            eyes = `<circle cx="40" cy="48" r="4.3" fill="${ink}"/><circle cx="60" cy="48" r="4.3" fill="${ink}"/><circle cx="41.4" cy="46.5" r="1.5" fill="#FFFFFF"/><circle cx="61.4" cy="46.5" r="1.5" fill="#FFFFFF"/>`;
+          }
+        }
+
+        if (expr === 'gobble') {
+          mouth = `<ellipse cx="50" cy="70" rx="17" ry="15" fill="#3D241C" stroke="${ink}" stroke-width="2.2"/><rect x="45" y="56" width="10" height="6" rx="1.5" fill="#FFFDF5" stroke="${ink}" stroke-width="1.4"/><ellipse cx="50" cy="79" rx="9" ry="5" fill="#F08A9B"/>`;
+        } else if (expr === 'yawn') {
+          mouth = `<ellipse cx="50" cy="66" rx="7.5" ry="9" fill="#522F25" stroke="${ink}" stroke-width="2"/><ellipse cx="50" cy="71" rx="4.5" ry="3" fill="#F08A9B"/>`;
+        } else if (expr === 'scared' || expr === 'lose') {
+          mouth = `<path d="M40 69 Q45 63 50 68 Q55 63 60 69" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" fill="none"/>`;
+        } else if (expr === 'sleep') {
+          mouth = `<circle cx="50" cy="63" r="3" fill="#522F25"/><circle cx="57" cy="60" r="5" fill="#DDF4FF" fill-opacity="0.82" stroke="#7CCAF2" stroke-width="1.4"/>`;
+        } else if (charId === 'gobbler') {
+          mouth = `<path d="M35 61 Q50 58 65 61 C65 76 58 82 50 82 C42 82 35 76 35 61 Z" fill="#422920" stroke="${ink}" stroke-width="2"/><rect x="46" y="60.5" width="8" height="6.5" rx="1.5" fill="#FFFDF5" stroke="${ink}" stroke-width="1.4"/><ellipse cx="50" cy="77" rx="8.5" ry="4" fill="#F28FA1"/>`;
+        } else if (charId === 'chick') {
+          mouth = `<polygon points="44,57 56,57 50,66" fill="#F5A63B" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        } else if (charId === 'duck') {
+          mouth = `<ellipse cx="50" cy="62" rx="11.5" ry="5.5" fill="#F5B242" stroke="${ink}" stroke-width="1.9"/><path d="M42 62 Q50 65 58 62" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`;
+        } else {
+          mouth = `<path d="M43 60 Q46.5 64 50 60 Q53.5 64 57 60" stroke="${ink}" stroke-width="2.1" stroke-linecap="round" fill="none"/><polygon points="48,55 52,55 50,58" fill="#E8859A"/>`;
+        }
+
+        return `<svg class="w-full h-full overflow-visible block" viewBox="0 0 100 104" fill="none">
+          <ellipse cx="50" cy="96" rx="28" ry="5.5" fill="#3B5E28" fill-opacity="0.28"/>
+          ${crest}${body}${cheeks}${eyes}${mouth}
+        </svg>`;
+      }
+
+      /* ==================== CORE RULES, REPETITION & LIFT-REVEAL PRECISION ==================== */
+      function getTop(cellIdx, board = state.board) {
+        const s = board[cellIdx];
+        return s.length ? s[s.length - 1] : null;
+      }
+
+      function canPlaceOnCell(pieceSize, targetIdx, source, fromIdx, board = state.board) {
+        if (source === 'board' && fromIdx === targetIdx) return false;
+        const top = getTop(targetIdx, board);
+        return !top || pieceSize > top.size;
+      }
+
+      function hasLegalDestination(piece) {
+        for (let i = 0; i < 9; i++) {
+          if (canPlaceOnCell(piece.size, i, piece.source, piece.index)) return true;
+        }
+        return false;
+      }
+
+      function checkWinnersOnBoard(board) {
+        let p1Win = null, p2Win = null;
+        for (const line of WIN_LINES) {
+          const [a, b, c] = line;
+          const ta = getTop(a, board), tb = getTop(b, board), tc = getTop(c, board);
+          if (ta && tb && tc && ta.owner === tb.owner && tb.owner === tc.owner) {
+            if (ta.owner === 1 && !p1Win) p1Win = line;
+            if (ta.owner === 2 && !p2Win) p2Win = line;
+          }
+        }
+        return { p1Win, p2Win };
+      }
+
+      function serializeBoardKey(board, turn) {
+        return turn + '|' + board.map(s => s.map(p => `${p.owner}${p.size}`).join('')).join(',');
+      }
+
+      function saveReplaySnapshot() {
+        state.moveHistory.push({
+          board: state.board.map(s => s.map(p => ({ ...p }))),
+          reserves: { 1: [...state.reserves[1]], 2: [...state.reserves[2]] },
+          turn: state.turn,
+          winLine: state.winLine ? [...state.winLine] : null
+        });
+      }
+
+      function executeMove(move, isRemote = false) {
+        if (state.winner || state.replay.active) return false;
+        const { player, source, index, size, to } = move;
+        if (player !== state.turn) return false;
+        if (!canPlaceOnCell(size, to, source, index)) return false;
+
+        let liftedRevealedOppLine = null;
+        let wasReveal = false;
+        const opp = player === 1 ? 2 : 1;
+
+        if (source === 'reserve') {
+          const rIdx = state.reserves[player].indexOf(size);
+          if (rIdx === -1) return false;
+          state.reserves[player].splice(rIdx, 1);
+        } else {
+          const fromStack = state.board[index];
+          if (!fromStack.length) return false;
+          const top = fromStack[fromStack.length - 1];
+          if (top.owner !== player || top.size !== size) return false;
+          fromStack.pop();
+          if (fromStack.length > 0) {
+            wasReveal = true;
+            state.lastRevealCell = index;
+          }
+          // Official Rule Precision: check if lifting exposes opponent's 3-in-a-row
+          const midCheck = checkWinnersOnBoard(state.board);
+          liftedRevealedOppLine = opp === 1 ? midCheck.p1Win : midCheck.p2Win;
+        }
+
+        const isGobble = Boolean(getTop(to));
+        state.board[to].push({ owner: player, size });
+        state.selected = null;
+        state.lockedTouchPiece = null;
+        state.lastGobbleCell = isGobble ? to : -1;
+
+        if (isGobble) {
+          playSound('gobble');
+          triggerBoardShake();
+          spawnGobbleFX(to);
+        } else if (wasReveal) {
+          playSound('reveal');
+          spawnRevealFX(index);
+        } else {
+          playSound('place');
+        }
+
+        // Final win check: if lift revealed opponent 3-in-a-row AND placing did NOT break it, opponent wins immediately!
+        const finalCheck = checkWinnersOnBoard(state.board);
+        const oppFinalLine = opp === 1 ? finalCheck.p1Win : finalCheck.p2Win;
+        const myFinalLine = player === 1 ? finalCheck.p1Win : finalCheck.p2Win;
+
+        if (liftedRevealedOppLine && oppFinalLine) {
+          state.winner = opp;
+          state.winLine = oppFinalLine;
+          state.winReason = '말을 들어 올리다 상대 3목이 드러났어요!';
+        } else if (myFinalLine) {
+          state.winner = player;
+          state.winLine = myFinalLine;
+          state.winReason = '멋진 3목 완성!';
+        } else if (oppFinalLine) {
+          state.winner = opp;
+          state.winLine = oppFinalLine;
+          state.winReason = '상대방의 3목이 완성되었어요!';
+        } else {
+          state.turn = opp;
+          // Threefold Repetition Draw Check
+          const key = serializeBoardKey(state.board, state.turn);
+          const count = (state.stateCounts.get(key) || 0) + 1;
+          state.stateCounts.set(key, count);
+          if (count >= 3) {
+            state.winner = 'draw';
+            state.winReason = '3회 동일 국면 무승부!';
+          }
+        }
+
+        saveReplaySnapshot();
+
+        if (state.winner) {
+          stopBlitzTimer();
+          if (state.winner === 1) state.p1Wins++;
+          else if (state.winner === 2) state.p2Wins++;
+          else if (state.winner === 'draw') state.draws++;
+        } else {
+          resetBlitzTimer();
+        }
+
+        renderGame();
+
+        if (state.mode === 'online' && !isRemote) {
+          sendOnlinePacket({ type: 'move', move });
+        }
+
+        if (state.winner) {
+          setTimeout(() => showResultModal(), 620);
+        } else if (state.mode === 'ai' && state.turn === 2) {
+          scheduleAIMove();
+        }
+        return true;
+      }
+
+      /* ==================== 10s BLITZ TIMER ==================== */
+      function stopBlitzTimer() {
+        if (state.blitz.interval) { clearInterval(state.blitz.interval); state.blitz.interval = null; }
+      }
+
+      function resetBlitzTimer() {
+        stopBlitzTimer();
+        const badge = document.getElementById('blitzTimerBadge');
+        if (!state.rules.blitz10 || state.winner || state.replay.active) {
+          badge.classList.add('hidden');
+          badge.classList.remove('flex');
+          return;
+        }
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        state.blitz.remaining = 10;
+        document.getElementById('blitzTimerText').textContent = '10';
+
+        state.blitz.interval = setInterval(() => {
+          if (state.winner || state.screen !== 'game' || state.replay.active) {
+            stopBlitzTimer();
+            return;
+          }
+          state.blitz.remaining--;
+          const txt = document.getElementById('blitzTimerText');
+          txt.textContent = String(Math.max(0, state.blitz.remaining));
+
+          if (state.blitz.remaining <= 3 && state.blitz.remaining > 0) {
+            playSound('tick');
+            renderReserves(); // Triggers sweating/shivering on active player's pieces
+          }
+          if (state.blitz.remaining <= 0) {
+            stopBlitzTimer();
+            // Timeout awards round to opponent
+            const opp = state.turn === 1 ? 2 : 1;
+            state.winner = opp;
+            state.winReason = '10초 시간 초과!';
+            if (opp === 1) state.p1Wins++; else state.p2Wins++;
+            renderGame();
+            showToast('시간 초과!');
+            setTimeout(() => showResultModal(), 450);
+          }
+        }, 1000);
+      }
+
+      /* ==================== HARD AI WITH TRANSPOSITION TABLE CACHING ==================== */
+      const aiTransposition = new Map();
+      const AI_TT_MAX = 25000;
+
+      function getAllMoves(board, reserves, player) {
+        const moves = [];
+        const triedSizes = new Set();
+        for (const size of reserves[player]) {
+          if (triedSizes.has(size)) continue;
+          triedSizes.add(size);
+          for (let to = 0; to < 9; to++) {
+            const top = getTop(to, board);
+            if (!top || size > top.size) moves.push({ player, source: 'reserve', index: -1, size, to });
+          }
+        }
+        for (let from = 0; from < 9; from++) {
+          const top = getTop(from, board);
+          if (!top || top.owner !== player) continue;
+          for (let to = 0; to < 9; to++) {
+            if (from === to) continue;
+            const tTop = getTop(to, board);
+            if (!tTop || top.size > tTop.size) moves.push({ player, source: 'board', index: from, size: top.size, to });
+          }
+        }
+        return moves;
+      }
+
+      function evaluateBoard(board) {
+        let score = 0;
+        for (const [a, b, c] of WIN_LINES) {
+          const tops = [getTop(a, board), getTop(b, board), getTop(c, board)];
+          let c1 = 0, c2 = 0;
+          tops.forEach(t => { if (t) { if (t.owner === 2) c2++; else c1++; } });
+          if (c2 === 3) return 10000;
+          if (c1 === 3) return -10000;
+          if (c2 === 2 && c1 === 0) score += 48;
+          if (c1 === 2 && c2 === 0) score -= 54;
+          if (c2 === 1 && c1 === 0) score += 8;
+          if (c1 === 1 && c2 === 0) score -= 8;
+        }
+        const center = getTop(4, board);
+        if (center) score += (center.owner === 2 ? 18 : -18) * center.size;
+        return score;
+      }
+
+      function cloneSim(board, reserves) {
+        return {
+          board: board.map(s => s.map(p => ({ ...p }))),
+          reserves: { 1: [...reserves[1]], 2: [...reserves[2]] }
+        };
+      }
+
+      function applySimMove(board, reserves, move) {
+        if (move.source === 'reserve') {
+          reserves[move.player].splice(reserves[move.player].indexOf(move.size), 1);
+        } else {
+          board[move.index].pop();
+        }
+        board[move.to].push({ owner: move.player, size: move.size });
+      }
+
+      function minimax(board, reserves, depth, alpha, beta, isMax) {
+        const ttKey = `${depth}|${isMax ? 2 : 1}|${reserves[1].join('')}/${reserves[2].join('')}|${serializeBoardKey(board, isMax ? 2 : 1)}`;
+        if (aiTransposition.has(ttKey)) return aiTransposition.get(ttKey);
+
+        const { p1Win, p2Win } = checkWinnersOnBoard(board);
+        if (p2Win) return 10000 + depth * 10;
+        if (p1Win) return -10000 - depth * 10;
+        if (depth === 0) return evaluateBoard(board);
+
+        const moves = getAllMoves(board, reserves, isMax ? 2 : 1);
+        if (!moves.length) return 0;
+
+        let best = isMax ? -Infinity : Infinity;
+        for (const m of moves) {
+          const sim = cloneSim(board, reserves);
+          applySimMove(sim.board, sim.reserves, m);
+          const val = minimax(sim.board, sim.reserves, depth - 1, alpha, beta, !isMax);
+          if (isMax) {
+            if (val > best) best = val;
+            if (best > alpha) alpha = best;
+          } else {
+            if (val < best) best = val;
+            if (best < beta) beta = best;
+          }
+          if (beta <= alpha) break;
+        }
+
+        if (aiTransposition.size >= AI_TT_MAX) aiTransposition.clear();
+        aiTransposition.set(ttKey, best);
+        return best;
+      }
+
+      function pickAIMove() {
+        const moves = getAllMoves(state.board, state.reserves, 2);
+        if (!moves.length) return null;
+        for (let i = moves.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [moves[i], moves[j]] = [moves[j], moves[i]];
+        }
+        if (state.aiDiff === 'easy' && Math.random() < 0.55) return moves[0];
+
+        const depth = state.aiDiff === 'hard' ? 2 : 1;
+        let bestScore = -Infinity, bestMove = moves[0];
+        for (const m of moves) {
+          const sim = cloneSim(state.board, state.reserves);
+          applySimMove(sim.board, sim.reserves, m);
+          const score = minimax(sim.board, sim.reserves, depth, -Infinity, Infinity, false);
+          if (score > bestScore) { bestScore = score; bestMove = m; }
+        }
+        return bestMove;
+      }
+
+      function scheduleAIMove() {
+        if (state.aiBusy || state.winner) return;
+        state.aiBusy = true;
+        renderTurnIndicators();
+        setTimeout(() => {
+          state.aiBusy = false;
+          if (state.screen !== 'game' || state.mode !== 'ai' || state.turn !== 2 || state.winner) return;
+          const move = pickAIMove();
+          if (move) executeMove(move);
+        }, 560);
+      }
+
+      /* ==================== FX, FULL-BELLY RUMBLE & EMOTES ==================== */
+      function triggerBoardShake() {
+        const el = isUsingPerspective() ? document.getElementById('perspBoardWrap') : document.getElementById('flatBoardShell');
+        el.classList.remove('board-shake');
+        void el.offsetWidth;
+        el.classList.add('board-shake');
+      }
+
+      function getCellScreenCenter(cellIdx) {
+        if (isUsingPerspective()) {
+          const wrap = document.getElementById('perspBoardWrap');
+          const rect = wrap.getBoundingClientRect();
+          const row = Math.floor(cellIdx / 3), col = cellIdx % 3;
+          const u = (PERSP.uStops[col] + PERSP.uStops[col + 1]) * 0.5;
+          const v = (PERSP.vStops[row] + PERSP.vStops[row + 1]) * 0.5;
+          const pt = projectUV(u, v);
+          return { x: rect.left + (pt.x / PERSP.vbW) * rect.width, y: rect.top + (pt.y / PERSP.vbH) * rect.height };
+        } else {
+          const cellEl = document.querySelector(`#flatBoardGrid [data-cell="${cellIdx}"]`);
+          if (!cellEl) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+          const r = cellEl.getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+      }
+
+      function spawnGobbleFX(cellIdx) {
+        const pos = getCellScreenCenter(cellIdx);
+        const pop = document.createElement('div');
+        pop.className = 'fx-float font-title text-2xl text-[#FFFDF5] px-3 py-1 rounded-full bg-[#E87A3E] border-2 border-[#4A3728] shadow-md';
+        pop.style.left = `${pos.x}px`; pop.style.top = `${pos.y - 18}px`;
+        pop.textContent = '꿀꺽!!';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1050);
+
+        const leafColors = ['#82C46C', '#A6DF8A', '#FCE07A', '#F7B3C2'];
+        for (let i = 0; i < 8; i++) {
+          const leaf = document.createElement('div');
+          leaf.className = 'fx-leaf';
+          const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+          const dist = 34 + Math.random() * 28;
+          leaf.style.left = `${pos.x}px`; leaf.style.top = `${pos.y}px`;
+          leaf.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          leaf.style.setProperty('--dy', `${Math.sin(angle) * dist - 12}px`);
+          leaf.style.setProperty('--rot', `${(Math.random() - 0.5) * 240}deg`);
+          leaf.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="3.5" fill="${leafColors[i % leafColors.length]}" stroke="#4A3728" stroke-width="1.2"/></svg>`;
+          document.body.appendChild(leaf);
+          setTimeout(() => leaf.remove(), 860);
+        }
+      }
+
+      function spawnRevealFX(cellIdx) {
+        const pos = getCellScreenCenter(cellIdx);
+        const pop = document.createElement('div');
+        pop.className = 'fx-float font-title text-xl text-[#4A3728] px-2.5 py-0.5 rounded-full bg-[#FCE7A2] border-2 border-[#4A3728]';
+        pop.style.left = `${pos.x}px`; pop.style.top = `${pos.y - 16}px`;
+        pop.textContent = '뿅!';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 980);
+      }
+
+      // Full-Belly "꼬르륵~" Periodic Animation (Disabled in Fog Memory Mode)
+      setInterval(() => {
+        if (state.screen !== 'game' || state.winner || state.replay.active || state.rules.fogMemory) return;
+        const coveredCells = [];
+        for (let i = 0; i < 9; i++) {
+          if (state.board[i].length > 1) coveredCells.push(i);
+        }
+        if (!coveredCells.length) return;
+        const pick = coveredCells[Math.floor(Math.random() * coveredCells.length)];
+        const pos = getCellScreenCenter(pick);
+        const pop = document.createElement('div');
+        pop.className = 'fx-float font-title text-xs text-[#4A3728] px-2 py-0.5 rounded-full bg-[#FFFDF5] border border-[#4A3728]';
+        pop.style.left = `${pos.x}px`; pop.style.top = `${pos.y - 24}px`;
+        pop.textContent = '꼬르륵~';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1000);
+      }, 6500);
+
+      // Cute Real-Time Emotes
+      function showEmoteBubble(emoteKey, fromPlayer) {
+        const em = EMOTES[emoteKey];
+        if (!em) return;
+        playSound('emote');
+        const bubble = document.createElement('div');
+        bubble.className = 'fx-emote-bubble font-title text-sm px-3.5 py-1.5 rounded-2xl border-2 shadow-lg flex items-center gap-1.5';
+        bubble.style.background = em.bg;
+        bubble.style.borderColor = em.border;
+        bubble.style.color = em.color;
+        bubble.style.left = '50%';
+        bubble.style.top = fromPlayer === 2 ? '20%' : '76%';
+        bubble.textContent = `${state.profiles[fromPlayer].name}: ${em.text}`;
+        document.body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 2150);
+      }
+
+      function sendEmote(emoteKey) {
+        document.getElementById('emoteMenu').classList.add('hidden');
+        const sender = state.mode === 'online' ? state.online.myRole : (state.mode === 'local' ? state.turn : 1);
+        showEmoteBubble(emoteKey, sender);
+
+        if (state.mode === 'online') {
+          sendOnlinePacket({ type: 'emote', emoteKey, from: sender });
+        } else if (state.mode === 'ai' && Math.random() < 0.72) {
+          // AI playfully replies!
+          const replyMap = { hurry: 'shock', shock: 'tease', tease: 'hurry', clap: 'clap' };
+          setTimeout(() => {
+            if (state.screen === 'game') showEmoteBubble(replyMap[emoteKey] || 'clap', 2);
+          }, 950);
+        }
+      }
+
+      /* ==================== RENDERING: DUAL BOARDS & SCOREBOARD ==================== */
+      function isUsingPerspective() {
+        if (state.mode === 'local') return false;
+        return state.usePerspective;
+      }
+
+      function getDisplayBoard() {
+        if (state.replay.active && state.moveHistory[state.replay.index]) {
+          return state.moveHistory[state.replay.index].board;
+        }
+        return state.board;
+      }
+
+      function getDisplayWinLine() {
+        if (state.replay.active && state.moveHistory[state.replay.index]) {
+          return state.moveHistory[state.replay.index].winLine;
+        }
+        return state.winLine;
+      }
+
+      function renderBoardContainers() {
+        const perspWrap = document.getElementById('perspBoardWrap');
+        const flatShell = document.getElementById('flatBoardShell');
+        perspWrap.classList.remove('board-shake');
+        flatShell.classList.remove('board-shake', 'board-rotated');
+
+        if (isUsingPerspective()) {
+          perspWrap.classList.remove('hidden');
+          flatShell.classList.add('hidden');
+          renderPerspectiveBoard();
+        } else {
+          perspWrap.classList.add('hidden');
+          flatShell.classList.remove('hidden');
+          if (state.mode === 'local' && state.rotateOnTurn && state.turn === 2 && !state.replay.active) {
+            flatShell.classList.add('board-rotated');
+          }
+          renderFlatBoard();
+        }
+      }
+
+      function renderPerspectiveBoard() {
+        const svg = document.getElementById('perspBoardSvg');
+        const layer = document.getElementById('perspPiecesLayer');
+        const board = getDisplayBoard();
+        const winLine = getDisplayWinLine();
+
+        const h1L = projectUV(0.03, PERSP.vStops[1]), h1R = projectUV(0.97, PERSP.vStops[1]);
+        const h2L = projectUV(0.03, PERSP.vStops[2]), h2R = projectUV(0.97, PERSP.vStops[2]);
+        const v1T = projectUV(1 / 3, 0.025), v1B = projectUV(1 / 3, 0.975);
+        const v2T = projectUV(2 / 3, 0.025), v2B = projectUV(2 / 3, 0.975);
+
+        let cellPolys = '';
+        for (let i = 0; i < 9; i++) {
+          const row = Math.floor(i / 3), col = i % 3;
+          const pTL = projectUV(PERSP.uStops[col], PERSP.vStops[row]);
+          const pTR = projectUV(PERSP.uStops[col + 1], PERSP.vStops[row]);
+          const pBR = projectUV(PERSP.uStops[col + 1], PERSP.vStops[row + 1]);
+          const pBL = projectUV(PERSP.uStops[col], PERSP.vStops[row + 1]);
+
+          const isValid = !state.replay.active && state.selected && canPlaceOnCell(state.selected.size, i, state.selected.source, state.selected.index);
+          const isHover = !state.replay.active && dragState.active && dragState.hoverCell === i && canPlaceOnCell(dragState.piece.size, i, dragState.piece.source, dragState.piece.index);
+          const isGobbleHover = isHover && Boolean(getTop(i));
+          const isWin = winLine && winLine.includes(i);
+
+          let fill = 'rgba(255,255,255,0.01)', stroke = 'none';
+          if (isWin) { fill = 'rgba(255, 240, 145, 0.54)'; stroke = '#FFFDF5'; }
+          else if (isGobbleHover) { fill = 'rgba(255, 168, 88, 0.56)'; stroke = '#FFFDF5'; }
+          else if (isHover) { fill = 'rgba(154, 235, 140, 0.54)'; stroke = '#FFFDF5'; }
+          else if (isValid) { fill = 'rgba(255, 248, 210, 0.30)'; stroke = 'rgba(255, 232, 130, 0.88)'; }
+
+          cellPolys += `<polygon data-persp-cell="${i}" points="${pTL.x},${pTL.y} ${pTR.x},${pTR.y} ${pBR.x},${pBR.y} ${pBL.x},${pBL.y}"
+            fill="${fill}" stroke="${stroke}" stroke-width="${stroke === 'none' ? 0 : 2.6}" class="cursor-pointer" />`;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="woodTopFrame" x1="200" y1="12" x2="200" y2="294" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E5B278"/><stop offset="0.88" stop-color="#C68A4F"/><stop offset="1" stop-color="#A66D37"/>
+            </linearGradient>
+            <linearGradient id="woodFrontLip" x1="200" y1="286" x2="200" y2="308" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9A6432"/><stop offset="1" stop-color="#764920"/>
+            </linearGradient>
+            <linearGradient id="grassBaseGrad" x1="200" y1="24" x2="200" y2="282" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9CD977"/><stop offset="0.55" stop-color="#7DC35D"/><stop offset="1" stop-color="#65AC4A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="200" cy="308" rx="188" ry="11" fill="#3B6229" fill-opacity="0.32"/>
+          <path d="M12 288 L388 288 L384 303 Q382 308 374 308 L26 308 Q18 308 16 303 Z" fill="url(#woodFrontLip)" stroke="#4A3728" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M52 18 Q54 12 62 12 L338 12 Q346 12 348 18 L388 284 Q389 290 381 290 L19 290 Q11 290 12 284 Z" fill="url(#woodTopFrame)" stroke="#4A3728" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="64,24 336,24 378,282 22,282" fill="url(#grassBaseGrad)" stroke="#7C4F26" stroke-width="2" stroke-linejoin="round"/>
+          ${cellPolys}
+          <line x1="${v1T.x}" y1="${v1T.y}" x2="${v1B.x}" y2="${v1B.y}" stroke="#6E4420" stroke-width="8.5" stroke-linecap="round"/>
+          <line x1="${v1T.x}" y1="${v1T.y}" x2="${v1B.x}" y2="${v1B.y}" stroke="#DDA366" stroke-width="5.6" stroke-linecap="round"/>
+          <line x1="${v2T.x}" y1="${v2T.y}" x2="${v2B.x}" y2="${v2B.y}" stroke="#6E4420" stroke-width="8.5" stroke-linecap="round"/>
+          <line x1="${v2T.x}" y1="${v2T.y}" x2="${v2B.x}" y2="${v2B.y}" stroke="#DDA366" stroke-width="5.6" stroke-linecap="round"/>
+          <line x1="${h1L.x}" y1="${h1L.y}" x2="${h1R.x}" y2="${h1R.y}" stroke="#6E4420" stroke-width="8.2" stroke-linecap="round"/>
+          <line x1="${h1L.x}" y1="${h1L.y}" x2="${h1R.x}" y2="${h1R.y}" stroke="#DDA366" stroke-width="5.4" stroke-linecap="round"/>
+          <line x1="${h2L.x}" y1="${h2L.y}" x2="${h2R.x}" y2="${h2R.y}" stroke="#6E4420" stroke-width="9" stroke-linecap="round"/>
+          <line x1="${h2L.x}" y1="${h2L.y}" x2="${h2R.x}" y2="${h2R.y}" stroke="#DDA366" stroke-width="6" stroke-linecap="round"/>
+        `;
+
+        svg.querySelectorAll('[data-persp-cell]').forEach(poly => {
+          const idx = Number(poly.dataset.perspCell);
+          poly.addEventListener('pointerdown', e => onBoardCellPointerDown(e, idx));
+        });
+
+        layer.innerHTML = '';
+        for (let i = 0; i < 9; i++) {
+          const stack = board[i];
+          if (!stack.length) continue;
+          const top = stack[stack.length - 1];
+          const row = Math.floor(i / 3), col = i % 3;
+          const uCenter = (PERSP.uStops[col] + PERSP.uStops[col + 1]) * 0.5;
+          const vAnchor = (PERSP.rowFootYPct[row] / 100 * PERSP.vbH - PERSP.topY) / (PERSP.botY - PERSP.topY);
+          const pt = projectUV(uCenter, Math.max(0, Math.min(1, vAnchor)));
+
+          const anchor = document.createElement('div');
+          anchor.className = 'persp-piece-anchor';
+          anchor.style.left = `${(pt.x / PERSP.vbW) * 100}%`;
+          anchor.style.top = `${PERSP.rowFootYPct[row]}%`;
+          anchor.style.width = `${PERSP.sizeBasePct[top.size] * PERSP.rowScale[row]}%`;
+          anchor.style.zIndex = String(PERSP.rowZ[row]);
+
+          anchor.appendChild(createBoardPieceElement(i, top, stack.length));
+          layer.appendChild(anchor);
+        }
+      }
+
+      function renderFlatBoard() {
+        const grid = document.getElementById('flatBoardGrid');
+        const board = getDisplayBoard();
+        const winLine = getDisplayWinLine();
+        grid.innerHTML = '';
+
+        for (let i = 0; i < 9; i++) {
+          const cell = document.createElement('div');
+          cell.dataset.cell = String(i);
+          cell.className = 'flat-cell cursor-pointer';
+
+          const isValid = !state.replay.active && state.selected && canPlaceOnCell(state.selected.size, i, state.selected.source, state.selected.index);
+          const isHover = !state.replay.active && dragState.active && dragState.hoverCell === i && canPlaceOnCell(dragState.piece.size, i, dragState.piece.source, dragState.piece.index);
+          const isWin = winLine && winLine.includes(i);
+
+          if (isWin) cell.classList.add('win-cell');
+          else if (isHover) cell.classList.add(getTop(i) ? 'hover-gobble' : 'hover-empty');
+          else if (isValid) cell.classList.add('valid-drop');
+
+          cell.addEventListener('pointerdown', e => onBoardCellPointerDown(e, i));
+
+          const stack = board[i];
+          if (stack.length) {
+            const top = stack[stack.length - 1];
+            const pct = top.size === 3 ? 82 : top.size === 2 ? 66 : 48;
+            const holder = document.createElement('div');
+            holder.style.width = `${pct}%`;
+            holder.style.height = `${pct}%`;
+            holder.className = 'flex items-center justify-center pointer-events-none';
+            holder.appendChild(createBoardPieceElement(i, top, stack.length));
+            cell.appendChild(holder);
+          }
+          grid.appendChild(cell);
+        }
+      }
+
+      function createBoardPieceElement(cellIdx, top, stackCount) {
+        const prof = state.profiles[top.owner];
+        const isSelected = !state.replay.active && state.selected && state.selected.source === 'board' && state.selected.index === cellIdx;
+        const isDragOrigin = !state.replay.active && dragState.active && dragState.piece.source === 'board' && dragState.piece.index === cellIdx;
+        const activeSize = !state.replay.active ? (dragState.active ? dragState.piece.size : (state.selected ? state.selected.size : 0)) : 0;
+        const isScared = activeSize > top.size && !isSelected && !isDragOrigin && !state.winner;
+
+        let expr = 'idle';
+        if (state.winner && state.winner !== 'draw' && !state.replay.active) {
+          expr = top.owner === state.winner ? 'win' : 'lose';
+        } else if (state.lastRevealCell === cellIdx) {
+          expr = 'dizzy';
+        } else if (isScared) {
+          expr = 'scared';
+        }
+
+        const wrap = document.createElement('div');
+        wrap.className = 'piece-wrap w-full';
+        if (isSelected) wrap.classList.add('piece-selected');
+        if (isDragOrigin) wrap.classList.add('piece-dragging-origin');
+        if (isScared) wrap.classList.add('piece-scared');
+        if (state.lastGobbleCell === cellIdx) wrap.classList.add('anim-gobble-slam');
+        if (state.lastRevealCell === cellIdx) wrap.classList.add('anim-reveal-pop');
+
+        // Stacked hidden-piece dots (hidden in Fog Memory Mode)
+        let dotsHTML = '';
+        if (stackCount > 1 && !state.rules.fogMemory) {
+          const dots = Array.from({ length: stackCount - 1 }, () =>
+            `<span class="w-1.5 h-1.5 rounded-full bg-[#4A3728] border border-[#FFFDF5]"></span>`
+          ).join('');
+          dotsHTML = `<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5 bg-[#FFFDF5]/88 px-1.5 py-0.5 rounded-full border border-[#4A3728]/30">${dots}</div>`;
+        }
+
+        wrap.innerHTML = createCharacterSVG(prof.char, prof.color, expr) + dotsHTML;
+        return wrap;
+      }
+
+      function renderReserves() {
+        const topArea = document.getElementById('topPlayerArea');
+        topArea.style.transform = state.mode === 'local' ? 'rotate(180deg)' : '';
+        const res = state.replay.active && state.moveHistory[state.replay.index]
+          ? state.moveHistory[state.replay.index].reserves
+          : state.reserves;
+        renderPlayerReserve(2, res[2], document.getElementById('topReserveRow'));
+        renderPlayerReserve(1, res[1], document.getElementById('bottomReserveRow'));
+      }
+
+      function renderPlayerReserve(player, pieces, container) {
+        container.innerHTML = '';
+        const prof = state.profiles[player];
+        const canInteract = canPlayerInteract(player);
+        const isBlitzPanic = state.rules.blitz10 && state.turn === player && state.blitz.remaining <= 3 && !state.winner && !state.replay.active;
+
+        pieces.forEach((size, idx) => {
+          const isSelected = !state.replay.active && state.selected && state.selected.source === 'reserve' && state.selected.player === player && state.selected.index === idx;
+          const isDragOrigin = !state.replay.active && dragState.active && dragState.piece.source === 'reserve' && dragState.piece.player === player && dragState.piece.index === idx;
+
+          const pxW = size === 3 ? 46 : size === 2 ? 36 : 28;
+          const quirk = QUIRKS[state.reserveQuirks[player][idx % 6] % QUIRKS.length];
+          const showQuirk = !isSelected && !isDragOrigin && !state.winner && !isBlitzPanic && (idx % 2 === 0);
+
+          const btn = document.createElement('div');
+          btn.className = `piece-wrap relative cursor-pointer ${isBlitzPanic ? 'piece-scared' : (showQuirk ? quirk.cls : '')}`;
+          btn.style.width = `${pxW}px`;
+          btn.style.height = `${Math.round(pxW * 1.08)}px`;
+          btn.style.opacity = canInteract ? '1' : '0.82';
+          if (isSelected) btn.classList.add('piece-selected');
+          if (isDragOrigin) btn.classList.add('piece-dragging-origin');
+
+          let expr = 'idle';
+          if (isBlitzPanic) expr = 'scared';
+          else if (state.winner && state.winner !== 'draw') expr = player === state.winner ? 'win' : 'lose';
+          else if (showQuirk) expr = quirk.expr;
+
+          btn.innerHTML = (showQuirk ? `<span class="quirk-badge">${quirk.badge}</span>` : '') + createCharacterSVG(prof.char, prof.color, expr);
+          btn.addEventListener('pointerdown', e => {
+            if (!canInteract) return;
+            if (state.rules.touchMove && state.lockedTouchPiece) {
+              showToast('터치 무브! 먼저 집은 보드 말을 옮겨야 해요.');
+              return;
+            }
+            e.preventDefault();
+            startPointerAction(e, { source: 'reserve', player, size, index: idx });
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function canPlayerInteract(player) {
+        if (state.winner || state.aiBusy || state.replay.active) return false;
+        if (state.turn !== player) return false;
+        if (state.mode === 'ai' && player === 2) return false;
+        if (state.mode === 'online' && player !== state.online.myRole) return false;
+        return true;
+      }
+
+      function renderTurnIndicators() {
+        const c1 = getColorObj(state.profiles[1].color);
+        const c2 = getColorObj(state.profiles[2].color);
+        document.getElementById('bottomColorDot').style.background = c1.main;
+        document.getElementById('topColorDot').style.background = c2.main;
+        document.getElementById('bottomPlayerName').textContent = state.profiles[1].name;
+        document.getElementById('topPlayerName').textContent = state.profiles[2].name;
+
+        // Win/Loss Scoreboard & Star Pips
+        document.getElementById('bottomRecordBadge').textContent = `${state.p1Wins}승 ${state.p2Wins}패`;
+        document.getElementById('topRecordBadge').textContent = `${state.p2Wins}승 ${state.p1Wins}패`;
+
+        const p1Pips = document.getElementById('bottomStarPips');
+        const p2Pips = document.getElementById('topStarPips');
+        if (state.targetWins > 0) {
+          p1Pips.innerHTML = Array.from({ length: state.targetWins }, (_, i) => getStarPipSVG(i < state.p1Wins)).join('');
+          p2Pips.innerHTML = Array.from({ length: state.targetWins }, (_, i) => getStarPipSVG(i < state.p2Wins)).join('');
+        } else {
+          p1Pips.innerHTML = '';
+          p2Pips.innerHTML = '';
+        }
+
+        const targetLabel = state.targetWins > 0 ? `${state.targetWins}선승` : '무제한';
+        document.getElementById('roundBadgeText').textContent = `R${state.roundNum} · ${targetLabel}`;
+
+        // Active Rule Badges
+        const badges = [];
+        if (state.rules.touchMove) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF6E5]/90 border border-[#D97C2B] text-[#B85E1E]">터치무브</span>');
+        if (state.rules.fogMemory) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDF2F7]/90 border border-[#6A7B8C] text-[#4A5A6A]">안개 기억력</span>');
+        document.getElementById('activeRuleBadges').innerHTML = badges.join('');
+
+        const p1Pill = document.getElementById('bottomTurnPill');
+        const p2Pill = document.getElementById('topTurnPill');
+        if (state.turn === 1) {
+          p1Pill.textContent = '내 차례';
+          p1Pill.className = 'px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728] bg-[#FCE7A2] text-[#4A3728]';
+          p2Pill.textContent = '대기 중';
+          p2Pill.className = 'px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728]/30 bg-[#FFFDF5]/85 text-[#6E5C49]';
+        } else {
+          p2Pill.textContent = state.mode === 'ai' ? '생각 중...' : '차례';
+          p2Pill.className = 'px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728] bg-[#FCE7A2] text-[#4A3728]';
+          p1Pill.textContent = '대기 중';
+          p1Pill.className = 'px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#4A3728]/30 bg-[#FFFDF5]/85 text-[#6E5C49]';
+        }
+
+        const hint = document.getElementById('statusHint');
+        if (state.winner === 'draw') hint.textContent = state.winReason || '무승부!';
+        else if (state.winner) hint.textContent = `${state.profiles[state.winner].name} 승리!`;
+        else if (state.mode === 'ai' && state.turn === 2) hint.textContent = 'AI가 다음 수를 고민하고 있어요...';
+        else if (state.mode === 'online' && state.turn !== state.online.myRole) hint.textContent = '상대방의 차례를 기다리는 중...';
+        else hint.textContent = `${state.profiles[state.turn].name}의 차례!`;
+      }
+
+      function renderGame() {
+        renderBoardContainers();
+        renderReserves();
+        renderTurnIndicators();
+        state.lastGobbleCell = -1;
+        state.lastRevealCell = -1;
+      }
+
+      /* ==================== DRAG & DROP (+42px OFFSET & 2.5D ANCHOR HIT-TEST) ==================== */
+      const dragState = { active: false, moved: false, startX: 0, startY: 0, piece: null, hoverCell: -1 };
+
+      function onBoardCellPointerDown(e, cellIdx) {
+        if (state.winner || state.aiBusy || state.replay.active) return;
+        e.preventDefault();
+
+        if (state.selected && canPlaceOnCell(state.selected.size, cellIdx, state.selected.source, state.selected.index)) {
+          executeMove({ ...state.selected, to: cellIdx });
+          return;
+        }
+
+        const top = getTop(cellIdx);
+        if (top && canPlayerInteract(top.owner)) {
+          if (state.rules.touchMove && state.lockedTouchPiece && state.lockedTouchPiece.index !== cellIdx) {
+            showToast('터치 무브! 먼저 집은 보드 말을 옮겨야 해요.');
+            return;
+          }
+          const piece = { source: 'board', player: top.owner, size: top.size, index: cellIdx };
+          if (state.rules.touchMove && hasLegalDestination(piece)) {
+            state.lockedTouchPiece = piece;
+          }
+          startPointerAction(e, piece);
+        } else if (state.selected && !(state.rules.touchMove && state.lockedTouchPiece)) {
+          state.selected = null;
+          renderGame();
+        }
+      }
+
+      function startPointerAction(e, piece) {
+        dragState.active = true;
+        dragState.moved = false;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.piece = piece;
+        dragState.hoverCell = -1;
+        playSound('select');
+
+        window.addEventListener('pointermove', onGlobalPointerMove);
+        window.addEventListener('pointerup', onGlobalPointerUp);
+        window.addEventListener('pointercancel', onGlobalPointerUp);
+      }
+
+      // 2.5D Perspective Anchor-Distance Hit Testing
+      function hitTestCell(clientX, clientY) {
+        if (isUsingPerspective()) {
+          const wrap = document.getElementById('perspBoardWrap');
+          const rect = wrap.getBoundingClientRect();
+          // Account for finger offset (-20px slight upward bias feels natural)
+          const testY = clientY - 16;
+          if (clientX < rect.left - 24 || clientX > rect.right + 24 || testY < rect.top - 24 || testY > rect.bottom + 24) return -1;
+
+          let bestIdx = -1;
+          let bestDist = Infinity;
+          const maxThreshold = rect.width * 0.24;
+
+          for (let i = 0; i < 9; i++) {
+            const row = Math.floor(i / 3), col = i % 3;
+            const uCenter = (PERSP.uStops[col] + PERSP.uStops[col + 1]) * 0.5;
+            const vCenter = (PERSP.vStops[row] + PERSP.vStops[row + 1]) * 0.5;
+            const pt = projectUV(uCenter, vCenter);
+            const sx = rect.left + (pt.x / PERSP.vbW) * rect.width;
+            const sy = rect.top + (pt.y / PERSP.vbH) * rect.height;
+            const d = Math.hypot(clientX - sx, testY - sy);
+            if (d < bestDist && d <= maxThreshold) {
+              bestDist = d;
+              bestIdx = i;
+            }
+          }
+          return bestIdx;
+        } else {
+          const cells = document.querySelectorAll('#flatBoardGrid [data-cell]');
+          for (const el of cells) {
+            const r = el.getBoundingClientRect();
+            if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+              return Number(el.dataset.cell);
+            }
+          }
+          return -1;
+        }
+      }
+
+      function onGlobalPointerMove(e) {
+        if (!dragState.active) return;
+        const dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dx, dy) > 8) {
+          dragState.moved = true;
+          state.selected = dragState.piece;
+          renderGame();
+        }
+        if (!dragState.moved) return;
+
+        const ghost = document.getElementById('dragGhost');
+        const cell = hitTestCell(e.clientX, e.clientY);
+        const willGobble = cell !== -1 && canPlaceOnCell(dragState.piece.size, cell, dragState.piece.source, dragState.piece.index) && Boolean(getTop(cell));
+
+        const prof = state.profiles[dragState.piece.player];
+        const pxSize = dragState.piece.size === 3 ? 80 : dragState.piece.size === 2 ? 64 : 50;
+        ghost.style.width = `${pxSize}px`;
+        ghost.style.height = `${Math.round(pxSize * 1.05)}px`;
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        ghost.innerHTML = createCharacterSVG(prof.char, prof.color, willGobble ? 'gobble' : 'idle');
+        ghost.classList.remove('hidden');
+
+        if (cell !== dragState.hoverCell) {
+          dragState.hoverCell = cell;
+          renderBoardContainers();
+        }
+      }
+
+      function onGlobalPointerUp(e) {
+        if (!dragState.active) return;
+        window.removeEventListener('pointermove', onGlobalPointerMove);
+        window.removeEventListener('pointerup', onGlobalPointerUp);
+        window.removeEventListener('pointercancel', onGlobalPointerUp);
+
+        document.getElementById('dragGhost').classList.add('hidden');
+        const piece = dragState.piece, wasMoved = dragState.moved;
+        const dropCell = hitTestCell(e.clientX, e.clientY);
+
+        dragState.active = false; dragState.moved = false; dragState.piece = null; dragState.hoverCell = -1;
+
+        if (wasMoved) {
+          if (dropCell !== -1 && canPlaceOnCell(piece.size, dropCell, piece.source, piece.index)) {
+            executeMove({ ...piece, to: dropCell });
+          } else {
+            if (!(state.rules.touchMove && state.lockedTouchPiece)) state.selected = null;
+            renderGame();
+          }
+        } else {
+          if (state.selected && state.selected.source === piece.source && state.selected.index === piece.index && state.selected.player === piece.player) {
+            if (!(state.rules.touchMove && state.lockedTouchPiece)) state.selected = null;
+          } else {
+            state.selected = piece;
+          }
+          renderGame();
+        }
+      }
+
+      /* ==================== MOVE-BY-MOVE HIGHLIGHT REPLAY ==================== */
+      function enterReplay() {
+        if (!state.moveHistory.length) return;
+        closeAllModals();
+        state.replay.active = true;
+        state.replay.index = 0;
+        stopReplayAuto();
+        document.getElementById('normalFooterBar').classList.add('hidden');
+        document.getElementById('replayControlBar').classList.remove('hidden');
+        const slider = document.getElementById('replaySlider');
+        slider.max = String(state.moveHistory.length - 1);
+        slider.value = '0';
+        updateReplayUI();
+      }
+
+      function exitReplay() {
+        stopReplayAuto();
+        state.replay.active = false;
+        document.getElementById('replayControlBar').classList.add('hidden');
+        document.getElementById('normalFooterBar').classList.remove('hidden');
+        renderGame();
+        showResultModal();
+      }
+
+      function stopReplayAuto() {
+        if (state.replay.timer) { clearInterval(state.replay.timer); state.replay.timer = null; }
+        updateReplayPlayBtn();
+      }
+
+      function updateReplayPlayBtn() {
+        const btn = document.getElementById('btnReplayPlay');
+        btn.innerHTML = state.replay.timer
+          ? `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="#FFFDF5"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="#FFFDF5"/></svg>`
+          : `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><polygon points="6,4 16,10 6,16" fill="#FFFDF5"/></svg>`;
+      }
+
+      function updateReplayUI() {
+        const total = state.moveHistory.length - 1;
+        document.getElementById('replayStepLabel').textContent = `수 ${state.replay.index} / ${total}`;
+        document.getElementById('replaySlider').value = String(state.replay.index);
+        updateReplayPlayBtn();
+        renderBoardContainers();
+        renderReserves();
+      }
+
+      /* ==================== RESULT MODAL (ROUND vs GRAND CHAMPION) ==================== */
+      function isGrandChampion() {
+        return state.targetWins > 0 && (state.p1Wins >= state.targetWins || state.p2Wins >= state.targetWins);
+      }
+
+      function showResultModal() {
+        const modal = document.getElementById('modalResult');
+        const scene = document.getElementById('resultScene');
+        const title = document.getElementById('resultTitle');
+        const scorePill = document.getElementById('resultScorePill');
+        const sub = document.getElementById('resultSub');
+        const primaryBtn = document.getElementById('btnResultPrimary');
+
+        const grand = isGrandChampion();
+        const targetText = state.targetWins > 0 ? `목표 ${state.targetWins}선승` : '무제한';
+        scorePill.textContent = `${grand ? '최종 전적' : '현재 전적'} ${state.p1Wins}승 ${state.p2Wins}패${state.draws ? ` ${state.draws}무` : ''} · ${targetText}`;
+        primaryBtn.textContent = grand ? '새 매치 시작' : '다음 라운드';
+
+        if (state.winner === 'draw') {
+          playSound('select');
+          title.textContent = '무승부!';
+          title.className = 'font-title text-3xl text-[#8C735B] mb-1';
+          sub.textContent = state.winReason || '다음 라운드에서는 선공이 바뀝니다!';
+          scene.innerHTML = `<div class="flex items-end gap-4"><div class="w-20 h-24">${createCharacterSVG(state.profiles[1].char, state.profiles[1].color, 'dizzy')}</div><div class="w-20 h-24">${createCharacterSVG(state.profiles[2].char, state.profiles[2].color, 'dizzy')}</div></div>`;
+        } else {
+          const winnerProf = state.profiles[state.winner];
+          const loserProf = state.profiles[state.winner === 1 ? 2 : 1];
+          const isMyLoss = (state.mode === 'ai' && state.winner === 2) || (state.mode === 'online' && state.winner !== state.online.myRole);
+
+          if (isMyLoss) {
+            playSound('lose');
+            title.textContent = grand ? '최종 패배...' : `라운드 ${state.roundNum} 패배...`;
+            title.className = 'font-title text-3xl text-[#6A7B8C] mb-1';
+            sub.textContent = state.winReason || '다음 판은 선공이 바뀌어요! 바로 복수전 가볼까요?';
+            scene.innerHTML = `
+              <div class="relative w-24 h-28">
+                <svg class="absolute -top-8 left-1/2 -translate-x-1/2 w-20 h-12" viewBox="0 0 80 48" fill="none">
+                  <path d="M16 32 H64 C70 32 74 27 72 22 C70 18 65 17 61 18 C58 10 47 7 39 11 C33 6 22 8 20 17 C13 17 9 22 11 27 C12 30 14 32 16 32 Z" fill="#8D9EB0" stroke="#4A3728" stroke-width="1.8"/>
+                  <line x1="26" y1="35" x2="24" y2="44" stroke="#7CCAF2" stroke-width="2" stroke-linecap="round" class="rain-drop"/>
+                  <line x1="40" y1="35" x2="38" y2="44" stroke="#7CCAF2" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.3s"/>
+                  <line x1="54" y1="35" x2="52" y2="44" stroke="#7CCAF2" stroke-width="2" stroke-linecap="round" class="rain-drop" style="animation-delay:0.6s"/>
+                </svg>
+                <svg class="soul-float absolute -top-5 -right-5 w-9 h-9" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 6 C11 6 8 11 8 17 V28 L12 25 L16 28 L20 25 L24 28 L28 25 V17 C28 11 25 6 18 6 Z" fill="#FFFDF8" fill-opacity="0.92" stroke="#4A3728" stroke-width="1.6"/>
+                  <circle cx="14.5" cy="16" r="1.6" fill="#4A3728"/><circle cx="21.5" cy="16" r="1.6" fill="#4A3728"/>
+                </svg>
+                ${createCharacterSVG(loserProf.char, loserProf.color, 'lose')}
+              </div>`;
+          } else {
+            playSound('win');
+            title.textContent = grand ? `${winnerProf.name} 최종 우승!` : `${winnerProf.name} 승리!`;
+            title.className = 'font-title text-3xl text-[#286B7D] mb-1';
+            sub.textContent = grand ? '축하합니다! 초원의 진정한 챔피언이에요!' : (state.winReason || '다음 라운드는 선공이 바뀝니다!');
+            const trophySVG = grand ? `
+              <svg class="trophy-bounce w-16 h-16 -mr-2" viewBox="0 0 64 64" fill="none">
+                <path d="M18 14 H46 V28 C46 37 40 43 32 43 C24 43 18 37 18 28 V14 Z" fill="#FCE068" stroke="#4A3728" stroke-width="2.2"/>
+                <path d="M18 18 H11 C11 26 14 31 19 31 M46 18 H53 C53 26 50 31 45 31" stroke="#4A3728" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="28" y="43" width="8" height="9" fill="#E6A938" stroke="#4A3728" stroke-width="2"/>
+                <rect x="20" y="52" width="24" height="6" rx="2" fill="#C4884E" stroke="#4A3728" stroke-width="2"/>
+              </svg>` : '';
+            scene.innerHTML = `
+              <div class="relative flex items-end justify-center gap-2">
+                ${trophySVG}
+                <div class="w-26 h-30 idle-hop relative">
+                  <svg class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-9" viewBox="0 0 48 36" fill="none">
+                    <path d="M6 28 L10 10 L19 18 L24 6 L29 18 L38 10 L42 28 Z" fill="#FCE068" stroke="#4A3728" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="24" cy="21" r="2.5" fill="#E3655B"/>
+                  </svg>
+                  ${createCharacterSVG(winnerProf.char, winnerProf.color, 'win')}
+                </div>
+              </div>`;
+          }
+        }
+        modal.classList.remove('hidden');
+      }
+
+      /* ==================== MATCH & ROUND LIFECYCLE ==================== */
+      function startMatch(mode, isNextRound = false, resetSeries = false) {
+        state.mode = mode;
+        state.screen = 'game';
+        state.winner = null;
+        state.winReason = '';
+        state.winLine = null;
+        state.selected = null;
+        state.lockedTouchPiece = null;
+        state.aiBusy = false;
+        state.replay.active = false;
+        stopReplayAuto();
+        document.getElementById('replayControlBar').classList.add('hidden');
+        document.getElementById('normalFooterBar').classList.remove('hidden');
+
+        state.board = Array.from({ length: 9 }, () => []);
+        state.reserves = { 1: [3, 3, 2, 2, 1, 1], 2: [3, 3, 2, 2, 1, 1] };
+        state.stateCounts = new Map();
+        state.moveHistory = [];
+
+        if (resetSeries || !isNextRound) {
+          state.roundNum = 1;
+          state.p1Wins = 0;
+          state.p2Wins = 0;
+          state.draws = 0;
+          state.firstPlayer = 1;
+        } else {
+          state.roundNum++;
+          state.firstPlayer = state.firstPlayer === 1 ? 2 : 1;
+          showToast(`라운드 ${state.roundNum}! ${state.profiles[state.firstPlayer].name} 선공`);
+        }
+        state.turn = state.firstPlayer;
+        state.stateCounts.set(serializeBoardKey(state.board, state.turn), 1);
+        saveReplaySnapshot();
+
+        const btnPersp = document.getElementById('btnTogglePersp');
+        const btnRotate = document.getElementById('btnToggleRotate');
+        const connBadge = document.getElementById('onlineConnBadge');
+
+        if (mode === 'local') {
+          state.usePerspective = false;
+          btnPersp.classList.add('hidden');
+          btnRotate.classList.remove('hidden');
+          connBadge.classList.add('hidden');
+        } else {
+          if (!isNextRound) state.usePerspective = true;
+          btnPersp.classList.remove('hidden');
+          btnRotate.classList.add('hidden');
+          document.getElementById('perspToggleLabel').textContent = state.usePerspective ? '원근 ON' : '원근 OFF';
+          if (mode === 'online') {
+            connBadge.classList.remove('hidden');
+            connBadge.classList.add('flex');
+            updateOnlineConnBadge(true);
+          } else {
+            connBadge.classList.add('hidden');
+          }
+        }
+
+        document.getElementById('lobbyScreen').classList.add('hidden');
+        document.getElementById('gameScreen').classList.remove('hidden');
+        closeAllModals();
+        resetBlitzTimer();
+        renderGame();
+
+        if (mode === 'ai' && state.turn === 2) scheduleAIMove();
+      }
+
+      /* ==================== ONLINE P2P (PEERJS + HEARTBEAT + RE-SYNC) ==================== */
+      let peerInstance = null, peerConn = null;
+
+      function ensurePeerJS() {
+        return new Promise((resolve, reject) => {
+          if (window.Peer) return resolve(window.Peer);
+          const s = document.createElement('script');
+          s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+          s.onload = () => resolve(window.Peer);
+          s.onerror = () => reject(new Error('PeerJS 로드 실패'));
+          document.head.appendChild(s);
+        });
+      }
+
+      function makeRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      function buildInviteText(code) {
+        const isSandbox = location.protocol === 'about:' || location.hostname.includes('googleusercontent') || location.hostname.includes('scf.usercontent');
+        if (isSandbox) return `[가블리트 가블러즈] 같이 한 판 해요!\n온라인 친구 대전 → 방 입장 코드: ${code}`;
+        return `[가블리트 가블러즈] 같이 한 판 해요!\n방 코드: ${code}\n링크: ${location.origin}${location.pathname}?room=${code}`;
+      }
+
+      function updateOnlineConnBadge(connected) {
+        const el = document.getElementById('onlineConnBadge');
+        el.innerHTML = connected
+          ? `<span class="w-2 h-2 rounded-full bg-[#5CB85C]"></span><span class="text-[#3E7A38]">연결됨</span>`
+          : `<span class="w-2 h-2 rounded-full bg-[#E6A938]"></span><span class="text-[#B85E1E]">재연결 중</span>`;
+      }
+
+      function startHeartbeat() {
+        if (state.online.pingTimer) clearInterval(state.online.pingTimer);
+        state.online.lastPong = Date.now();
+        state.online.pingTimer = setInterval(() => {
+          if (peerConn && peerConn.open) {
+            peerConn.send({ type: 'ping' });
+            updateOnlineConnBadge(Date.now() - state.online.lastPong < 9000);
+          } else {
+            updateOnlineConnBadge(false);
+          }
+        }, 3000);
+      }
+
+      function sendOnlinePacket(pkt) {
+        if (peerConn && peerConn.open) peerConn.send(pkt);
+      }
+
+      function sendFullSyncSnapshot() {
+        if (state.online.myRole !== 1) return;
+        sendOnlinePacket({
+          type: 'sync',
+          targetWins: state.targetWins,
+          rules: state.rules,
+          roundNum: state.roundNum,
+          p1Wins: state.p1Wins,
+          p2Wins: state.p2Wins,
+          draws: state.draws,
+          firstPlayer: state.firstPlayer,
+          turn: state.turn,
+          board: state.board,
+          reserves: state.reserves
+        });
+      }
+
+      async function createOnlineRoom() {
+        const code = makeRoomCode();
+        state.online.roomCode = code;
+        state.online.myRole = 1;
+        state.targetWins = state.prefs.onlineTarget;
+        state.rules = { ...state.prefs.onlineRules };
+
+        document.getElementById('displayRoomCode').textContent = code;
+        document.getElementById('waitingRoomBox').classList.remove('hidden');
+        document.getElementById('inviteTextArea').value = buildInviteText(code);
+        document.getElementById('onlineWaitMsg').textContent = '실시간 서버에 방을 여는 중...';
+
+        try {
+          const PeerClass = await ensurePeerJS();
+          if (peerInstance) peerInstance.destroy();
+          peerInstance = new PeerClass(`gobblet-ghibli-${code}`);
+          peerInstance.on('open', () => {
+            document.getElementById('onlineWaitMsg').textContent = '방이 열렸어요! 친구가 코드를 입력하면 시작됩니다.';
+          });
+          peerInstance.on('connection', conn => {
+            peerConn = conn;
+            setupPeerConnection(conn, 1);
+          });
+          peerInstance.on('error', () => {
+            document.getElementById('onlineWaitMsg').textContent = '연결이 불안정합니다. 잠시 후 다시 시도해 주세요.';
+          });
+        } catch (err) {
+          document.getElementById('onlineWaitMsg').textContent = '오프라인 상태이거나 네트워크가 차단되어 있습니다.';
+        }
+      }
+
+      async function joinOnlineRoom() {
+        const code = document.getElementById('inputJoinCode').value.trim().toUpperCase();
+        if (code.length !== 4) { showToast('4자리 방 코드를 입력해 주세요!'); return; }
+        state.online.roomCode = code;
+        state.online.myRole = 2;
+        showToast(`${code} 방에 연결 중...`);
+
+        try {
+          const PeerClass = await ensurePeerJS();
+          if (peerInstance) peerInstance.destroy();
+          peerInstance = new PeerClass();
+          peerInstance.on('open', () => {
+            const conn = peerInstance.connect(`gobblet-ghibli-${code}`, { reliable: true });
+            peerConn = conn;
+            setupPeerConnection(conn, 2);
+          });
+          peerInstance.on('error', () => showToast('방을 찾을 수 없거나 연결에 실패했습니다.'));
+        } catch (err) {
+          showToast('네트워크 연결을 확인해 주세요.');
+        }
+      }
+
+      function setupPeerConnection(conn, role) {
+        conn.on('open', () => {
+          state.online.connected = true;
+          startHeartbeat();
+          const myPref = state.prefs.onlineMy;
+          conn.send({
+            type: 'hello',
+            char: myPref.char,
+            color: myPref.color,
+            targetWins: state.targetWins,
+            rules: state.rules
+          });
+        });
+
+        conn.on('data', msg => {
+          if (msg.type === 'ping') { conn.send({ type: 'pong' }); return; }
+          if (msg.type === 'pong') { state.online.lastPong = Date.now(); updateOnlineConnBadge(true); return; }
+
+          if (msg.type === 'hello') {
+            const myPref = state.prefs.onlineMy;
+            if (role === 1) {
+              state.profiles[1] = { char: myPref.char, color: myPref.color, name: '나 (방장)' };
+              state.profiles[2] = { char: msg.char, color: msg.color === myPref.color ? 'orange' : msg.color, name: '친구' };
+              startMatch('online', false, true);
+              sendFullSyncSnapshot();
+            } else {
+              state.targetWins = msg.targetWins ?? 3;
+              state.rules = msg.rules || { touchMove: false, blitz10: false, fogMemory: false };
+              state.profiles[1] = { char: msg.char, color: msg.color, name: '친구 (방장)' };
+              state.profiles[2] = { char: myPref.char, color: myPref.color === msg.color ? 'orange' : myPref.color, name: '나' };
+              startMatch('online', false, true);
+            }
+          } else if (msg.type === 'sync') {
+            state.targetWins = msg.targetWins;
+            state.rules = msg.rules;
+            state.roundNum = msg.roundNum;
+            state.p1Wins = msg.p1Wins;
+            state.p2Wins = msg.p2Wins;
+            state.draws = msg.draws;
+            state.firstPlayer = msg.firstPlayer;
+            state.turn = msg.turn;
+            state.board = msg.board;
+            state.reserves = msg.reserves;
+            renderGame();
+          } else if (msg.type === 'move') {
+            executeMove(msg.move, true);
+          } else if (msg.type === 'emote') {
+            showEmoteBubble(msg.emoteKey, msg.from);
+          } else if (msg.type === 'nextRound') {
+            startMatch('online', true, false);
+          } else if (msg.type === 'newMatch') {
+            startMatch('online', false, true);
+          }
+        });
+
+        conn.on('close', () => {
+          state.online.connected = false;
+          updateOnlineConnBadge(false);
+          showToast('상대방과 연결이 끊어졌습니다.');
+        });
+      }
+
+      /* ==================== UI HELPERS & SETUP PICKERS ==================== */
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastText').textContent = msg;
+        box.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => box.classList.remove('show'), 2200);
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
+      }
+
+      function renderTargetPicker(rowId, prefKey) {
+        const row = document.getElementById(rowId);
+        function refresh() {
+          row.innerHTML = '';
+          TARGET_OPTIONS.forEach(opt => {
+            const active = state.prefs[prefKey] === opt.val;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${active ? 'border-[#4A3728] bg-[#FCE7A2] text-[#4A3728]' : 'border-[#D4C0A5] bg-white text-[#6E5C49]'}`;
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => { state.prefs[prefKey] = opt.val; playSound('select'); refresh(); });
+            row.appendChild(btn);
+          });
+        }
+        refresh();
+      }
+
+      function renderRulesPicker(rowId, rulesObj) {
+        const row = document.getElementById(rowId);
+        function refresh() {
+          row.innerHTML = '';
+          BONUS_RULES.forEach(r => {
+            const active = rulesObj[r.key];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `py-1.5 px-1 rounded-xl text-[11px] font-bold border cursor-pointer truncate ${active ? 'border-[#4A3728] bg-[#D8F0E0] text-[#285E38]' : 'border-[#D4C0A5] bg-white text-[#6E5C49]'}`;
+            btn.textContent = r.label;
+            btn.addEventListener('click', () => { rulesObj[r.key] = !rulesObj[r.key]; playSound('select'); refresh(); });
+            row.appendChild(btn);
+          });
+        }
+        refresh();
+      }
+
+      function renderCharColorPicker(charRowId, colorRowId, previewId, targetPref) {
+        const charRow = document.getElementById(charRowId);
+        const colorRow = document.getElementById(colorRowId);
+        const preview = document.getElementById(previewId);
+
+        function refresh() {
+          preview.innerHTML = createCharacterSVG(targetPref.char, targetPref.color, 'idle');
+          charRow.innerHTML = '';
+          CHARACTERS.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const active = targetPref.char === ch.id;
+            btn.className = `min-w-0 flex flex-col items-center p-1 rounded-xl border transition-all cursor-pointer ${active ? 'bg-[#FCE7A2] border-[#4A3728]' : 'bg-white border-[#DFD3C0]'}`;
+            btn.innerHTML = `<div class="w-7 h-8">${createCharacterSVG(ch.id, targetPref.color, 'idle')}</div><span class="text-[10px] font-bold text-[#4A3728] leading-tight truncate max-w-full">${ch.name}</span>`;
+            btn.addEventListener('click', () => { targetPref.char = ch.id; playSound('select'); refresh(); });
+            charRow.appendChild(btn);
+          });
+
+          colorRow.innerHTML = '';
+          COLORS.forEach(col => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const active = targetPref.color === col.id;
+            btn.className = `h-6 rounded-full border-2 cursor-pointer ${active ? 'border-[#4A3728] scale-110 shadow-sm' : 'border-white'}`;
+            btn.style.background = col.main;
+            btn.setAttribute('aria-label', col.name);
+            btn.addEventListener('click', () => { targetPref.color = col.id; playSound('select'); refresh(); });
+            colorRow.appendChild(btn);
+          });
+        }
+        refresh();
+      }
+
+      function updateHeaderIcons() {
+        const sSvg = getSpeakerSVG(state.soundOn);
+        const bSvg = getBgmSVG(state.bgmOn);
+        const tSvg = getThemeSVG(state.themeSetting);
+        document.getElementById('btnLobbySound').innerHTML = sSvg;
+        document.getElementById('btnGameSound').innerHTML = sSvg;
+        document.getElementById('btnLobbyBgm').innerHTML = bSvg;
+        document.getElementById('btnGameBgm').innerHTML = bSvg;
+        document.getElementById('btnLobbyTheme').innerHTML = `${tSvg}<span>${THEME_LABELS[state.themeSetting]}</span>`;
+        document.getElementById('btnGameTheme').innerHTML = tSvg;
+      }
+
+      /* ==================== INITIALIZATION ==================== */
+      function init() {
+        initPWA();
+        applyTimeTheme();
+
+        // Hero Characters
+        document.getElementById('heroCharLeft').innerHTML = createCharacterSVG('chick', 'yellow', 'happy');
+        document.getElementById('heroCharCenter').innerHTML = createCharacterSVG('gobbler', 'teal', 'idle');
+        document.getElementById('heroCharRight').innerHTML = createCharacterSVG('duck', 'orange', 'idle');
+
+        // Setup Pickers
+        renderTargetPicker('aiTargetRow', 'aiTarget');
+        renderTargetPicker('localTargetRow', 'localTarget');
+        renderTargetPicker('onlineTargetRow', 'onlineTarget');
+        renderRulesPicker('aiRulesRow', state.prefs.aiRules);
+        renderRulesPicker('localRulesRow', state.prefs.localRules);
+        renderRulesPicker('onlineRulesRow', state.prefs.onlineRules);
+        renderCharColorPicker('aiP1CharRow', 'aiP1ColorRow', 'aiP1Preview', state.prefs.aiP1);
+        renderCharColorPicker('aiP2CharRow', 'aiP2ColorRow', 'aiP2Preview', state.prefs.aiP2);
+        renderCharColorPicker('localP1CharRow', 'localP1ColorRow', 'localP1Preview', state.prefs.localP1);
+        renderCharColorPicker('localP2CharRow', 'localP2ColorRow', 'localP2Preview', state.prefs.localP2);
+        renderCharColorPicker('onlineMyCharRow', 'onlineMyColorRow', 'onlineMyPreview', state.prefs.onlineMy);
+
+        // Theme Cycle
+        const cycleTheme = () => {
+          const idx = (TIME_THEMES.indexOf(state.themeSetting) + 1) % TIME_THEMES.length;
+          state.themeSetting = TIME_THEMES[idx];
+          applyTimeTheme();
+          playSound('select');
+          showToast(`초원 테마: ${THEME_LABELS[state.themeSetting]}`);
+        };
+        document.getElementById('btnLobbyTheme').addEventListener('click', cycleTheme);
+        document.getElementById('btnGameTheme').addEventListener('click', cycleTheme);
+
+        // BGM & SFX Toggles
+        const toggleBgm = () => {
+          state.bgmOn = !state.bgmOn;
+          updateHeaderIcons();
+          if (state.bgmOn) { unlockAudio(); startBGM(); showToast('오르골 BGM 켜짐'); }
+          else { stopBGM(); showToast('오르골 BGM 꺼짐'); }
+        };
+        document.getElementById('btnLobbyBgm').addEventListener('click', toggleBgm);
+        document.getElementById('btnGameBgm').addEventListener('click', toggleBgm);
+
+        const toggleSound = () => {
+          state.soundOn = !state.soundOn;
+          updateHeaderIcons();
+          if (state.soundOn) playSound('select');
+        };
+        document.getElementById('btnLobbySound').addEventListener('click', toggleSound);
+        document.getElementById('btnGameSound').addEventListener('click', toggleSound);
+
+        // Rules & Mode Modals
+        document.getElementById('btnLobbyRules').addEventListener('click', () => document.getElementById('modalRules').classList.remove('hidden'));
+        document.getElementById('btnOpenAI').addEventListener('click', () => { playSound('select'); document.getElementById('modalAI').classList.remove('hidden'); });
+        document.getElementById('btnOpenLocal').addEventListener('click', () => { playSound('select'); document.getElementById('modalLocal').classList.remove('hidden'); });
+        document.getElementById('btnOpenOnline').addEventListener('click', () => { playSound('select'); document.getElementById('modalOnline').classList.remove('hidden'); });
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden'));
+        });
+
+        // AI Difficulty
+        document.querySelectorAll('.ai-diff-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.aiDiff = btn.dataset.aiDiff;
+            playSound('select');
+            document.querySelectorAll('.ai-diff-btn').forEach(b => {
+              const active = b.dataset.aiDiff === state.aiDiff;
+              b.className = `ai-diff-btn py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${active ? 'border-[#4A3728] bg-[#FCE7A2] text-[#4A3728]' : 'border-[#D4C0A5] bg-white text-[#4A3728]'}`;
+            });
+          });
+        });
+
+        // Start AI
+        document.getElementById('btnStartAI').addEventListener('click', () => {
+          state.targetWins = state.prefs.aiTarget;
+          state.rules = { ...state.prefs.aiRules };
+          state.profiles[1] = { char: state.prefs.aiP1.char, color: state.prefs.aiP1.color, name: '나 (P1)' };
+          const aiCol = state.prefs.aiP2.color === state.prefs.aiP1.color ? (state.prefs.aiP1.color === 'orange' ? 'teal' : 'orange') : state.prefs.aiP2.color;
+          state.profiles[2] = { char: state.prefs.aiP2.char, color: aiCol, name: 'AI (P2)' };
+          startMatch('ai', false, true);
+        });
+
+        // Start Local 2P
+        document.getElementById('btnStartLocal').addEventListener('click', () => {
+          state.targetWins = state.prefs.localTarget;
+          state.rules = { ...state.prefs.localRules };
+          state.profiles[1] = { char: state.prefs.localP1.char, color: state.prefs.localP1.color, name: '아래 (P1)' };
+          const p2Col = state.prefs.localP2.color === state.prefs.localP1.color ? (state.prefs.localP1.color === 'orange' ? 'teal' : 'orange') : state.prefs.localP2.color;
+          state.profiles[2] = { char: state.prefs.localP2.char, color: p2Col, name: '위 (P2)' };
+          startMatch('local', false, true);
+        });
+
+        // Online Room Actions
+        document.getElementById('btnCreateRoom').addEventListener('click', createOnlineRoom);
+        document.getElementById('btnJoinRoom').addEventListener('click', joinOnlineRoom);
+        document.getElementById('btnCopyInvite').addEventListener('click', () => {
+          const ta = document.getElementById('inviteTextArea');
+          ta.select(); document.execCommand('copy');
+          showToast('초대 문구가 복사되었어요! 카톡에 붙여넣기 하세요.');
+        });
+        document.getElementById('btnSmsInvite').addEventListener('click', () => {
+          location.href = `sms:?body=${encodeURIComponent(document.getElementById('inviteTextArea').value)}`;
+        });
+
+        // Game Header Controls
+        document.getElementById('btnBackLobby').addEventListener('click', () => {
+          stopBlitzTimer(); stopReplayAuto();
+          state.screen = 'lobby';
+          document.getElementById('gameScreen').classList.add('hidden');
+          document.getElementById('lobbyScreen').classList.remove('hidden');
+          closeAllModals();
+        });
+
+        document.getElementById('btnTogglePersp').addEventListener('click', () => {
+          state.usePerspective = !state.usePerspective;
+          document.getElementById('perspToggleLabel').textContent = state.usePerspective ? '원근 ON' : '원근 OFF';
+          playSound('select');
+          renderBoardContainers();
+        });
+
+        document.getElementById('btnToggleRotate').addEventListener('click', () => {
+          state.rotateOnTurn = !state.rotateOnTurn;
+          document.getElementById('rotateToggleLabel').textContent = state.rotateOnTurn ? '회전 ON' : '회전 OFF';
+          playSound('select');
+          renderBoardContainers();
+        });
+
+        // Emote Controls
+        document.getElementById('btnEmoteToggle').addEventListener('click', () => {
+          document.getElementById('emoteMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('[data-emote]').forEach(btn => {
+          btn.addEventListener('click', () => sendEmote(btn.dataset.emote));
+        });
+
+        // Replay Controls
+        document.getElementById('btnStartReplay').addEventListener('click', enterReplay);
+        document.getElementById('btnExitReplay').addEventListener('click', exitReplay);
+        document.getElementById('btnReplayPrev').addEventListener('click', () => {
+          stopReplayAuto();
+          if (state.replay.index > 0) { state.replay.index--; updateReplayUI(); }
+        });
+        document.getElementById('btnReplayNext').addEventListener('click', () => {
+          stopReplayAuto();
+          if (state.replay.index < state.moveHistory.length - 1) { state.replay.index++; updateReplayUI(); }
+        });
+        document.getElementById('replaySlider').addEventListener('input', e => {
+          stopReplayAuto();
+          state.replay.index = Number(e.target.value);
+          updateReplayUI();
+        });
+        document.getElementById('btnReplayPlay').addEventListener('click', () => {
+          if (state.replay.timer) { stopReplayAuto(); return; }
+          if (state.replay.index >= state.moveHistory.length - 1) state.replay.index = 0;
+          state.replay.timer = setInterval(() => {
+            if (state.replay.index < state.moveHistory.length - 1) {
+              state.replay.index++;
+              updateReplayUI();
+            } else {
+              stopReplayAuto();
+            }
+          }, 850);
+          updateReplayPlayBtn();
+        });
+
+        // Result & Rematch Buttons
+        document.getElementById('btnRematchBar').addEventListener('click', () => {
+          const grand = isGrandChampion();
+          if (state.mode === 'online') sendOnlinePacket({ type: grand ? 'newMatch' : 'nextRound' });
+          startMatch(state.mode, !grand, grand);
+        });
+        document.getElementById('btnResultPrimary').addEventListener('click', () => {
+          const grand = isGrandChampion();
+          if (state.mode === 'online') sendOnlinePacket({ type: grand ? 'newMatch' : 'nextRound' });
+          startMatch(state.mode, !grand, grand);
+        });
+        document.getElementById('btnResultLobby').addEventListener('click', () => {
+          stopBlitzTimer(); stopReplayAuto();
+          state.screen = 'lobby';
+          document.getElementById('gameScreen').classList.add('hidden');
+          document.getElementById('lobbyScreen').classList.remove('hidden');
+          closeAllModals();
+        });
+
+        // Auto-open Online Join Modal if ?room=XXXX is in URL
+        const roomParam = new URLSearchParams(location.search).get('room');
+        if (roomParam && roomParam.length === 4) {
+          document.getElementById('inputJoinCode').value = roomParam.toUpperCase();
+          document.getElementById('modalOnline').classList.remove('hidden');
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
