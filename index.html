@@ -1064,9 +1064,9 @@
         green:    { id: 'green',    name: '초원', main: '#65BA79', light: '#9BD9A9', dark: '#3E8A52', accent: '#FCE068' },
         lavender: { id: 'lavender', name: '보라', main: '#9A82D1', light: '#C4B3EB', dark: '#6F58A8', accent: '#F8C66E' }
       };
-
-      const TIME_THEMES = ['morning', 'day', 'sunset', 'night'];
-      const THEME_LABELS = { morning: '아침 안개', day: '햇살 낮', sunset: '황금 노을', night: '반딧불 별밤' };
+      const TIME_THEMES = ['auto', 'morning', 'day', 'sunset', 'night'];
+      const THEME_LABELS = { auto: '자동', morning: '아침 안개', day: '햇살 낮', sunset: '황금 노을', night: '반딧불 별밤' };
+      const THEME_META_COLORS = { morning: '#8EC5D6', day: '#68B8E0', sunset: '#D97E6A', night: '#1E3354' };
 
       const TARGET_OPTIONS = [
         { val: 1, label: '1승' },
@@ -1216,7 +1216,8 @@
         aiPersona: 'balanced',
         soundOn: true,
         bgmOn: false,
-        themeSetting: 'day',
+        themeSetting: 'auto',
+        appliedTheme: null,
         usePerspective: true,
         rotateOnTurn: false,
         clearedPuzzles: [],
@@ -1305,7 +1306,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const s = JSON.parse(raw);
-          if (s.themeSetting && TIME_THEMES.includes(s.themeSetting)) state.themeSetting = s.themeSetting;
+          if (s.themeVersion === 2 && s.themeSetting && TIME_THEMES.includes(s.themeSetting)) state.themeSetting = s.themeSetting;
           if (typeof s.soundOn === 'boolean') state.soundOn = s.soundOn;
           if (typeof s.bgmOn === 'boolean') state.bgmOn = s.bgmOn;
           if (s.aiDiff) state.aiDiff = s.aiDiff;
@@ -1318,6 +1319,7 @@
       function savePrefs() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            themeVersion: 2,
             themeSetting: state.themeSetting,
             soundOn: state.soundOn,
             bgmOn: state.bgmOn,
@@ -1512,11 +1514,15 @@
       }
 
       /* ==================== CUSTOM GHIBLI SVGS ==================== */
-      function getThemeIconSVG(t) {
-        if (t === 'morning') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 16 H19" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/><path d="M8 16 A4 4 0 0 1 16 16" fill="#FCE068" stroke="#4A3728" stroke-width="1.6"/><path d="M12 6 V8 M6.5 9.5 L8 11 M17.5 9.5 L16 11" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/></svg>';
-        if (t === 'sunset') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#F08C3A" stroke="#4A3728" stroke-width="1.6"/><path d="M4 17 H20" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/></svg>';
-        if (t === 'night') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15.5 5.5 A7 7 0 1 0 18.5 16.5 A5.5 5.5 0 1 1 15.5 5.5 Z" fill="#FCE068" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#FCE068" stroke="#4A3728" stroke-width="1.6"/><path d="M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M5.6 5.6 L7 7 M17 17 L18.4 18.4 M18.4 5.6 L17 7 M7 17 L5.6 18.4" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      function getThemeIconSVG(setting, resolved) {
+        const t = resolved || (setting === 'auto' ? getAutoThemeByHour() : setting);
+        const autoBadge = setting === 'auto'
+          ? '<circle cx="19" cy="19" r="4.6" fill="#4A3728"/><text x="19" y="21.2" text-anchor="middle" font-size="6.8" font-weight="800" fill="#FFFDF7" font-family="sans-serif">A</text>'
+          : '';
+        if (t === 'morning') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 16 H19" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/><path d="M8 16 A4 4 0 0 1 16 16" fill="#FCE068" stroke="#4A3728" stroke-width="1.6"/><path d="M12 6 V8 M6.5 9.5 L8 11 M17.5 9.5 L16 11" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/>${autoBadge}</svg>`;
+        if (t === 'sunset') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#F08C3A" stroke="#4A3728" stroke-width="1.6"/><path d="M4 17 H20" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/>${autoBadge}</svg>`;
+        if (t === 'night') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15.5 5.5 A7 7 0 1 0 18.5 16.5 A5.5 5.5 0 1 1 15.5 5.5 Z" fill="#FCE068" stroke="#4A3728" stroke-width="1.6" stroke-linejoin="round"/>${autoBadge}</svg>`;
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#FCE068" stroke="#4A3728" stroke-width="1.6"/><path d="M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M5.6 5.6 L7 7 M17 17 L18.4 18.4 M18.4 5.6 L17 7 M7 17 L5.6 18.4" stroke="#4A3728" stroke-width="1.6" stroke-linecap="round"/>${autoBadge}</svg>`;
       }
 
       function getBgmIconSVG(on) {
@@ -1637,12 +1643,30 @@
       }
 
       /* ==================== THEME & AMBIENT PARTICLES ==================== */
-      function applyTimeTheme() {
-        document.body.className = 'theme-' + state.themeSetting;
+      function getAutoThemeByHour() {
+        const h = new Date().getHours();
+        if (h >= 6 && h < 9) return 'morning';
+        if (h >= 9 && h < 17) return 'day';
+        if (h >= 17 && h < 20) return 'sunset';
+        return 'night';
+      }
+
+      function getResolvedTheme() {
+        return state.themeSetting === 'auto' ? getAutoThemeByHour() : state.themeSetting;
+      }
+
+      function applyTimeTheme(forceParticles) {
+        const resolved = getResolvedTheme();
+        const themeChanged = state.appliedTheme !== resolved;
+        state.appliedTheme = resolved;
+        document.body.className = 'theme-' + resolved;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[resolved] || '#68B8E0');
         updateHeaderIcons();
+        if (!forceParticles && !themeChanged) return;
         const container = document.getElementById('ambientParticles');
         container.innerHTML = '';
-        if (state.themeSetting === 'night') {
+        if (resolved === 'night') {
           for (let i = 0; i < 14; i++) {
             const f = document.createElement('div');
             f.className = 'firefly';
@@ -1652,7 +1676,7 @@
             container.appendChild(f);
           }
         } else {
-          const petalColor = state.themeSetting === 'sunset' ? '#FFE4B5' : '#FFFDF5';
+          const petalColor = resolved === 'sunset' ? '#FFE4B5' : '#FFFDF5';
           for (let i = 0; i < 9; i++) {
             const p = document.createElement('div');
             p.className = 'petal-float';
@@ -1669,7 +1693,7 @@
       }
 
       function updateHeaderIcons() {
-        const tSvg = getThemeIconSVG(state.themeSetting);
+        const tSvg = getThemeIconSVG(state.themeSetting, getResolvedTheme());
         const bSvg = getBgmIconSVG(state.bgmOn);
         const sSvg = getSoundIconSVG(state.soundOn);
         ['btnLobbyTheme', 'btnGameTheme'].forEach(function (id) { const el = document.getElementById(id); if (el) el.innerHTML = tSvg; });
@@ -3199,9 +3223,13 @@
           const i = (TIME_THEMES.indexOf(state.themeSetting) + 1) % TIME_THEMES.length;
           state.themeSetting = TIME_THEMES[i];
           savePrefs();
-          applyTimeTheme();
+          applyTimeTheme(true);
           playSound('select');
-          showToast('초원 테마: ' + THEME_LABELS[state.themeSetting]);
+          const resolved = getResolvedTheme();
+          const label = state.themeSetting === 'auto'
+            ? '자동 (' + THEME_LABELS[resolved] + ')'
+            : THEME_LABELS[state.themeSetting];
+          showToast('초원 테마: ' + label);
         }
         document.getElementById('btnLobbyTheme').addEventListener('click', cycleTheme);
         document.getElementById('btnGameTheme').addEventListener('click', cycleTheme);
@@ -3487,6 +3515,17 @@
             document.getElementById('modalOnline').classList.remove('hidden');
           }
         } catch (e) {}
+
+        // Auto-update meadow theme as real-world time changes
+        function checkAutoTheme() {
+          if (state.themeSetting === 'auto' && getResolvedTheme() !== state.appliedTheme) {
+            applyTimeTheme(false);
+          }
+        }
+        setInterval(checkAutoTheme, 60000);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) checkAutoTheme();
+        });
 
         // Occasional Tummy Rumble on covered pieces
         setInterval(function () {
