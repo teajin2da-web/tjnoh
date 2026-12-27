@@ -527,7 +527,7 @@
     <svg class="cloud-drift slow" style="top: 17%; left: 32%;" width="96" height="44" viewBox="0 0 96 44" fill="none">
       <path d="M16 36 H80 C87 36 90 30 88 24 C86 19 80 17 74 19 C71 10 62 6 52 8 C44 9 39 14 36 19 C28 17 19 21 16 28 C12 31 13 36 16 36 Z" fill="var(--cloud-fill)"/>
     </svg>
-    <svg style="position:absolute; bottom:0; left:0; width:100%; height:44%;" viewBox="0 0 400 220" preserveAspectRatio="none" fill="none">
+    <svg width="400" height="220" style="position:absolute; bottom:0; left:0; width:100%; height:44%;" viewBox="0 0 400 220" preserveAspectRatio="none" fill="none">
       <path d="M0 95 Q110 42 220 82 T400 68 L400 220 L0 220 Z" fill="var(--hill-far)"/>
       <path d="M0 128 Q130 84 260 118 T400 105 L400 220 L0 220 Z" fill="var(--hill-mid)"/>
       <path d="M0 162 Q100 136 215 156 T400 144 L400 220 L0 220 Z" fill="var(--hill-near)"/>
@@ -580,7 +580,7 @@
         </div>
       </div>
 
-      <!-- 3 Prominent Animated Characters + Title (No extra badge or subtitle) -->
+      <!-- 3 Prominent Animated Characters + Title -->
       <div class="flex items-end justify-center gap-3 sm:gap-4 mb-1">
         <div id="heroCharLeft" class="w-16 h-20 sm:w-20 sm:h-24 idle-look"></div>
         <div id="heroCharCenter" class="w-24 h-28 sm:w-28 sm:h-32 -mb-1 idle-hop"></div>
@@ -1064,6 +1064,7 @@
         green:    { id: 'green',    name: '초원', main: '#65BA79', light: '#9BD9A9', dark: '#3E8A52', accent: '#FCE068' },
         lavender: { id: 'lavender', name: '보라', main: '#9A82D1', light: '#C4B3EB', dark: '#6F58A8', accent: '#F8C66E' }
       };
+
       const TIME_THEMES = ['auto', 'morning', 'day', 'sunset', 'night'];
       const THEME_LABELS = { auto: '자동', morning: '아침 안개', day: '햇살 낮', sunset: '황금 노을', night: '반딧불 별밤' };
       const THEME_META_COLORS = { morning: '#8EC5D6', day: '#68B8E0', sunset: '#D97E6A', night: '#1E3354' };
@@ -1170,15 +1171,16 @@
         }
       ];
 
-      /* ==================== 2.5D PERSPECTIVE GEOMETRY ==================== */
+      /* ==================== CALIBRATED 2.5D PERSPECTIVE GEOMETRY ==================== */
       const PERSP = {
         vbW: 400, vbH: 320,
         topL: 58, topR: 342, topY: 36,
         botL: 20, botR: 380, botY: 284,
         uStops: [0, 1 / 3, 2 / 3, 1],
         vStops: [0, 0.30, 0.63, 1],
-        rowScale: [0.93, 1.0, 1.06],
-        rowFootYPct: [30.5, 58.0, 86.5]
+        rowScale: [0.90, 1.00, 1.10],
+        footRel: 0.76,
+        baseWPct: { 1: 11.2, 2: 16.0, 3: 22.0 }
       };
 
       function projectUV(u, v) {
@@ -1191,15 +1193,14 @@
       const PERSP_ANCHORS = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const u = (PERSP.uStops[c] + PERSP.uStops[c + 1]) * 0.5;
-          const footY = (PERSP.rowFootYPct[r] / 100) * PERSP.vbH;
-          const v = (footY - PERSP.topY) / (PERSP.botY - PERSP.topY);
-          const pt = projectUV(u, v);
+          const uMid = (PERSP.uStops[c] + PERSP.uStops[c + 1]) * 0.5;
+          const vFoot = PERSP.vStops[r] + (PERSP.vStops[r + 1] - PERSP.vStops[r]) * PERSP.footRel;
+          const pt = projectUV(uMid, vFoot);
           PERSP_ANCHORS.push({
             idx: r * 3 + c, row: r, col: c,
-            x: pt.x, y: footY,
+            x: pt.x, y: pt.y,
             xPct: (pt.x / PERSP.vbW) * 100,
-            yPct: PERSP.rowFootYPct[r],
+            yPct: (pt.y / PERSP.vbH) * 100,
             scale: PERSP.rowScale[r]
           });
         }
@@ -1306,7 +1307,9 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const s = JSON.parse(raw);
-          if (s.themeVersion === 2 && s.themeSetting && TIME_THEMES.includes(s.themeSetting)) state.themeSetting = s.themeSetting;
+          if (s.themeVersion === 2 && s.themeSetting && TIME_THEMES.includes(s.themeSetting)) {
+            state.themeSetting = s.themeSetting;
+          }
           if (typeof s.soundOn === 'boolean') state.soundOn = s.soundOn;
           if (typeof s.bgmOn === 'boolean') state.bgmOn = s.bgmOn;
           if (s.aiDiff) state.aiDiff = s.aiDiff;
@@ -1553,7 +1556,6 @@
         const c = COLORS[colorId] || COLORS.teal;
         const e = expr || 'idle';
 
-        // Ears / Top tuft per character
         let topFeature = '';
         if (charId === 'gobbler') {
           topFeature = `<ellipse cx="58" cy="14" rx="10" ry="6.5" transform="rotate(-26 58 14)" fill="${c.accent}" stroke="#4A3728" stroke-width="2.2"/>`;
@@ -1573,7 +1575,6 @@
             <ellipse cx="63" cy="17" rx="3.5" ry="9" transform="rotate(10 63 17)" fill="#F6B6C7"/>`;
         }
 
-        // Eyes
         let eyes = '';
         if (e === 'sleep') {
           eyes = `<path d="M34 49 Q40 54 46 49" stroke="#4A3728" stroke-width="2.4" stroke-linecap="round" fill="none"/>
@@ -1603,7 +1604,6 @@
             <circle cx="61.6" cy="46.2" r="1.8" fill="#FFFDF5"/>`;
         }
 
-        // Mouth / Beak
         let mouth = '';
         if (e === 'gobble') {
           mouth = `<ellipse cx="50" cy="69" rx="17" ry="14" fill="#4A3728"/>
@@ -1642,7 +1642,7 @@
         </svg>`;
       }
 
-      /* ==================== THEME & AMBIENT PARTICLES ==================== */
+      /* ==================== AUTO TIME-OF-DAY THEME & AMBIENT PARTICLES ==================== */
       function getAutoThemeByHour() {
         const h = new Date().getHours();
         if (h >= 6 && h < 9) return 'morning';
@@ -1783,13 +1783,14 @@
         if (state.winner || state.replay.active || state.puzzleLocked || state.aiBusy) return false;
         if (state.mode === 'ai' || state.mode === 'puzzle') return state.turn === 1;
         if (state.mode === 'online') return state.online.connected && state.turn === state.online.myRole;
-        return true; // local 2P
+        return true;
       }
 
       function getBottomPlayer() {
         if (state.mode === 'online' && state.online.myRole === 2) return 2;
         return 1;
       }
+
       function getTopPlayer() {
         return getBottomPlayer() === 1 ? 2 : 1;
       }
@@ -1813,7 +1814,6 @@
         const fromIdx = source === 'board' ? index : null;
         if (!canPlaceOnCell(size, to, fromIdx, state.board)) return false;
 
-        // Save Undo Snapshot
         state.undoStack.push({
           board: cloneBoard(state.board),
           reserves: cloneReserves(state.reserves),
@@ -1847,7 +1847,6 @@
         state.lockedTouchPiece = null;
         state.lastMoveFx = { to: to, gobble: wasGobble, uncovered: uncoveredCell };
 
-        // Record Replay Snapshot
         state.moveHistory.push({
           move: move,
           board: cloneBoard(state.board),
@@ -1865,7 +1864,6 @@
           spawnFloatText('뿅!', uncoveredCell, '#3CA4B2');
         }
 
-        // Check Win Conditions (Official Gobblet Rule: uncover 3-in-a-row takes priority if still intact)
         const endRes = checkWinnersOnBoard(state.board);
         const opp = player === 1 ? 2 : 1;
         const playerWin = player === 1 ? endRes.p1Win : endRes.p2Win;
@@ -2170,7 +2168,7 @@
         function getPt(idx) {
           if (isPersp) {
             const a = PERSP_ANCHORS[idx];
-            return { x: a.x, y: a.y - 22 };
+            return { x: a.x, y: a.y - 28 * a.scale };
           } else {
             const r = Math.floor(idx / 3), c = idx % 3;
             return { x: 22 + (c + 0.5) * (316 / 3), y: 20 + (r + 0.5) * (316 / 3) };
@@ -2213,7 +2211,7 @@
         if (isUsingPerspective()) {
           const a = PERSP_ANCHORS[cellIdx];
           x = rect.left + (a.xPct / 100) * rect.width;
-          y = rect.top + (a.yPct / 100) * rect.height - 24;
+          y = rect.top + (a.yPct / 100) * rect.height - 34;
         } else {
           const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
           x = rect.left + rect.width * (0.061 + (c + 0.5) * 0.292);
@@ -2245,11 +2243,9 @@
         const svg = document.getElementById('perspBoardSvg');
         const pTL = projectUV(0, 0), pTR = projectUV(1, 0), pBR = projectUV(1, 1), pBL = projectUV(0, 1);
 
-        // Outer wood frame
         const fTL = { x: pTL.x - 16, y: pTL.y - 12 }, fTR = { x: pTR.x + 16, y: pTR.y - 12 };
         const fBR = { x: pBR.x + 18, y: pBR.y + 14 }, fBL = { x: pBL.x - 18, y: pBL.y + 14 };
 
-        // Inner # bars strictly inside grass
         const v1T = projectUV(1 / 3, 0.02), v1B = projectUV(1 / 3, 0.98);
         const v2T = projectUV(2 / 3, 0.02), v2B = projectUV(2 / 3, 0.98);
         const h1L = projectUV(0.02, PERSP.vStops[1]), h1R = projectUV(0.98, PERSP.vStops[1]);
@@ -2278,14 +2274,10 @@
         }
 
         svg.innerHTML = `
-          <!-- 3D Wood Thickness Rim -->
           <polygon points="${fBL.x},${fBL.y} ${fBR.x},${fBR.y} ${fBR.x},${fBR.y + 12} ${fBL.x},${fBL.y + 12}" fill="#8E6036" stroke="#4A3728" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Main Wood Frame -->
           <polygon points="${fTL.x},${fTL.y} ${fTR.x},${fTR.y} ${fBR.x},${fBR.y} ${fBL.x},${fBL.y}" fill="#C48F59" stroke="#4A3728" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- Meadow Grass Surface -->
           <polygon points="${pTL.x},${pTL.y} ${pTR.x},${pTR.y} ${pBR.x},${pBR.y} ${pBL.x},${pBL.y}" fill="#77BE63" stroke="#4A3728" stroke-width="1.8" stroke-linejoin="round"/>
           ${highlightPolys}
-          <!-- Perspective # Bars -->
           <line x1="${v1T.x}" y1="${v1T.y}" x2="${v1B.x}" y2="${v1B.y}" stroke="#4A3728" stroke-width="10" stroke-linecap="round"/>
           <line x1="${v1T.x}" y1="${v1T.y}" x2="${v1B.x}" y2="${v1B.y}" stroke="#D4A06A" stroke-width="6.5" stroke-linecap="round"/>
           <line x1="${v2T.x}" y1="${v2T.y}" x2="${v2B.x}" y2="${v2B.y}" stroke="#4A3728" stroke-width="10" stroke-linecap="round"/>
@@ -2328,21 +2320,39 @@
             else if (isScared) expr = 'scared';
             else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
 
-            const baseW = top.size === 3 ? 68 : top.size === 2 ? 53 : 40;
-            const w = Math.round(baseW * a.scale);
-            const h = Math.round(w * 1.12);
+            const wPct = PERSP.baseWPct[top.size] * a.scale;
+            const hPct = wPct * 1.12 * (400 / 320);
             const prof = state.profiles[top.owner];
+
+            // Ground Contact Shadow (stays on grass when piece lifts)
+            const shW = wPct * 0.70;
+            const shH = shW * 0.36 * (400 / 320);
+            const shadowEl = document.createElement('div');
+            shadowEl.style.position = 'absolute';
+            shadowEl.style.left = a.xPct + '%';
+            shadowEl.style.top = (a.yPct + 0.4) + '%';
+            shadowEl.style.width = shW + '%';
+            shadowEl.style.height = shH + '%';
+            shadowEl.style.borderRadius = '50%';
+            shadowEl.style.background = 'radial-gradient(ellipse at center, rgba(34, 62, 24, 0.44) 0%, rgba(34, 62, 24, 0.20) 56%, rgba(34, 62, 24, 0) 76%)';
+            shadowEl.style.transform = isSelected ? 'translate(-50%, -50%) scale(0.84)' : 'translate(-50%, -50%)';
+            shadowEl.style.opacity = isBeingDragged ? '0.2' : (isSelected ? '0.52' : '1');
+            shadowEl.style.zIndex = String(8 + a.row * 10);
+            shadowEl.style.pointerEvents = 'none';
+            shadowEl.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
+            layer.appendChild(shadowEl);
 
             const el = document.createElement('div');
             el.style.position = 'absolute';
             el.style.left = a.xPct + '%';
             el.style.top = a.yPct + '%';
-            el.style.width = w + 'px';
-            el.style.height = h + 'px';
-            el.style.transform = 'translate(-50%, -92%)' + (isSelected ? ' translateY(-8px) scale(1.07)' : '');
+            el.style.width = wPct + '%';
+            el.style.height = hPct + '%';
+            el.style.transform = 'translate(-50%, -96.4%)' + (isSelected ? ' translateY(-10%) scale(1.06)' : '');
             el.style.zIndex = String(10 + a.row * 10);
             el.style.opacity = isBeingDragged ? '0.25' : '1';
             el.style.pointerEvents = 'none';
+            el.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
 
             let fxCls = '';
             if (isScared) fxCls = 'piece-scared';
@@ -2353,7 +2363,7 @@
               ? `<div style="position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);display:flex;gap:3px;">${Array(st.length - 1).fill('<span style="width:5px;height:5px;border-radius:50%;background:#4A3728;opacity:0.65;"></span>').join('')}</div>`
               : '';
 
-            el.innerHTML = `<div class="w-full h-full ${fxCls}" style="filter:drop-shadow(0 4px 4px rgba(40,30,20,0.28));">${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
+            el.innerHTML = `<div class="w-full h-full ${fxCls}" style="filter:drop-shadow(0 1px 1px rgba(40,30,20,0.14));">${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
             layer.appendChild(el);
           }
         } else {
@@ -2539,18 +2549,19 @@
         if (isUsingPerspective()) {
           const wrap = document.getElementById('perspBoardWrap');
           const rect = wrap.getBoundingClientRect();
-          if (clientX < rect.left - 24 || clientX > rect.right + 24 || clientY < rect.top - 24 || clientY > rect.bottom + 24) return -1;
           const svgX = ((clientX - rect.left) / rect.width) * PERSP.vbW;
           const svgY = ((clientY - rect.top) / rect.height) * PERSP.vbH;
-          let bestIdx = -1, bestDist = 72;
-          for (let i = 0; i < PERSP_ANCHORS.length; i++) {
-            const a = PERSP_ANCHORS[i];
-            const dx = svgX - a.x;
-            const dy = svgY - (a.y - 24);
-            const dist = Math.hypot(dx, dy);
-            if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-          }
-          return bestIdx;
+          const v = (svgY - PERSP.topY) / (PERSP.botY - PERSP.topY);
+          if (v < -0.15 || v > 1.08) return -1;
+          const vClamped = Math.max(0, Math.min(1, v));
+          const leftX = PERSP.topL + (PERSP.botL - PERSP.topL) * vClamped;
+          const rightX = PERSP.topR + (PERSP.botR - PERSP.topR) * vClamped;
+          const u = (svgX - leftX) / (rightX - leftX);
+          if (u < -0.08 || u > 1.08) return -1;
+          const uClamped = Math.max(0, Math.min(0.9999, u));
+          const row = vClamped < PERSP.vStops[1] ? 0 : (vClamped < PERSP.vStops[2] ? 1 : 2);
+          const col = uClamped < PERSP.uStops[1] ? 0 : (uClamped < PERSP.uStops[2] ? 1 : 2);
+          return row * 3 + col;
         } else {
           const grid = document.getElementById('flatBoardGrid');
           const rect = grid.getBoundingClientRect();
@@ -2648,7 +2659,6 @@
             renderGame();
           }
         } else {
-          // Tap toggle selection
           if (state.selected && state.selected.source === info.source && state.selected.index === info.index && state.selected.player === info.player) {
             if (!state.lockedTouchPiece) state.selected = null;
           } else {
@@ -2664,7 +2674,6 @@
         const cellIdx = getBoardCellFromPoint(ev.clientX, ev.clientY);
         if (cellIdx === -1) return;
 
-        // If a piece is already selected, try placing it on tapped cell
         if (state.selected) {
           const fromIdx = state.selected.source === 'board' ? state.selected.index : null;
           if (canPlaceOnCell(state.selected.size, cellIdx, fromIdx)) {
@@ -2679,7 +2688,6 @@
           }
         }
 
-        // Otherwise start dragging own top piece on this cell
         const top = getTop(cellIdx);
         if (top && top.owner === state.turn) {
           if (state.lockedTouchPiece && state.lockedTouchPiece.index !== cellIdx) {
@@ -3174,7 +3182,7 @@
       function init() {
         loadSavedPrefs();
         initPWA();
-        applyTimeTheme();
+        applyTimeTheme(true);
         updateLobbyPuzzleBadge();
 
         // Hero Characters
