@@ -123,13 +123,13 @@
       /* ==================== CALIBRATED 2.5D PERSPECTIVE GEOMETRY ==================== */
       const PERSP = {
         vbW: 400, vbH: 320,
-        topL: 58, topR: 342, topY: 36,
-        botL: 20, botR: 380, botY: 284,
-        uStops: [0, 1 / 3, 2 / 3, 1],
-        vStops: [0, 0.30, 0.63, 1],
-        rowScale: [0.90, 1.00, 1.10],
-        footRel: 0.76,
-        baseWPct: { 1: 11.2, 2: 16.0, 3: 22.0 }
+        topL: 52, topR: 348, topY: 16,
+        botL: 16, botR: 384, botY: 300,
+        uStops: [0, 0.34, 0.66, 1],
+        vStops: [0, 0.30, 0.615, 1],
+        rowScale: [0.88, 1.00, 1.12],
+        footRel: 0.78,
+        baseWPct: { 1: 12.6, 2: 16.8, 3: 21.6 }
       };
 
       function projectUV(u, v) {
@@ -489,7 +489,9 @@
         const resolved = getResolvedTheme();
         const themeChanged = state.appliedTheme !== resolved;
         state.appliedTheme = resolved;
-        document.body.className = 'theme-' + resolved;
+        document.body.classList.remove('theme-morning', 'theme-day', 'theme-sunset', 'theme-night');
+        document.body.classList.add('theme-' + resolved);
+        syncViewModeClass();
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[resolved] || '#68B8E0');
         updateHeaderIcons();
@@ -628,6 +630,14 @@
       function isUsingPerspective() {
         if (state.mode === 'local') return false;
         return state.usePerspective;
+      }
+
+      function syncViewModeClass() {
+        const isGame = state.screen === 'game';
+        const isFlat = isGame && !isUsingPerspective();
+        document.body.classList.toggle('view-flat', isFlat);
+        document.body.classList.toggle('view-game', isGame);
+        document.body.classList.toggle('view-lobby', !isGame);
       }
 
       function isGrandChampion() {
@@ -1042,6 +1052,7 @@
 
       function renderBoard() {
         const isPersp = isUsingPerspective();
+        syncViewModeClass();
         const perspWrap = document.getElementById('perspBoardWrap');
         const flatShell = document.getElementById('flatBoardShell');
 
@@ -1075,7 +1086,7 @@
             else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
 
             const wPct = PERSP.baseWPct[top.size] * a.scale;
-            const hPct = wPct * 1.12 * (400 / 320);
+            const hPct = wPct * 1.18 * (400 / 320);
             const prof = state.profiles[top.owner];
 
             // Ground Contact Shadow (stays on grass when piece lifts)
@@ -1609,7 +1620,7 @@
         stopBlitzTimer();
         stopReplayAuto();
         state.mode = 'puzzle';
-        state.screen = 'game';
+        state.screen = 'game'; syncViewModeClass();
         state.currentPuzzleId = puzzleId;
         state.puzzleLocked = false;
         state.winner = null;
@@ -1651,7 +1662,7 @@
         stopReplayAuto();
         if (state.aiTimer) { clearTimeout(state.aiTimer); state.aiTimer = null; }
         state.mode = mode;
-        state.screen = 'game';
+        state.screen = 'game'; syncViewModeClass();
         state.puzzleLocked = false;
         state.aiBusy = false;
         state.winner = null;
@@ -1788,7 +1799,7 @@
             state.reserves = msg.reserves;
             if (state.screen !== 'game') {
               state.mode = 'online';
-              state.screen = 'game';
+              state.screen = 'game'; syncViewModeClass();
               document.getElementById('lobbyScreen').classList.add('hidden');
               document.getElementById('gameScreen').classList.remove('hidden');
               closeAllModals();
@@ -2188,7 +2199,7 @@
           clearWinningBeams();
           stopBlitzTimer();
           stopReplayAuto();
-          state.screen = 'lobby';
+          state.screen = 'lobby'; syncViewModeClass();
           document.getElementById('gameScreen').classList.add('hidden');
           document.getElementById('lobbyScreen').classList.remove('hidden');
           closeAllModals();
@@ -2274,7 +2285,7 @@
           clearWinningBeams();
           stopBlitzTimer();
           stopReplayAuto();
-          state.screen = 'lobby';
+          state.screen = 'lobby'; syncViewModeClass();
           document.getElementById('gameScreen').classList.add('hidden');
           document.getElementById('lobbyScreen').classList.remove('hidden');
           closeAllModals();

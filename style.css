@@ -1224,3 +1224,241 @@ html, body {
   opacity: 1;
   transform: translateX(-50%) translateY(4px);
 }
+
+
+/* ==========================================================================
+   HIGH-RESOLUTION 2K HAND-DRAWN ASSET LAYER OVERRIDES (HD EDITION)
+   ========================================================================== */
+
+/* 1. Crisp Transparent Character Sprites */
+.char-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 2. Scenic HD Stage Backdrop (4 Time Themes: Morning / Day / Sunset / Night) */
+body.view-game #meadowBg {
+  background-color: var(--meadow-base);
+  background-image: url('./assets/stages/bg_day.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  transition: background-image 0.45s ease;
+}
+body.view-game.theme-morning #meadowBg { background-image: url('./assets/stages/bg_morning.webp'); }
+body.view-game.theme-day     #meadowBg { background-image: url('./assets/stages/bg_day.webp'); }
+body.view-game.theme-sunset  #meadowBg { background-image: url('./assets/stages/bg_sunset.webp'); }
+body.view-game.theme-night   #meadowBg { background-image: url('./assets/stages/bg_night.webp'); }
+
+/* Hide old vector hills/clouds/fence when HD scenic artwork is active in game screen */
+body.view-game #meadowBg > svg {
+  display: none !important;
+}
+
+/* 2P Shared-Device / Perspective-OFF Flat Top-Down Meadow Backdrop (Symmetrical, Zero Sky/Horizon) */
+body.view-game.view-flat #meadowBg {
+  background-image: url('./assets/stages/flat_day.webp');
+  background-position: center center;
+}
+body.view-game.view-flat.theme-morning #meadowBg { background-image: url('./assets/stages/flat_morning.webp'); }
+body.view-game.view-flat.theme-day     #meadowBg { background-image: url('./assets/stages/flat_day.webp'); }
+body.view-game.view-flat.theme-sunset  #meadowBg { background-image: url('./assets/stages/flat_sunset.webp'); }
+body.view-game.view-flat.theme-night   #meadowBg { background-image: url('./assets/stages/flat_night.webp'); }
+
+/* 3. HD 2.5D Interlocking Wood-Plank Board Art */
+.persp-board-art {
+  position: absolute;
+  inset: -4%;
+  background-image: url('./assets/stages/board25d_day.webp');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-morning .persp-board-art { background-image: url('./assets/stages/board25d_morning.webp'); }
+body.theme-day     .persp-board-art { background-image: url('./assets/stages/board25d_day.webp'); }
+body.theme-sunset  .persp-board-art { background-image: url('./assets/stages/board25d_sunset.webp'); }
+body.theme-night   .persp-board-art { background-image: url('./assets/stages/board25d_night.webp'); }
+
+#perspBoardSvg {
+  position: relative;
+  z-index: 2;
+}
+#perspShockwaveLayer { z-index: 3; }
+#perspPiecesLayer    { z-index: 5; }
+
+/* Flat Board (2P Shared Device / Persp OFF) clean grid spacing matching open interlocking planks */
+.flat-board-shell {
+  width: min(86vw, 344px, 40dvh);
+}
+.flat-cells-layer {
+  left: 3.3%;
+  top: 3.3%;
+  width: 93.4%;
+  height: 93.4%;
+  gap: 5.5%;
+}
+
+/* 4. Hand-Painted Wooden Top Bar, Bottom Bar & Reserve Benches */
+.wood-topbar {
+  background-image: url('./assets/stages/wood_top_day.webp') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+}
+body.theme-morning .wood-topbar { background-image: url('./assets/stages/wood_top_morning.webp') !important; }
+body.theme-sunset  .wood-topbar { background-image: url('./assets/stages/wood_top_sunset.webp') !important; }
+body.theme-night   .wood-topbar { background-image: url('./assets/stages/wood_top_night.webp') !important; }
+
+.wood-bottombar {
+  background-image: url('./assets/stages/wood_bot_day.webp') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+}
+body.theme-morning .wood-bottombar { background-image: url('./assets/stages/wood_bot_morning.webp') !important; }
+body.theme-sunset  .wood-bottombar { background-image: url('./assets/stages/wood_bot_sunset.webp') !important; }
+body.theme-night   .wood-bottombar { background-image: url('./assets/stages/wood_bot_night.webp') !important; }
+
+.reserve-bench-plank {
+  height: 16px;
+  border-radius: 5px;
+  background-image: url('./assets/stages/bench_day.webp') !important;
+  background-size: 100% 100% !important;
+  border: 2px solid #4A2B13;
+  box-shadow: 0 4px 0 rgba(56, 30, 12, 0.42);
+}
+body.theme-sunset .reserve-bench-plank { background-image: url('./assets/stages/bench_sunset.webp') !important; }
+body.theme-night  .reserve-bench-plank { background-image: url('./assets/stages/bench_night.webp') !important; }
+
+/* 5. Hand-Painted UI Skin Assets (Buttons, Ribbons, Plaques, Icon Circles, Close X) */
+.wood-banner {
+  background-image: url('./assets/ui/wood_banner.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 30px 14px 30px !important;
+  filter: drop-shadow(0 4px 3px rgba(56, 30, 12, 0.36));
+}
+.wood-banner::before,
+.wood-banner::after {
+  display: none !important;
+}
+
+.turn-ribbon-active {
+  background-image: url('./assets/ui/green_ribbon.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px 22px 7px 22px !important;
+  filter: drop-shadow(0 3px 2px rgba(42, 24, 10, 0.36));
+}
+
+.player-plaque {
+  background-image: url('./assets/ui/parchment_btn.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px 14px !important;
+  filter: drop-shadow(0 2.5px 2px rgba(48, 26, 10, 0.34));
+}
+
+.pill-parchment {
+  background-image: url('./assets/ui/parchment_btn.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 13px !important;
+  filter: drop-shadow(0 2.5px 2px rgba(48, 26, 10, 0.34));
+}
+.pill-parchment:active {
+  transform: translateY(2px);
+  filter: drop-shadow(0 1px 1px rgba(48, 26, 10, 0.34));
+}
+
+.btn-icon-round {
+  background-image: url('./assets/ui/icon_circle.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2.5px 2px rgba(48, 26, 10, 0.38));
+}
+.btn-icon-round:active {
+  transform: translateY(2px);
+}
+
+.btn-cartoon-teal {
+  background-image: url('./assets/ui/btn_teal.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
+}
+.btn-cartoon-teal:active {
+  transform: translateY(2.5px);
+  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
+}
+
+.btn-cartoon-gold {
+  background-image: url('./assets/ui/btn_gold.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
+}
+.btn-cartoon-gold:active {
+  transform: translateY(2.5px);
+  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
+}
+
+.btn-cartoon-orange {
+  background-image: url('./assets/ui/btn_orange.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
+}
+.btn-cartoon-orange:active {
+  transform: translateY(2.5px);
+  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
+}
+
+.modal-close-x {
+  background-image: url('./assets/ui/close_red.webp') !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  filter: drop-shadow(0 3px 2px rgba(48, 26, 10, 0.40));
+}
+.modal-close-x:active {
+  transform: scale(0.92);
+}
+
+/* Hand-painted Wooden Framed Parchment Modal (9-slice border-image for crisp corners at any height!) */
+.parchment-modal {
+  border: 14px solid transparent !important;
+  border-image: url('./assets/ui/modal_frame.webp') 78 fill stretch !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 14px 24px rgba(32, 18, 6, 0.48));
+}

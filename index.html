@@ -76,7 +76,7 @@
 
     <!-- Approved Cartoon Hero Artwork (loaded from ./hero-art.js) -->
     <div class="cartoon-hero-stage">
-      <img id="lobbyHeroImg" alt="가블리트 가블러즈 카툰 일러스트" class="cartoon-hero-img" />
+      <img id="lobbyHeroImg" src="./assets/lobby/hero_main.webp" alt="가블리트 가블러즈 카툰 일러스트" class="cartoon-hero-img" />
       <div class="cartoon-hero-tint"></div>
       <div class="cartoon-hero-fade"></div>
     </div>
@@ -106,7 +106,7 @@
     <!-- 2x2 Handcrafted Notched Parchment Mode Cards (with exact mockup icons) -->
     <section class="cartoon-mode-grid">
       <button id="btnOpenAI" type="button" class="parchment-card">
-        <img id="iconModeAI" alt="1인용 AI 대전" class="lobby-card-icon" />
+        <img id="iconModeAI" src="./assets/lobby/icon_ai.webp" alt="1인용 AI 대전" class="lobby-card-icon" />
         <div class="font-title text-[16.5px] text-[#1C6573] leading-tight">1인용 AI 대전</div>
         <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">5종 캐릭터 · 6색상 · AI 성격 &amp; 3단계 난이도</div>
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#1C6573] mt-0.5">
@@ -115,7 +115,7 @@
       </button>
 
       <button id="btnOpenLocal" type="button" class="parchment-card">
-        <img id="iconModeLocal" alt="2인용 기기 공유 대전" class="lobby-card-icon" />
+        <img id="iconModeLocal" src="./assets/lobby/icon_local.webp" alt="2인용 기기 공유 대전" class="lobby-card-icon" />
         <div class="font-title text-[16.5px] text-[#B24B16] leading-tight">2인용 기기 공유 대전</div>
         <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">위아래 마주보고 한 화면에서 대결</div>
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#B24B16] mt-0.5">
@@ -124,7 +124,7 @@
       </button>
 
       <button id="btnOpenOnline" type="button" class="parchment-card">
-        <img id="iconModeOnline" alt="2인용 온라인 친구 대전" class="lobby-card-icon" />
+        <img id="iconModeOnline" src="./assets/lobby/icon_online.webp" alt="2인용 온라인 친구 대전" class="lobby-card-icon" />
         <div class="font-title text-[16.5px] text-[#2E7028] leading-tight">2인용 온라인 친구 대전</div>
         <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">방 코드 · 초대 링크로 실시간 대결</div>
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#2E7028] mt-0.5">
@@ -133,7 +133,7 @@
       </button>
 
       <button id="btnOpenPuzzle" type="button" class="parchment-card">
-        <img id="iconModePuzzle" alt="숲속 1수 필승 퍼즐" class="lobby-card-icon" />
+        <img id="iconModePuzzle" src="./assets/lobby/icon_puzzle.webp" alt="숲속 1수 필승 퍼즐" class="lobby-card-icon" />
         <div class="flex items-center justify-center gap-1 flex-wrap">
           <span class="font-title text-[16px] text-[#8C5311] leading-tight">숲속 1수 필승 퍼즐</span>
           <span id="lobbyPuzzleCount" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold bg-[#9E6B33] text-[#FFFDF5] whitespace-nowrap">0/10</span>
@@ -293,6 +293,7 @@
         </div>
 
         <div id="perspBoardWrap" class="hidden persp-board-wrap">
+          <div class="persp-board-art" aria-hidden="true"></div>
           <svg id="perspBoardSvg" width="400" height="320" class="w-full h-full block overflow-visible" viewBox="0 0 400 320" fill="none"></svg>
           <div id="perspShockwaveLayer" class="absolute inset-0 pointer-events-none"></div>
           <div id="perspPiecesLayer" class="absolute inset-0 pointer-events-none"></div>
@@ -300,25 +301,54 @@
         </div>
 
         <div id="flatBoardShell" class="hidden flat-board-shell">
-          <svg width="360" height="360" class="w-full h-full block" viewBox="0 0 360 360" fill="none">
-            <rect x="8" y="13" width="344" height="344" rx="28" fill="#8A4B1B" stroke="#4A2B13" stroke-width="2.8"/>
-            <rect x="8" y="5" width="344" height="344" rx="28" fill="#CE8540" stroke="#4A2B13" stroke-width="2.8"/>
-            <path d="M20 11 H340 M20 342 H340 M14 28 V332 M346 28 V332" stroke="#8C4E1D" stroke-width="1.7" opacity="0.48" stroke-linecap="round"/><rect x="22" y="19" width="316" height="316" rx="18" fill="#7CC43A" stroke="#4A2B13" stroke-width="2.5"/><g fill="rgba(164,219,86,0.28)"><rect x="23" y="20" width="104" height="104" rx="14"/><rect x="233" y="20" width="104" height="104" rx="14"/><rect x="128" y="125" width="104" height="104"/><rect x="23" y="230" width="104" height="104" rx="14"/><rect x="233" y="230" width="104" height="104" rx="14"/></g>
-            <path d="M44 46 L48 39 L51 46 M304 50 L308 43 L311 50 M46 314 L50 307 L53 314 M302 312 L306 305 L310 312" stroke="#5E9C25" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="121" y="25" width="12" height="304" rx="5" fill="#468E9B" stroke="#4A2B13" stroke-width="2.3"/>
-            <rect x="123" y="28" width="3.2" height="298" rx="1.6" fill="#77BFC9" opacity="0.72"/>
-            <rect x="227" y="25" width="12" height="304" rx="5" fill="#468E9B" stroke="#4A2B13" stroke-width="2.3"/>
-            <rect x="229" y="28" width="3.2" height="298" rx="1.6" fill="#77BFC9" opacity="0.72"/>
-            <rect x="27" y="119" width="304" height="12" rx="5" fill="#E6692B" stroke="#4A2B13" stroke-width="2.3"/>
-            <rect x="30" y="121" width="298" height="3.2" rx="1.6" fill="#F8A367" opacity="0.75"/>
-            <rect x="27" y="225" width="304" height="12" rx="5" fill="#E6692B" stroke="#4A2B13" stroke-width="2.3"/>
-            <rect x="30" y="227" width="298" height="3.2" rx="1.6" fill="#F8A367" opacity="0.75"/>
-            <g stroke="#4A2B13" stroke-width="5.2" stroke-linecap="round"><line x1="120" y1="118" x2="134" y2="132"/><line x1="134" y1="118" x2="120" y2="132"/><line x1="226" y1="118" x2="240" y2="132"/><line x1="240" y1="118" x2="226" y2="132"/><line x1="120" y1="224" x2="134" y2="238"/><line x1="134" y1="224" x2="120" y2="238"/><line x1="226" y1="224" x2="240" y2="238"/><line x1="240" y1="224" x2="226" y2="238"/></g>
-            <g stroke="#EBD09D" stroke-width="2.5" stroke-linecap="round"><line x1="120" y1="118" x2="134" y2="132"/><line x1="134" y1="118" x2="120" y2="132"/><line x1="226" y1="118" x2="240" y2="132"/><line x1="240" y1="118" x2="226" y2="132"/><line x1="120" y1="224" x2="134" y2="238"/><line x1="134" y1="224" x2="120" y2="238"/><line x1="226" y1="224" x2="240" y2="238"/><line x1="240" y1="224" x2="226" y2="238"/></g>
-            <circle cx="34" cy="31" r="4.5" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.4"/><circle cx="34" cy="31" r="1.8" fill="#F8C83E"/>
-            <circle cx="326" cy="31" r="4.5" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.4"/><circle cx="326" cy="31" r="1.8" fill="#F8C83E"/>
-            <circle cx="34" cy="323" r="4.5" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.4"/><circle cx="34" cy="323" r="1.8" fill="#F8C83E"/>
-            <circle cx="326" cy="323" r="4.5" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.4"/><circle cx="326" cy="323" r="1.8" fill="#F8C83E"/>
+          <svg width="360" height="360" class="w-full h-full block overflow-visible" viewBox="0 0 360 360" fill="none">
+            <defs>
+              <linearGradient id="fpOrg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6894A"/>
+                <stop offset="55%" stop-color="#E2632E"/>
+                <stop offset="100%" stop-color="#BA451A"/>
+              </linearGradient>
+              <linearGradient id="fpTeal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#68BFCF"/>
+                <stop offset="55%" stop-color="#4399AB"/>
+                <stop offset="100%" stop-color="#296E7E"/>
+              </linearGradient>
+              <linearGradient id="fpOrgV" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F6894A"/>
+                <stop offset="55%" stop-color="#E2632E"/>
+                <stop offset="100%" stop-color="#BA451A"/>
+              </linearGradient>
+              <linearGradient id="fpTealV" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#68BFCF"/>
+                <stop offset="55%" stop-color="#4399AB"/>
+                <stop offset="100%" stop-color="#296E7E"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft meadow cast shadows under interlocking planks -->
+            <rect x="116" y="18" width="22" height="332" rx="8" fill="rgba(26,54,18,0.30)"/>
+            <rect x="226" y="18" width="22" height="332" rx="8" fill="rgba(26,54,18,0.30)"/>
+            <rect x="14" y="120" width="336" height="22" rx="8" fill="rgba(26,54,18,0.30)"/>
+            <rect x="14" y="230" width="336" height="22" rx="8" fill="rgba(26,54,18,0.30)"/>
+            <!-- Horizontal Top Plank (Orange left/right, Teal center) -->
+            <rect x="12" y="114" width="114" height="20" rx="6" fill="url(#fpOrg)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="124" y="114" width="112" height="20" rx="3" fill="url(#fpTeal)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="234" y="114" width="114" height="20" rx="6" fill="url(#fpOrg)" stroke="#4A2B13" stroke-width="2.6"/>
+            <!-- Horizontal Bottom Plank (Teal left/right, Orange center) -->
+            <rect x="12" y="224" width="114" height="20" rx="6" fill="url(#fpTeal)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="124" y="224" width="112" height="20" rx="3" fill="url(#fpOrg)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="234" y="224" width="114" height="20" rx="6" fill="url(#fpTeal)" stroke="#4A2B13" stroke-width="2.6"/>
+            <!-- Vertical Left Plank (Teal top, Orange middle/bottom) -->
+            <rect x="114" y="12" width="20" height="114" rx="6" fill="url(#fpTealV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="114" y="124" width="20" height="112" rx="3" fill="url(#fpOrgV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="114" y="234" width="20" height="114" rx="6" fill="url(#fpOrgV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <!-- Vertical Right Plank (Teal top/bottom, Orange middle) -->
+            <rect x="224" y="12" width="20" height="114" rx="6" fill="url(#fpTealV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="224" y="124" width="20" height="112" rx="3" fill="url(#fpOrgV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <rect x="224" y="234" width="20" height="114" rx="6" fill="url(#fpTealV)" stroke="#4A2B13" stroke-width="2.6"/>
+            <!-- Crisp miter joints at the 4 intersections -->
+            <path d="M114 114 L134 134 M134 114 L114 134 M224 114 L244 134 M244 114 L224 134 M114 224 L134 244 M134 224 L114 244 M224 224 L244 244 M244 224 L224 244" stroke="#4A2B13" stroke-width="2.1" stroke-linecap="round"/>
+            <!-- Subtle cartoon top wood specular highlights -->
+            <path d="M22 119 H108 M140 119 H218 M250 119 H338 M22 229 H108 M140 229 H218 M250 229 H338" stroke="rgba(255,252,235,0.42)" stroke-width="2" stroke-linecap="round"/>
           </svg>
           <div id="flatShockwaveLayer" class="absolute inset-0 pointer-events-none"></div>
           <div id="flatBoardGrid" class="flat-cells-layer"></div>
@@ -637,8 +667,6 @@
   </div>
 
   <!-- Split Modules -->
-  <script src="./hero-art.js"></script>
-  <script>(function(){var e=document.getElementById("lobbyHeroImg");if(e&&window.HERO_ART_URI)e.src=window.HERO_ART_URI;var m=window.LOBBY_ICON_URIS;if(m){var map={iconModeAI:m.ai,iconModeLocal:m.local,iconModeOnline:m.online,iconModePuzzle:m.puzzle};Object.keys(map).forEach(function(k){var el=document.getElementById(k);if(el&&map[k])el.src=map[k];});}})();</script>
   <script src="./art.js"></script>
   <script src="./game.js"></script>
 </body>
