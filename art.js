@@ -22,10 +22,10 @@
   };
 
   const THEME_META_COLORS = {
-    morning: '#C8813D',
-    day: '#C8813D',
-    sunset: '#B86A30',
-    night: '#5B391E'
+    morning: '#BD7E44',
+    day: '#BA7B42',
+    sunset: '#AE6B35',
+    night: '#8B562B'
   };
 
   function getThemeIconSVG(setting, resolved) {

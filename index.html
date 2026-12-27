@@ -81,9 +81,15 @@
       <div class="cartoon-hero-fade"></div>
     </div>
 
-    <!-- 3D Extruded Golden Cartoon Title -->
+    <!-- 3D Extruded Golden Cartoon Title + Surrounding Meadow Tufts -->
     <div class="cartoon-title-wrap">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" class="mr-0.5 -mb-2 shrink-0 opacity-95">
+        <path d="M8 28 Q11 16 6 8 Q14 14 16 26 Q18 14 25 10 Q21 18 22 28" fill="#6AA128" stroke="#4A2B13" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
       <h1 class="cartoon-title">가블리트 가블러즈</h1>
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" class="ml-0.5 -mb-2 shrink-0 opacity-95">
+        <path d="M10 28 Q11 18 7 10 Q14 14 16 26 Q18 14 26 8 Q21 16 24 28" fill="#6AA128" stroke="#4A2B13" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
     </div>
 
     <!-- Online Session Recovery Banner -->
@@ -103,129 +109,98 @@
       </div>
     </div>
 
-    <!-- 2x2 Handcrafted Parchment Mode Cards -->
-    <section class="cartoon-mode-grid my-auto">
+    <!-- 2x2 Handcrafted Notched Parchment Mode Cards (with exact mockup icons) -->
+    <section class="cartoon-mode-grid">
       <button id="btnOpenAI" type="button" class="parchment-card">
-        <svg width="56" height="44" viewBox="0 0 64 50" fill="none" class="mb-1 shrink-0">
-          <g transform="translate(46,12)">
-            <circle cx="0" cy="0" r="6.5" fill="#F5B43B" stroke="#4A2B13" stroke-width="2"/>
-            <circle cx="0" cy="0" r="2.2" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.5"/>
-            <path d="M0 -9 V-6.5 M0 6.5 V9 M-9 0 H-6.5 M6.5 0 H9 M-6.4 -6.4 L-4.5 -4.5 M4.5 4.5 L6.4 6.4 M6.4 -6.4 L4.5 -4.5 M-4.5 4.5 L-6.4 6.4" stroke="#4A2B13" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <path d="M30 8 V14" stroke="#4A2B13" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="30" cy="6.5" r="3" fill="#F5B43B" stroke="#4A2B13" stroke-width="2"/>
-          <path d="M14 44 C14 23 19 14 30 14 C41 14 46 23 46 44 Z" fill="#4BA8B8" stroke="#4A2B13" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M18 44 C18 26 22 18 30 18" stroke="#8AD9E5" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-          <rect x="16" y="21" width="28" height="10" rx="5" fill="#F5B43B" stroke="#4A2B13" stroke-width="2"/>
-          <circle cx="24" cy="26" r="5" fill="#E8F9FC" stroke="#4A2B13" stroke-width="2"/>
-          <circle cx="36" cy="26" r="5" fill="#E8F9FC" stroke="#4A2B13" stroke-width="2"/>
-          <circle cx="24.8" cy="26" r="2" fill="#4A2B13"/>
-          <circle cx="35.2" cy="26" r="2" fill="#4A2B13"/>
-          <path d="M24 36 Q30 41 36 36" stroke="#4A2B13" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        </svg>
-        <div class="font-title text-[16px] text-[#1C6573] leading-tight">1인용 AI 대전</div>
-        <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">5종 캐릭터 · 6색상 · AI 성격 &amp; 난이도</div>
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="text-[#1C6573] mt-1">
-          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <img id="iconModeAI" alt="1인용 AI 대전" class="lobby-card-icon" />
+        <div class="font-title text-[16.5px] text-[#1C6573] leading-tight">1인용 AI 대전</div>
+        <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">5종 캐릭터 · 6색상 · AI 성격 &amp; 3단계 난이도</div>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#1C6573] mt-0.5">
+          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
 
       <button id="btnOpenLocal" type="button" class="parchment-card">
-        <svg width="64" height="44" viewBox="0 0 74 50" fill="none" class="mb-1 shrink-0">
-          <ellipse cx="14" cy="11" rx="5" ry="3.2" transform="rotate(-28 14 11)" fill="#F29B38" stroke="#4A2B13" stroke-width="2"/>
-          <path d="M7 42 C7 22 10 14 18 14 C26 14 29 22 29 42 Z" fill="#3FA6B5" stroke="#4A2B13" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="15" cy="24" r="3.4" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="22" cy="24" r="3.4" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="16" cy="24" r="1.4" fill="#4A2B13"/>
-          <circle cx="22.8" cy="24" r="1.4" fill="#4A2B13"/>
-          <path d="M13 31 Q18.5 38 24 31 Z" fill="#4A2B13"/>
-          <ellipse cx="60" cy="11" rx="5" ry="3.2" transform="rotate(28 60 11)" fill="#3FA6B5" stroke="#4A2B13" stroke-width="2"/>
-          <path d="M45 42 C45 22 48 14 56 14 C64 14 67 22 67 42 Z" fill="#F29032" stroke="#4A2B13" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="52" cy="24" r="3.4" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="59" cy="24" r="3.4" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="51.2" cy="24" r="1.4" fill="#4A2B13"/>
-          <circle cx="58" cy="24" r="1.4" fill="#4A2B13"/>
-          <path d="M50 31 Q55.5 38 61 31 Z" fill="#4A2B13"/>
-          <polygon points="24,33 50,33 54,45 20,45" fill="#F2D7A0" stroke="#4A2B13" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M32 33 L30 45 M42 33 L44 45 M23 39 H51" stroke="#4A2B13" stroke-width="1.6"/>
-        </svg>
-        <div class="font-title text-[16px] text-[#B24B16] leading-tight">2인용 기기 공유 대전</div>
+        <img id="iconModeLocal" alt="2인용 기기 공유 대전" class="lobby-card-icon" />
+        <div class="font-title text-[16.5px] text-[#B24B16] leading-tight">2인용 기기 공유 대전</div>
         <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">위아래 마주보고 한 화면에서 대결</div>
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="text-[#B24B16] mt-1">
-          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#B24B16] mt-0.5">
+          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
 
       <button id="btnOpenOnline" type="button" class="parchment-card">
-        <svg width="64" height="44" viewBox="0 0 74 50" fill="none" class="mb-1 shrink-0">
-          <path d="M40 12 L62 6 L51 20 L47 14 Z" fill="#FFFDF5" stroke="#4A2B13" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M47 14 L62 6" stroke="#4A2B13" stroke-width="1.5"/>
-          <ellipse cx="22" cy="11" rx="6" ry="3.6" transform="rotate(-24 22 11)" fill="#F29B38" stroke="#4A2B13" stroke-width="2"/>
-          <path d="M13 44 C13 23 16 14 26 14 C36 14 39 23 39 44 Z" fill="#3FA6B5" stroke="#4A2B13" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="23" cy="24" r="3.6" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="30" cy="24" r="3.6" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="24" cy="24" r="1.5" fill="#4A2B13"/>
-          <circle cx="31" cy="24" r="1.5" fill="#4A2B13"/>
-          <path d="M20 31 Q26.5 39 33 31 Z" fill="#4A2B13"/>
-          <rect x="24.5" y="31" width="4" height="3.5" rx="0.8" fill="#FFFDF5"/>
-          <rect x="45" y="22" width="15" height="23" rx="3" transform="rotate(10 45 22)" fill="#58707D" stroke="#4A2B13" stroke-width="2.2"/>
-          <rect x="47.5" y="25.5" width="9.5" height="15" rx="1.2" transform="rotate(10 47.5 25.5)" fill="#DDF4FA" stroke="#4A2B13" stroke-width="1.2"/>
-        </svg>
-        <div class="font-title text-[16px] text-[#2E7028] leading-tight">2인용 온라인 친구 대전</div>
+        <img id="iconModeOnline" alt="2인용 온라인 친구 대전" class="lobby-card-icon" />
+        <div class="font-title text-[16.5px] text-[#2E7028] leading-tight">2인용 온라인 친구 대전</div>
         <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">방 코드 · 초대 링크로 실시간 대결</div>
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="text-[#2E7028] mt-1">
-          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#2E7028] mt-0.5">
+          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
 
       <button id="btnOpenPuzzle" type="button" class="parchment-card">
-        <svg width="58" height="44" viewBox="0 0 64 50" fill="none" class="mb-1 shrink-0">
-          <path d="M18 44 C18 28 21 22 32 22 C43 22 46 28 46 44 Z" fill="#F2A43B" stroke="#4A2B13" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="27.5" cy="32" r="3.8" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="36.5" cy="32" r="3.8" fill="#FFFDF5" stroke="#4A2B13" stroke-width="1.8"/>
-          <circle cx="28" cy="32" r="1.5" fill="#4A2B13"/>
-          <circle cx="36" cy="32" r="1.5" fill="#4A2B13"/>
-          <path d="M27 39 Q32 42 37 39" stroke="#4A2B13" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <path d="M11 26 Q32 20 53 26 Q32 30 11 26 Z" fill="#9A6B40" stroke="#4A2B13" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M19 24 L31 4 L45 24 Z" fill="#8C5D36" stroke="#4A2B13" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M21 21 Q32 18 43 21" stroke="#F5C84B" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="32" cy="14" r="2.2" fill="#FCE068"/>
-        </svg>
+        <img id="iconModePuzzle" alt="숲속 1수 필승 퍼즐" class="lobby-card-icon" />
         <div class="flex items-center justify-center gap-1 flex-wrap">
-          <span class="font-title text-[15.5px] text-[#8C5311] leading-tight">숲속 1수 필승 퍼즐</span>
+          <span class="font-title text-[16px] text-[#8C5311] leading-tight">숲속 1수 필승 퍼즐</span>
           <span id="lobbyPuzzleCount" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold bg-[#9E6B33] text-[#FFFDF5] whitespace-nowrap">0/10</span>
         </div>
-        <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">10단계 두뇌 퀴즈 · 딱 한 수로 승리!</div>
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="text-[#8C5311] mt-1">
-          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="text-[10px] font-bold text-[#6E4F32] leading-snug mt-0.5 line-clamp-2">10단계 두뇌 퀴즈 · 딱 한 수로 승리하세요!</div>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" class="text-[#8C5311] mt-0.5">
+          <path d="M7.5 5 L12.5 10 L7.5 15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </section>
 
-    <!-- Bottom Wooden Ribbon + Daisies -->
+    <!-- Bottom Curved Wooden Swallowtail Ribbon + Hand-Drawn Daisies -->
     <footer class="wood-ribbon-wrap">
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" class="shrink-0">
+      <svg width="34" height="36" viewBox="0 0 36 38" fill="none" class="shrink-0">
         <g stroke="#4A2B13" stroke-width="1.5">
-          <ellipse cx="16" cy="7" rx="3.4" ry="5.5" fill="#FFFDF7"/><ellipse cx="16" cy="25" rx="3.4" ry="5.5" fill="#FFFDF7"/>
-          <ellipse cx="7" cy="16" rx="5.5" ry="3.4" fill="#FFFDF7"/><ellipse cx="25" cy="16" rx="5.5" ry="3.4" fill="#FFFDF7"/>
-          <ellipse cx="9.6" cy="9.6" rx="3.4" ry="5" transform="rotate(-45 9.6 9.6)" fill="#FFFDF7"/><ellipse cx="22.4" cy="22.4" rx="3.4" ry="5" transform="rotate(-45 22.4 22.4)" fill="#FFFDF7"/>
-          <ellipse cx="22.4" cy="9.6" rx="3.4" ry="5" transform="rotate(45 22.4 9.6)" fill="#FFFDF7"/><ellipse cx="9.6" cy="22.4" rx="3.4" ry="5" transform="rotate(45 9.6 22.4)" fill="#FFFDF7"/>
-          <circle cx="16" cy="16" r="4.5" fill="#F8C83E"/>
+          <ellipse cx="14" cy="8" rx="3" ry="5" fill="#FFFDF7"/><ellipse cx="14" cy="22" rx="3" ry="5" fill="#FFFDF7"/>
+          <ellipse cx="7" cy="15" rx="5" ry="3" fill="#FFFDF7"/><ellipse cx="21" cy="15" rx="5" ry="3" fill="#FFFDF7"/>
+          <ellipse cx="9" cy="10" rx="3" ry="4.6" transform="rotate(-45 9 10)" fill="#FFFDF7"/><ellipse cx="19" cy="20" rx="3" ry="4.6" transform="rotate(-45 19 20)" fill="#FFFDF7"/>
+          <ellipse cx="19" cy="10" rx="3" ry="4.6" transform="rotate(45 19 10)" fill="#FFFDF7"/><ellipse cx="9" cy="20" rx="3" ry="4.6" transform="rotate(45 9 20)" fill="#FFFDF7"/>
+          <circle cx="14" cy="15" r="4" fill="#F8C83E"/>
+        </g>
+        <g transform="translate(15,17) scale(0.62)" stroke="#4A2B13" stroke-width="2">
+          <ellipse cx="14" cy="8" rx="3" ry="5" fill="#FFFDF7"/><ellipse cx="14" cy="22" rx="3" ry="5" fill="#FFFDF7"/>
+          <ellipse cx="7" cy="15" rx="5" ry="3" fill="#FFFDF7"/><ellipse cx="21" cy="15" rx="5" ry="3" fill="#FFFDF7"/>
+          <circle cx="14" cy="15" r="4" fill="#F8C83E"/>
         </g>
       </svg>
-      <div class="wood-ribbon">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="shrink-0">
-          <path d="M12 4 V13 M9 9 V13 M15 9.5 V13 M18 11.5 V15 C18 18.5 15.5 21 12 21 C8.8 21 6.5 19 6 16 L5 12.5 C4.7 11.4 5.8 10.6 6.7 11.3 L9 13" fill="#FFF4D6" stroke="#4A2B13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="wood-ribbon-svg-box">
+        <svg viewBox="0 0 330 52" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none" fill="none">
+          <defs>
+            <linearGradient id="botRibWood" x1="165" y1="6" x2="165" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D48B44"/>
+              <stop offset="55%" stop-color="#BA6F2D"/>
+              <stop offset="100%" stop-color="#9A531C"/>
+            </linearGradient>
+          </defs>
+          <!-- Folded Swallowtail Ends -->
+          <path d="M6 19 L34 15 L34 43 L9 47 L18 33 Z" fill="#9E5720" stroke="#4A2B13" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M324 19 L296 15 L296 43 L321 47 L312 33 Z" fill="#9E5720" stroke="#4A2B13" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Back Fold Triangles -->
+          <polygon points="28,39 36,36 36,44" fill="#6F3810"/>
+          <polygon points="302,39 294,36 294,44" fill="#6F3810"/>
+          <!-- Gently Curved Main Wooden Ribbon -->
+          <path d="M26 11 Q165 2 304 11 L301 41 Q165 32 29 41 Z" fill="url(#botRibWood)" stroke="#4A2B13" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M34 16 Q165 8 296 16" stroke="rgba(255,235,192,0.38)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 35 Q165 27 294 35" stroke="rgba(105,50,14,0.34)" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span>손으로 끌어다 놓거나 탭해서 플레이하세요</span>
+        <div class="wood-ribbon-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="shrink-0">
+            <path d="M12 3.5 V12.5 M9 8.5 V12.5 M15 9 V12.5 M18 11 V14.8 C18 18.4 15.5 21 12 21 C8.7 21 6.4 18.8 5.9 15.8 L4.8 12.2 C4.5 11.1 5.6 10.3 6.5 11 L9 12.6" fill="#FFE8C2" stroke="#4A2B13" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>손으로 끌어다 놓거나 탭해서 플레이하세요</span>
+        </div>
       </div>
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" class="shrink-0">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="shrink-0">
         <g stroke="#4A2B13" stroke-width="1.5">
           <ellipse cx="16" cy="7" rx="3.4" ry="5.5" fill="#FFFDF7"/><ellipse cx="16" cy="25" rx="3.4" ry="5.5" fill="#FFFDF7"/>
           <ellipse cx="7" cy="16" rx="5.5" ry="3.4" fill="#FFFDF7"/><ellipse cx="25" cy="16" rx="5.5" ry="3.4" fill="#FFFDF7"/>
           <ellipse cx="9.6" cy="9.6" rx="3.4" ry="5" transform="rotate(-45 9.6 9.6)" fill="#FFFDF7"/><ellipse cx="22.4" cy="22.4" rx="3.4" ry="5" transform="rotate(-45 22.4 22.4)" fill="#FFFDF7"/>
           <ellipse cx="22.4" cy="9.6" rx="3.4" ry="5" transform="rotate(45 22.4 9.6)" fill="#FFFDF7"/><ellipse cx="9.6" cy="22.4" rx="3.4" ry="5" transform="rotate(45 9.6 22.4)" fill="#FFFDF7"/>
-          <circle cx="16" cy="16" r="4.5" fill="#F8C83E"/>
+          <circle cx="16" cy="16" r="4.6" fill="#F8C83E"/>
         </g>
       </svg>
     </footer>
@@ -669,7 +644,7 @@
 
   <!-- Split Modules -->
   <script src="./hero-art.js"></script>
-  <script>(function(){var e=document.getElementById("lobbyHeroImg");if(e&&window.HERO_ART_URI)e.src=window.HERO_ART_URI;})();</script>
+  <script>(function(){var e=document.getElementById("lobbyHeroImg");if(e&&window.HERO_ART_URI)e.src=window.HERO_ART_URI;var m=window.LOBBY_ICON_URIS;if(m){var map={iconModeAI:m.ai,iconModeLocal:m.local,iconModeOnline:m.online,iconModePuzzle:m.puzzle};Object.keys(map).forEach(function(k){var el=document.getElementById(k);if(el&&map[k])el.src=map[k];});}})();</script>
   <script src="./art.js"></script>
   <script src="./game.js"></script>
 </body>
