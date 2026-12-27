@@ -745,7 +745,7 @@
               updateLobbyPuzzleBadge();
             }
             renderWinningBeam(state.winLine);
-            setTimeout(function () { showResultModal(); }, 1450);
+            setTimeout(function () { showResultModal(); }, 1050);
           } else {
             state.puzzleLocked = true;
             triggerBoardShake();
@@ -762,7 +762,7 @@
         if (state.winner) {
           if (state.winLine) {
             renderWinningBeam(state.winLine);
-            setTimeout(function () { showResultModal(); }, 1450);
+            setTimeout(function () { showResultModal(); }, 1050);
           } else {
             setTimeout(function () { showResultModal(); }, 550);
           }
@@ -1065,9 +1065,11 @@
             const isBeingDragged = drag.active && drag.source === 'board' && drag.index === idx;
             const isScared = activeSize > top.size && fromIdx !== idx && !state.winner;
 
-            const isWinCell = state.winLine && state.winLine.indexOf(idx) !== -1;
+            const winPos = state.winLine ? state.winLine.indexOf(idx) : -1;
+            const isWinCell = winPos !== -1;
             let expr = 'idle';
-            if (state.winner === top.owner) expr = 'win';
+            if (isWinCell) expr = 'win';
+            else if (state.winner === top.owner) expr = 'happy';
             else if (state.winner && state.winner !== 'draw' && state.winner !== top.owner) expr = 'dizzy';
             else if (isScared) expr = 'scared';
             else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
@@ -1116,7 +1118,8 @@
               ? `<div style="position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);display:flex;gap:3px;">${Array(st.length - 1).fill('<span style="width:5px;height:5px;border-radius:50%;background:#4A3728;opacity:0.65;"></span>').join('')}</div>`
               : '';
 
-            el.innerHTML = `<div class="w-full h-full ${fxCls}" style="filter:drop-shadow(0 1px 1px rgba(40,30,20,0.14));">${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
+            const cheerDelay = isWinCell ? `animation-delay:${(winPos * 0.09).toFixed(2)}s;` : '';
+            el.innerHTML = `<div class="w-full h-full ${fxCls}" style="${cheerDelay}filter:drop-shadow(0 1px 1px rgba(40,30,20,0.14));">${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
             layer.appendChild(el);
           }
         } else {
@@ -1146,9 +1149,11 @@
               const isBeingDragged = drag.active && drag.source === 'board' && drag.index === idx;
               const isScared = activeSize > top.size && fromIdx !== idx && !state.winner;
 
-              const isWinCell = state.winLine && state.winLine.indexOf(idx) !== -1;
+              const winPos = state.winLine ? state.winLine.indexOf(idx) : -1;
+              const isWinCell = winPos !== -1;
               let expr = 'idle';
-              if (state.winner === top.owner) expr = 'win';
+              if (isWinCell) expr = 'win';
+              else if (state.winner === top.owner) expr = 'happy';
               else if (state.winner && state.winner !== 'draw' && state.winner !== top.owner) expr = 'dizzy';
               else if (isScared) expr = 'scared';
               else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
@@ -1174,7 +1179,8 @@
                 ? `<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);display:flex;gap:3px;">${Array(st.length - 1).fill('<span style="width:5px;height:5px;border-radius:50%;background:#4A3728;opacity:0.65;"></span>').join('')}</div>`
                 : '';
 
-              wrap.innerHTML = `<div class="w-full h-full ${fxCls}">${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
+              const cheerDelay = isWinCell ? ` style="animation-delay:${(winPos * 0.09).toFixed(2)}s;"` : '';
+              wrap.innerHTML = `<div class="w-full h-full ${fxCls}"${cheerDelay}>${createCharacterSVG(prof.char, prof.color, expr)}</div>${buriedDots}`;
               cell.appendChild(wrap);
             }
             grid.appendChild(cell);
