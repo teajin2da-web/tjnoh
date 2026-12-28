@@ -1356,72 +1356,7 @@ body.theme-night  .reserve-bench-plank { background-image: url('./assets/stages/
   filter: drop-shadow(0 1px 1px rgba(48, 26, 10, 0.34));
 }
 
-.btn-icon-round {
-  background-image: url('./assets/ui/icon_circle.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 2.5px 2px rgba(48, 26, 10, 0.38));
-}
-.btn-icon-round:active {
-  transform: translateY(2px);
-}
 
-.btn-cartoon-teal {
-  background-image: url('./assets/ui/btn_teal.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
-}
-.btn-cartoon-teal:active {
-  transform: translateY(2.5px);
-  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
-}
-
-.btn-cartoon-gold {
-  background-image: url('./assets/ui/btn_gold.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
-}
-.btn-cartoon-gold:active {
-  transform: translateY(2.5px);
-  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
-}
-
-.btn-cartoon-orange {
-  background-image: url('./assets/ui/btn_orange.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 3.5px 2px rgba(40, 22, 8, 0.38));
-}
-.btn-cartoon-orange:active {
-  transform: translateY(2.5px);
-  filter: drop-shadow(0 1px 1px rgba(40, 22, 8, 0.38));
-}
-
-.modal-close-x {
-  background-image: url('./assets/ui/close_red.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: transparent !important;
-  text-shadow: none !important;
-  width: 36px !important;
-  height: 36px !important;
-  filter: drop-shadow(0 3px 2px rgba(48, 26, 10, 0.40));
-}
-.modal-close-x:active {
-  transform: scale(0.92);
-}
 
 /* Hand-painted Wooden Framed Parchment Modal (9-slice border-image for crisp corners at any height!) */
 .parchment-modal {
@@ -1434,16 +1369,16 @@ body.theme-night  .reserve-bench-plank { background-image: url('./assets/stages/
 
 
 /* ==========================================================================
-   V2 DESIGN POLISH OVERRIDES (CLEAN WOOD BOARD, SLEEK PILLS, LARGER RESERVES,
-   MINIMAL LOBBY HINT, BEHIND-PIECE WINNING HALO)
+   V3 DESIGN POLISH OVERRIDES (CLEAN WOOD BOARD, MATTE STORYBOOK BUTTONS,
+   HARMONIZED PARCHMENT HINT, SLEEK PILLS, LARGER RESERVES, BEHIND-PIECE HALO)
    ========================================================================== */
 
-/* 1. Minimal Frosted Forest Lobby Hint Capsule */
+/* 1. Warm Storybook Parchment Lobby Hint Pill (matches notched cards & header) */
 .lobby-hint-wrap {
   position: relative;
   width: 100%;
   max-width: 440px;
-  padding: 6px 14px calc(var(--safe-bot) + 10px) 14px;
+  padding: 5px 14px calc(var(--safe-bot) + 10px) 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1455,27 +1390,122 @@ body.theme-night  .reserve-bench-plank { background-image: url('./assets/stages/
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 7px 16px;
+  gap: 6px;
+  padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(24, 48, 22, 0.34);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1.4px solid rgba(255, 251, 236, 0.34);
-  box-shadow: 0 3px 10px rgba(18, 36, 14, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  color: #FFFDF6;
+  background: linear-gradient(180deg, #FDF8E7 0%, #EFE0BC 100%);
+  border: 2px solid var(--ink);
+  box-shadow: 0 2.5px 0 rgba(74, 43, 19, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+  color: #5A3A1E;
   font-size: clamp(11px, 3vw, 12px);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgba(18, 34, 14, 0.45);
   white-space: nowrap;
 }
 body.theme-night .lobby-hint-pill {
-  background: rgba(14, 30, 32, 0.44);
-  border-color: rgba(226, 240, 232, 0.26);
+  background: linear-gradient(180deg, #F5ECD4 0%, #E2CFA8 100%);
+  border-color: #3D2310;
+  color: #4A2B13;
 }
 
-/* 2. Refined Sleek Turn Pill Badges (Symmetrical for 1P & 2P 180-deg Rotation) */
+/* 2. Unified Matte Hand-Drawn Storybook Buttons (ZERO glossy gem bevels or shine strips) */
+.parchment-btn::before,
+.btn-cartoon-teal::before,
+.btn-cartoon-gold::before,
+.btn-cartoon-orange::before {
+  display: none !important;
+  content: none !important;
+}
+
+.wood-icon-btn,
+.wood-pill-btn {
+  background: linear-gradient(180deg, #FCF6E4 0%, #EFE0BC 100%) !important;
+  border: 2.3px solid var(--ink) !important;
+  box-shadow: 0 2.6px 0 rgba(74, 43, 19, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.65) !important;
+}
+.wood-icon-btn:active,
+.wood-pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0.8px 0 rgba(74, 43, 19, 0.36) !important;
+}
+
+.parchment-btn {
+  background: linear-gradient(180deg, #FDF7E6 0%, #EFE0BA 100%) !important;
+  border: 2.3px solid var(--ink) !important;
+  border-radius: 14px !important;
+  color: var(--ink) !important;
+  box-shadow: 0 3px 0 rgba(74, 43, 19, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.68) !important;
+}
+.parchment-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(74, 43, 19, 0.34) !important;
+}
+
+.btn-cartoon-teal {
+  background: linear-gradient(180deg, #4AB2C0 0%, #318D9D 100%) !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 16px !important;
+  color: #FFFDF7 !important;
+  text-shadow: 0 1.5px 0 rgba(36, 20, 8, 0.45) !important;
+  box-shadow: 0 3.5px 0 #3E220D, inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
+  filter: none !important;
+}
+.btn-cartoon-teal:active {
+  transform: translateY(2.2px);
+  box-shadow: 0 1.2px 0 #3E220D !important;
+}
+
+.btn-cartoon-gold {
+  background: linear-gradient(180deg, #F6CB50 0%, #E0A326 100%) !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 16px !important;
+  color: var(--ink) !important;
+  text-shadow: none !important;
+  box-shadow: 0 3.5px 0 #3E220D, inset 0 1.5px 0 rgba(255, 248, 214, 0.48) !important;
+  filter: none !important;
+}
+.btn-cartoon-gold:active {
+  transform: translateY(2.2px);
+  box-shadow: 0 1.2px 0 #3E220D !important;
+}
+
+.btn-cartoon-orange {
+  background: linear-gradient(180deg, #EC9344 0%, #D16E22 100%) !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 16px !important;
+  color: #FFFDF7 !important;
+  text-shadow: 0 1.5px 0 rgba(48, 24, 8, 0.45) !important;
+  box-shadow: 0 3.5px 0 #3E220D, inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
+  filter: none !important;
+}
+.btn-cartoon-orange:active {
+  transform: translateY(2.2px);
+  box-shadow: 0 1.2px 0 #3E220D !important;
+}
+
+.modal-close-red {
+  background: linear-gradient(180deg, #E26953 0%, #C64834 100%) !important;
+  border: 2.5px solid var(--ink) !important;
+  box-shadow: 0 3px 0 rgba(74, 43, 19, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.26) !important;
+}
+.modal-close-red:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(74, 43, 19, 0.42) !important;
+}
+
+.color-orb-btn {
+  height: 29px;
+  border-radius: 10px;
+  border: 2px solid rgba(74, 43, 19, 0.56);
+  box-shadow: 0 2px 0 rgba(74, 43, 19, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+}
+.color-orb-btn.active {
+  border: 2.5px solid #4A2B13;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #F6CB50, 0 2.5px 0 rgba(74, 43, 19, 0.36);
+}
+
+/* 3. Refined Sleek Matte Turn Pill Badges (Symmetrical for 1P & 2P 180-deg Rotation) */
 .player-plaque {
   min-height: 28px;
   padding: 4px 14px !important;
@@ -1502,70 +1532,59 @@ body.theme-night .lobby-hint-pill {
 }
 
 .turn-ribbon-active {
-  background: linear-gradient(180deg, #5ED26B 0%, #34A449 100%);
+  background: linear-gradient(180deg, #63BA5A 0%, #44963D 100%);
   border: 2px solid var(--ink);
   color: #FFFDF7;
-  text-shadow: 0 1px 1.5px rgba(24, 52, 18, 0.65);
-  box-shadow:
-    0 2.5px 0 rgba(74, 43, 19, 0.36),
-    0 0 10px rgba(94, 210, 107, 0.34),
-    inset 0 1.8px 0 rgba(255, 255, 255, 0.48);
+  text-shadow: 0 1px 1px rgba(24, 52, 18, 0.55);
+  box-shadow: 0 2.4px 0 rgba(74, 43, 19, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
   animation: none;
 }
 .turn-ribbon-active::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   background: #FFF9C4;
-  box-shadow: 0 0 0 2px rgba(255, 249, 196, 0.35);
-  animation: turnDotPulse 1.3s ease-in-out infinite;
+  animation: turnDotPulse 1.35s ease-in-out infinite;
 }
 @keyframes turnDotPulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.85; box-shadow: 0 0 0 1.5px rgba(255, 249, 196, 0.30); }
-  50% { transform: scale(1.16); opacity: 1; box-shadow: 0 0 0 4px rgba(255, 249, 196, 0.14); }
+  0%, 100% { transform: scale(0.92); opacity: 0.8; }
+  50% { transform: scale(1.18); opacity: 1; }
 }
 
 .turn-ribbon-thinking {
-  background: linear-gradient(180deg, #F8BE4B 0%, #DB8824 100%);
+  background: linear-gradient(180deg, #EEA843 0%, #D27E22 100%);
   border: 2px solid var(--ink);
   color: #FFFDF7;
-  text-shadow: 0 1px 1.5px rgba(74, 43, 19, 0.65);
-  box-shadow:
-    0 2.5px 0 rgba(74, 43, 19, 0.34),
-    inset 0 1.8px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 1px rgba(74, 43, 19, 0.55);
+  box-shadow: 0 2.4px 0 rgba(74, 43, 19, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
 }
 .turn-ribbon-thinking::before {
   content: '';
-  width: 6.5px;
-  height: 6.5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #FFFDF5;
   animation: turnDotPulse 0.9s ease-in-out infinite;
 }
 
 .turn-ribbon-win {
-  background: linear-gradient(180deg, #FFE46B 0%, #F2A824 100%);
+  background: linear-gradient(180deg, #F8D55C 0%, #E09F24 100%);
   border: 2px solid var(--ink);
   color: #4A2B13;
-  text-shadow: 0 1px 0 rgba(255, 252, 232, 0.65);
-  box-shadow:
-    0 2.5px 0 rgba(74, 43, 19, 0.36),
-    0 0 10px rgba(255, 224, 96, 0.42),
-    inset 0 1.8px 0 rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+  box-shadow: 0 2.4px 0 rgba(74, 43, 19, 0.34), inset 0 1.5px 0 rgba(255, 252, 232, 0.45);
 }
 
 .turn-ribbon-wait {
-  background: rgba(255, 252, 244, 0.78);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1.8px solid rgba(74, 43, 19, 0.38);
+  background: rgba(253, 248, 234, 0.86);
+  border: 1.8px solid rgba(74, 43, 19, 0.42);
   color: #6E4F32;
   font-weight: 700;
-  box-shadow: 0 1.5px 0 rgba(74, 43, 19, 0.18);
+  box-shadow: 0 1.8px 0 rgba(74, 43, 19, 0.18);
 }
 
-/* 3. Generous Player Reserve Bench & Spacing */
+/* 4. Generous Player Reserve Bench & Spacing */
 .reserve-row {
   gap: 6px;
   min-height: 48px;
@@ -1589,7 +1608,7 @@ body.mode-local #bottomReserveRow {
   min-width: 244px;
 }
 
-/* 4. Flat Board Piece Alignment & Ground Contact Shadow */
+/* 5. Flat Board Piece Alignment & Ground Contact Shadow */
 .flat-cell {
   overflow: visible;
 }
@@ -1605,7 +1624,7 @@ body.mode-local #bottomReserveRow {
   transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
-/* 5. Behind-Piece Golden Winning Ground Halo (NEVER overlaps character body) */
+/* 6. Behind-Piece Golden Winning Ground Halo (NEVER overlaps character body) */
 .win-ground-halo {
   position: absolute;
   border-radius: 50%;
@@ -1631,7 +1650,7 @@ body.mode-local #bottomReserveRow {
   50% { transform: translate(-50%, 50%) scale(1.08); opacity: 1; }
 }
 
-/* 6. Balanced 2.5D Board Wrap sizing on mobile */
+/* 7. Balanced 2.5D Board Wrap sizing on mobile */
 .persp-board-wrap {
   width: min(93vw, 392px, 46dvh);
 }

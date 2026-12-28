@@ -153,29 +153,6 @@
             scale: PERSP.rowScale[r]
           });
         }
-      };
-
-      function projectUV(u, v) {
-        const y = PERSP.topY + (PERSP.botY - PERSP.topY) * v;
-        const leftX = PERSP.topL + (PERSP.botL - PERSP.topL) * v;
-        const rightX = PERSP.topR + (PERSP.botR - PERSP.topR) * v;
-        return { x: leftX + (rightX - leftX) * u, y: y };
-      }
-
-      const PERSP_ANCHORS = [];
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          const uMid = (PERSP.uStops[c] + PERSP.uStops[c + 1]) * 0.5;
-          const vFoot = PERSP.vStops[r] + (PERSP.vStops[r + 1] - PERSP.vStops[r]) * PERSP.footRel;
-          const pt = projectUV(uMid, vFoot);
-          PERSP_ANCHORS.push({
-            idx: r * 3 + c, row: r, col: c,
-            x: pt.x, y: pt.y,
-            xPct: (pt.x / PERSP.vbW) * 100,
-            yPct: (pt.y / PERSP.vbH) * 100,
-            scale: PERSP.rowScale[r]
-          });
-        }
       }
 
       /* ==================== GLOBAL STATE ==================== */
@@ -1948,7 +1925,7 @@
           const colorBtns = Object.keys(COLORS).map(function (cid) {
             const active = cur.color === cid;
             const starBadge = active ? '<svg width="13" height="13" viewBox="0 0 20 20" fill="none" style="position:absolute;top:-5px;right:-3px;"><path d="M10 1.5 L12.5 7 L18.5 7.8 L14 11.8 L15.2 18 L10 15 L4.8 18 L6 11.8 L1.5 7.8 L7.5 7 Z" fill="#FFE052" stroke="#4A2B13" stroke-width="1.6"/></svg>' : '';
-            return `<button data-co="${cid}" type="button" class="color-orb-btn ${active ? 'active' : ''}" style="background:radial-gradient(circle at 35% 30%, ${COLORS[cid].light}, ${COLORS[cid].main} 62%, ${COLORS[cid].dark});">${starBadge}</button>`;
+            return `<button data-co="${cid}" type="button" class="color-orb-btn ${active ? 'active' : ''}" style="background:${COLORS[cid].main};">${starBadge}</button>`;
           }).join('');
 
           box.innerHTML = `<div class="grid grid-cols-5 gap-1 mb-2">${charBtns}</div><div class="grid grid-cols-6 gap-1.5">${colorBtns}</div>`;
