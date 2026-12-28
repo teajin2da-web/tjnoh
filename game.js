@@ -1251,14 +1251,14 @@
         let sizeMap;
         let fitScale = 1;
         if (state.mode === 'local') {
-          sizeMap = { 3: 54, 2: 44, 1: 35 };
-          fitScale = Math.min(1, (vw - 38) / 332);
+          sizeMap = { 3: 48, 2: 40, 1: 32 };
+          fitScale = Math.min(1, (vw - 46) / 292);
         } else if (isBottom) {
-          sizeMap = { 3: 60, 2: 49, 1: 39 };
-          fitScale = Math.min(1, (vw - 36) / 362);
+          sizeMap = { 3: 54, 2: 45, 1: 36 };
+          fitScale = Math.min(1, (vw - 42) / 322);
         } else {
-          sizeMap = { 3: 44, 2: 36, 1: 28 };
-          fitScale = Math.min(1, (vw - 44) / 280);
+          sizeMap = { 3: 42, 2: 34, 1: 27 };
+          fitScale = Math.min(1, (vw - 52) / 260);
         }
 
         list.forEach(function (sz, idx) {

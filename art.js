@@ -28,47 +28,55 @@
     night:   '#6E4427'
   };
 
-  /* Theme-harmonized natural wood palette for 2.5D board planks */
+  /* Theme-harmonized painterly Ghibli wood palette for 2.5D board planks */
   const BOARD_WOOD_PALETTES = {
     morning: {
-      topHi: '#EDBC7C', topMid: '#DC9F59', topLo: '#C5823C',
-      sideTop: '#AE6D2E', sideBot: '#8D521D',
-      grain: 'rgba(112, 60, 18, 0.24)',
-      spec: 'rgba(255, 249, 232, 0.56)',
-      joint: 'rgba(104, 56, 16, 0.30)',
-      peg: '#F5D4A0',
-      stroke: '#4A2B13',
-      shadow: 'rgba(34, 64, 22, 0.24)'
+      topHi: '#EEC186', topMid: '#DDA360', topLo: '#C78744',
+      sideTop: '#B27235', sideBot: '#945924',
+      grain: 'rgba(122, 68, 24, 0.20)',
+      spec: 'rgba(255, 250, 236, 0.50)',
+      joint: 'rgba(110, 62, 20, 0.24)',
+      jointShade: 'rgba(98, 52, 16, 0.14)',
+      peg: '#E8BC84',
+      stroke: '#6D4222',
+      innerStroke: 'rgba(109, 66, 34, 0.62)',
+      shadow: 'rgba(38, 68, 22, 0.20)'
     },
     day: {
-      topHi: '#E8B16B', topMid: '#D4944B', topLo: '#BC7833',
-      sideTop: '#A46226', sideBot: '#834A18',
-      grain: 'rgba(108, 56, 16, 0.26)',
-      spec: 'rgba(255, 246, 222, 0.52)',
-      joint: 'rgba(96, 50, 14, 0.32)',
-      peg: '#F2CE96',
-      stroke: '#4A2B13',
-      shadow: 'rgba(32, 60, 18, 0.28)'
+      topHi: '#E8B674', topMid: '#D69952', topLo: '#BE7D3B',
+      sideTop: '#A8692E', sideBot: '#8B521E',
+      grain: 'rgba(116, 62, 20, 0.22)',
+      spec: 'rgba(255, 248, 228, 0.46)',
+      joint: 'rgba(104, 56, 18, 0.26)',
+      jointShade: 'rgba(92, 48, 14, 0.15)',
+      peg: '#E4B274',
+      stroke: '#683E1E',
+      innerStroke: 'rgba(104, 62, 30, 0.62)',
+      shadow: 'rgba(36, 66, 20, 0.22)'
     },
     sunset: {
-      topHi: '#E09D58', topMid: '#C77D3A', topLo: '#AA6024',
-      sideTop: '#914D1B', sideBot: '#703811',
-      grain: 'rgba(92, 44, 12, 0.28)',
-      spec: 'rgba(255, 232, 194, 0.44)',
-      joint: 'rgba(84, 40, 12, 0.34)',
-      peg: '#EBB880',
-      stroke: '#43240F',
-      shadow: 'rgba(48, 38, 12, 0.32)'
+      topHi: '#E1A260', topMid: '#C98240', topLo: '#AE662B',
+      sideTop: '#965320', sideBot: '#783E15',
+      grain: 'rgba(96, 48, 14, 0.24)',
+      spec: 'rgba(255, 234, 198, 0.38)',
+      joint: 'rgba(88, 44, 14, 0.28)',
+      jointShade: 'rgba(78, 36, 10, 0.17)',
+      peg: '#D89A5C',
+      stroke: '#5C3418',
+      innerStroke: 'rgba(92, 52, 24, 0.62)',
+      shadow: 'rgba(52, 40, 12, 0.26)'
     },
     night: {
-      topHi: '#B0845D', topMid: '#936846', topLo: '#785032',
-      sideTop: '#603D23', sideBot: '#492C17',
-      grain: 'rgba(48, 25, 10, 0.34)',
-      spec: 'rgba(232, 226, 206, 0.26)',
-      joint: 'rgba(44, 22, 8, 0.38)',
-      peg: '#C49A74',
-      stroke: '#331D0E',
-      shadow: 'rgba(10, 26, 20, 0.42)'
+      topHi: '#AE8662', topMid: '#936B4B', topLo: '#7A5437',
+      sideTop: '#644229', sideBot: '#4E311D',
+      grain: 'rgba(52, 28, 12, 0.28)',
+      spec: 'rgba(232, 226, 208, 0.22)',
+      joint: 'rgba(48, 26, 10, 0.32)',
+      jointShade: 'rgba(38, 20, 8, 0.18)',
+      peg: '#A8815E',
+      stroke: '#402615',
+      innerStroke: 'rgba(64, 38, 21, 0.64)',
+      shadow: 'rgba(10, 26, 20, 0.34)'
     }
   };
 
@@ -153,10 +161,10 @@
   }
 
   function getStarPipSVG(filled) {
-    return `<svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+    return `<svg width="13.5" height="13.5" viewBox="0 0 20 20" fill="none">
       <path d="M10 1.8 L12.5 6.9 L18.2 7.7 L14.1 11.7 L15 17.3 L10 14.6 L5 17.3 L5.9 11.7 L1.8 7.7 L7.5 6.9 Z"
-        fill="${filled ? '#FFDC48' : 'rgba(255,253,245,0.45)'}" stroke="#4A2B13" stroke-width="1.6" stroke-linejoin="round"/>
-      ${filled ? '<path d="M10 4.2 L11.2 7.2 L14.2 7.8" stroke="#FFFDF5" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>' : ''}
+        fill="${filled ? '#FFDA44' : 'rgba(218,196,158,0.28)'}" stroke="${filled ? '#7A4C1E' : 'rgba(108,70,36,0.48)'}" stroke-width="1.3" stroke-linejoin="round"/>
+      ${filled ? '<path d="M10 4.3 L11.2 7.2 L14.1 7.8" stroke="#FFFDF5" stroke-width="1.1" stroke-linecap="round" opacity="0.78"/>' : ''}
     </svg>`;
   }
 
@@ -189,19 +197,19 @@
     return 'day';
   }
 
-  /* ==================== 2.5D NATURAL WOOD PLANK BOARD + CELL HIGHLIGHTS ==================== */
+  /* ==================== 2.5D PAINTERLY GHIBLI WOOD PLANK BOARD + CELL HIGHLIGHTS ==================== */
   function renderPerspBoardSVG(svg, PERSP, projectUV, board, activeSize, fromIdx, hoverCell, canPlaceOnCell) {
     if (!svg) return;
     const pal = BOARD_WOOD_PALETTES[detectActiveTheme()] || BOARD_WOOD_PALETTES.day;
 
     const uCols = [PERSP.uStops[1], PERSP.uStops[2]];
-    const du = 0.024;
-    const vStart = 0.018, vEnd = 0.986;
+    const du = 0.0225;
+    const vStart = 0.020, vEnd = 0.984;
     const hBars = [
-      { vt: 0.278, vb: 0.332, bev: 6.5 },
-      { vt: 0.606, vb: 0.664, bev: 7.5 }
+      { vt: 0.280, vb: 0.330, bev: 5.8 },
+      { vt: 0.608, vb: 0.662, bev: 6.8 }
     ];
-    const uStart = 0.014, uEnd = 0.986;
+    const uStart = 0.016, uEnd = 0.984;
 
     let out = `<defs>
       <linearGradient id="pWoodTopH" x1="0" y1="0" x2="0" y2="1">
@@ -218,89 +226,88 @@
         <stop offset="0%" stop-color="${pal.sideTop}"/>
         <stop offset="100%" stop-color="${pal.sideBot}"/>
       </linearGradient>
-      <filter id="pBoardSoftShadow" x="-10%" y="-10%" width="120%" height="125%">
-        <feGaussianBlur stdDeviation="2.6"/>
+      <filter id="pBoardSoftShadow" x="-12%" y="-12%" width="124%" height="128%">
+        <feGaussianBlur stdDeviation="3.4"/>
       </filter>
     </defs>`;
 
-    /* 1. Soft meadow ground shadows beneath all 4 planks */
+    /* 1. Soft sunlit meadow ground cast shadows beneath all 4 planks */
     out += `<g filter="url(#pBoardSoftShadow)" fill="${pal.shadow}">`;
     uCols.forEach(function (uc) {
-      const s0 = offsetPt(projectUV(uc - du - 0.005, vStart), 0, 7);
-      const s1 = offsetPt(projectUV(uc + du + 0.005, vStart), 0, 7);
-      const s2 = offsetPt(projectUV(uc + du + 0.007, vEnd), 0, 11);
-      const s3 = offsetPt(projectUV(uc - du - 0.007, vEnd), 0, 11);
+      const s0 = offsetPt(projectUV(uc - du - 0.004, vStart), 0, 6);
+      const s1 = offsetPt(projectUV(uc + du + 0.004, vStart), 0, 6);
+      const s2 = offsetPt(projectUV(uc + du + 0.006, vEnd), 0, 10);
+      const s3 = offsetPt(projectUV(uc - du - 0.006, vEnd), 0, 10);
       out += `<polygon points="${quadPoints(s0, s1, s2, s3)}"/>`;
     });
     hBars.forEach(function (hb) {
-      const s0 = offsetPt(projectUV(uStart, hb.vt), 0, hb.bev + 3);
-      const s1 = offsetPt(projectUV(uEnd, hb.vt), 0, hb.bev + 3);
-      const s2 = offsetPt(projectUV(uEnd, hb.vb), 0, hb.bev + 5.5);
-      const s3 = offsetPt(projectUV(uStart, hb.vb), 0, hb.bev + 5.5);
+      const s0 = offsetPt(projectUV(uStart, hb.vt), 0, hb.bev + 2.5);
+      const s1 = offsetPt(projectUV(uEnd, hb.vt), 0, hb.bev + 2.5);
+      const s2 = offsetPt(projectUV(uEnd, hb.vb), 0, hb.bev + 5.2);
+      const s3 = offsetPt(projectUV(uStart, hb.vb), 0, hb.bev + 5.2);
       out += `<polygon points="${quadPoints(s0, s1, s2, s3)}"/>`;
     });
     out += `</g>`;
 
-    /* 2. Interactive cell placement highlights (under planks or neatly inside cells) */
+    /* 2. Interactive cell placement highlights */
     if (activeSize > 0) {
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
           const idx = r * 3 + c;
           if (!canPlaceOnCell(activeSize, idx, fromIdx)) continue;
-          const uPadL = c === 0 ? 0.025 : 0.042;
-          const uPadR = c === 2 ? 0.025 : 0.042;
-          const vPadT = r === 0 ? 0.025 : 0.056;
-          const vPadB = r === 2 ? 0.025 : 0.044;
+          const uPadL = c === 0 ? 0.025 : 0.040;
+          const uPadR = c === 2 ? 0.025 : 0.040;
+          const vPadT = r === 0 ? 0.025 : 0.054;
+          const vPadB = r === 2 ? 0.025 : 0.042;
           const u0 = PERSP.uStops[c] + uPadL, u1 = PERSP.uStops[c + 1] - uPadR;
           const v0 = PERSP.vStops[r] + vPadT, v1 = PERSP.vStops[r + 1] - vPadB;
           const q0 = projectUV(u0, v0), q1 = projectUV(u1, v0), q2 = projectUV(u1, v1), q3 = projectUV(u0, v1);
           const isHover = hoverCell === idx;
           const isGobble = board[idx].length > 0;
           const fill = isHover
-            ? (isGobble ? 'rgba(255, 168, 62, 0.52)' : 'rgba(136, 236, 118, 0.52)')
-            : (isGobble ? 'rgba(255, 176, 76, 0.24)' : 'rgba(176, 246, 142, 0.24)');
+            ? (isGobble ? 'rgba(255, 168, 62, 0.48)' : 'rgba(136, 236, 118, 0.48)')
+            : (isGobble ? 'rgba(255, 176, 76, 0.22)' : 'rgba(176, 246, 142, 0.22)');
           const stroke = isHover
-            ? (isGobble ? 'rgba(220, 96, 20, 0.94)' : 'rgba(42, 152, 40, 0.94)')
-            : (isGobble ? 'rgba(224, 114, 30, 0.58)' : 'rgba(58, 162, 52, 0.54)');
-          const sw = isHover ? 3.0 : 1.8;
+            ? (isGobble ? 'rgba(216, 98, 22, 0.85)' : 'rgba(46, 152, 42, 0.85)')
+            : (isGobble ? 'rgba(218, 114, 32, 0.45)' : 'rgba(58, 158, 52, 0.42)');
+          const sw = isHover ? 2.2 : 1.3;
           out += `<polygon points="${quadPoints(q0, q1, q2, q3)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
         }
       }
     }
 
-    /* 3. Vertical wooden planks (3D front end-cap + outer side depth + top face + grain) */
+    /* 3. Vertical wooden planks — delicate Ghibli ink lines (1.25px outer, 0.95px bevel) */
     uCols.forEach(function (uc, ci) {
       const p0 = projectUV(uc - du, vStart);
       const p1 = projectUV(uc + du, vStart);
       const p2 = projectUV(uc + du, vEnd);
       const p3 = projectUV(uc - du, vEnd);
-      const capDepth = 7.2;
+      const capDepth = 6.4;
       const b2 = offsetPt(p2, 0, capDepth);
       const b3 = offsetPt(p3, 0, capDepth);
 
-      // Subtle inner-facing 3D side wall meeting the front end-cap seamlessly
+      // Subtle inner-facing 3D side wall
       const sTop = ci === 0 ? p1 : p0;
-      const sBot = ci === 0 ? p2 : p3;
       const sCap = ci === 0 ? b2 : b3;
-      const sideDx = ci === 0 ? 2.8 : -2.8;
-      out += `<polygon points="${quadPoints(sTop, offsetPt(sTop, sideDx, 4.2), offsetPt(sCap, sideDx, -0.4), sCap)}" fill="${pal.sideBot}" stroke="${pal.stroke}" stroke-width="1.7" stroke-linejoin="round"/>`;
+      const sideDx = ci === 0 ? 2.4 : -2.4;
+      out += `<polygon points="${quadPoints(sTop, offsetPt(sTop, sideDx, 3.8), offsetPt(sCap, sideDx, -0.4), sCap)}" fill="${pal.sideBot}" stroke="${pal.innerStroke}" stroke-width="1.05" stroke-linejoin="round"/>`;
 
       // Front end bevel cap
-      out += `<polygon points="${quadPoints(p3, p2, b2, b3)}" fill="url(#pWoodSide)" stroke="${pal.stroke}" stroke-width="2.1" stroke-linejoin="round"/>`;
+      out += `<polygon points="${quadPoints(p3, p2, b2, b3)}" fill="url(#pWoodSide)" stroke="${pal.stroke}" stroke-width="1.25" stroke-opacity="0.88" stroke-linejoin="round"/>`;
 
       // Top wooden plank surface
-      out += `<polygon points="${quadPoints(p0, p1, p2, p3)}" fill="url(#pWoodTopV)" stroke="${pal.stroke}" stroke-width="2.1" stroke-linejoin="round"/>`;
+      out += `<polygon points="${quadPoints(p0, p1, p2, p3)}" fill="url(#pWoodTopV)" stroke="${pal.stroke}" stroke-width="1.25" stroke-opacity="0.88" stroke-linejoin="round"/>`;
 
-      // Subtle vertical wood grain & left specular highlight
-      const gA0 = projectUV(uc - du * 0.25, vStart + 0.03), gA1 = projectUV(uc - du * 0.15, vEnd - 0.04);
-      const gB0 = projectUV(uc + du * 0.35, vStart + 0.08), gB1 = projectUV(uc + du * 0.28, vEnd - 0.07);
-      const sp0 = projectUV(uc - du * 0.62, vStart + 0.025), sp1 = projectUV(uc - du * 0.62, vEnd - 0.025);
-      out += `<line x1="${gA0.x.toFixed(1)}" y1="${gA0.y.toFixed(1)}" x2="${gA1.x.toFixed(1)}" y2="${gA1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.4" stroke-linecap="round"/>`;
-      out += `<line x1="${gB0.x.toFixed(1)}" y1="${gB0.y.toFixed(1)}" x2="${gB1.x.toFixed(1)}" y2="${gB1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.2" stroke-linecap="round"/>`;
-      out += `<line x1="${sp0.x.toFixed(1)}" y1="${sp0.y.toFixed(1)}" x2="${sp1.x.toFixed(1)}" y2="${sp1.y.toFixed(1)}" stroke="${pal.spec}" stroke-width="1.7" stroke-linecap="round"/>`;
+      // Painterly vertical wood grain & sunlit edge highlight
+      const gA0 = projectUV(uc - du * 0.22, vStart + 0.03), gA1 = projectUV(uc - du * 0.14, vEnd - 0.04);
+      const gB0 = projectUV(uc + du * 0.34, vStart + 0.09), gB1 = projectUV(uc + du * 0.26, vEnd - 0.07);
+      const sp0 = projectUV(uc - du * 0.64, vStart + 0.022), sp1 = projectUV(uc - du * 0.64, vEnd - 0.022);
+      out += `<line x1="${gA0.x.toFixed(1)}" y1="${gA0.y.toFixed(1)}" x2="${gA1.x.toFixed(1)}" y2="${gA1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.15" stroke-linecap="round"/>`;
+      out += `<line x1="${gB0.x.toFixed(1)}" y1="${gB0.y.toFixed(1)}" x2="${gB1.x.toFixed(1)}" y2="${gB1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.0" stroke-linecap="round"/>`;
+      out += `<line x1="${sp0.x.toFixed(1)}" y1="${sp0.y.toFixed(1)}" x2="${sp1.x.toFixed(1)}" y2="${sp1.y.toFixed(1)}" stroke="${pal.spec}" stroke-width="1.45" stroke-linecap="round"/>`;
     });
 
-    /* 4. Horizontal wooden planks (3D front bevel + top face + grain + clean lap-joint intersections) */
+    /* 4. Horizontal wooden planks — delicate Ghibli ink lines + painterly soft lap-joint shading */
     hBars.forEach(function (hb) {
       const p0 = projectUV(uStart, hb.vt);
       const p1 = projectUV(uEnd, hb.vt);
@@ -309,32 +316,40 @@
       const b2 = offsetPt(p2, 0, hb.bev);
       const b3 = offsetPt(p3, 0, hb.bev);
 
+      // Soft contact shadow cast onto vertical planks just below horizontal plank
+      uCols.forEach(function (uc) {
+        const c0 = offsetPt(projectUV(uc - du, hb.vb), 0, hb.bev);
+        const c1 = offsetPt(projectUV(uc + du, hb.vb), 0, hb.bev);
+        const c2 = offsetPt(projectUV(uc + du, hb.vb + 0.018), 0, hb.bev);
+        const c3 = offsetPt(projectUV(uc - du, hb.vb + 0.018), 0, hb.bev);
+        out += `<polygon points="${quadPoints(c0, c1, c2, c3)}" fill="${pal.jointShade}"/>`;
+      });
+
       // 3D front face bevel
-      out += `<polygon points="${quadPoints(p3, p2, b2, b3)}" fill="url(#pWoodSide)" stroke="${pal.stroke}" stroke-width="2.1" stroke-linejoin="round"/>`;
-      // Subtle bevel edge highlight on front face
-      out += `<line x1="${(p3.x + 8).toFixed(1)}" y1="${(p3.y + 2.2).toFixed(1)}" x2="${(p2.x - 8).toFixed(1)}" y2="${(p2.y + 2.2).toFixed(1)}" stroke="${pal.grain}" stroke-width="1.2" stroke-linecap="round"/>`;
+      out += `<polygon points="${quadPoints(p3, p2, b2, b3)}" fill="url(#pWoodSide)" stroke="${pal.stroke}" stroke-width="1.25" stroke-opacity="0.88" stroke-linejoin="round"/>`;
+      out += `<line x1="${(p3.x + 8).toFixed(1)}" y1="${(p3.y + 2.1).toFixed(1)}" x2="${(p2.x - 8).toFixed(1)}" y2="${(p2.y + 2.1).toFixed(1)}" stroke="${pal.grain}" stroke-width="1.0" stroke-linecap="round"/>`;
 
       // Top face
-      out += `<polygon points="${quadPoints(p0, p1, p2, p3)}" fill="url(#pWoodTopH)" stroke="${pal.stroke}" stroke-width="2.1" stroke-linejoin="round"/>`;
+      out += `<polygon points="${quadPoints(p0, p1, p2, p3)}" fill="url(#pWoodTopH)" stroke="${pal.stroke}" stroke-width="1.25" stroke-opacity="0.88" stroke-linejoin="round"/>`;
 
-      // Wood grain lines & crisp top specular highlight
+      // Gentle wood grain & soft top specular highlight
       const vMid = (hb.vt + hb.vb) * 0.5;
-      const sp0 = projectUV(uStart + 0.025, hb.vt + (hb.vb - hb.vt) * 0.22);
-      const sp1 = projectUV(uEnd - 0.025, hb.vt + (hb.vb - hb.vt) * 0.22);
+      const sp0 = projectUV(uStart + 0.022, hb.vt + (hb.vb - hb.vt) * 0.22);
+      const sp1 = projectUV(uEnd - 0.022, hb.vt + (hb.vb - hb.vt) * 0.22);
       const g0 = projectUV(uStart + 0.04, vMid + 0.004);
       const g1 = projectUV(uEnd - 0.06, vMid + 0.002);
-      out += `<line x1="${sp0.x.toFixed(1)}" y1="${sp0.y.toFixed(1)}" x2="${sp1.x.toFixed(1)}" y2="${sp1.y.toFixed(1)}" stroke="${pal.spec}" stroke-width="1.9" stroke-linecap="round"/>`;
-      out += `<line x1="${g0.x.toFixed(1)}" y1="${g0.y.toFixed(1)}" x2="${g1.x.toFixed(1)}" y2="${g1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.4" stroke-linecap="round"/>`;
+      out += `<line x1="${sp0.x.toFixed(1)}" y1="${sp0.y.toFixed(1)}" x2="${sp1.x.toFixed(1)}" y2="${sp1.y.toFixed(1)}" stroke="${pal.spec}" stroke-width="1.5" stroke-linecap="round"/>`;
+      out += `<line x1="${g0.x.toFixed(1)}" y1="${g0.y.toFixed(1)}" x2="${g1.x.toFixed(1)}" y2="${g1.y.toFixed(1)}" stroke="${pal.grain}" stroke-width="1.15" stroke-linecap="round"/>`;
 
-      // Clean artisanal lap-joint seam & wooden dowel pin at each intersection
+      // Subtle hand-painted lap-joint seam (no harsh dark circles)
       uCols.forEach(function (uc) {
         const j0 = projectUV(uc - du, hb.vt);
         const j1 = projectUV(uc + du, hb.vt);
         const j2 = projectUV(uc + du, hb.vb);
         const j3 = projectUV(uc - du, hb.vb);
         const jc = projectUV(uc, vMid);
-        out += `<polygon points="${quadPoints(j0, j1, j2, j3)}" fill="none" stroke="${pal.joint}" stroke-width="1.3" stroke-linejoin="round"/>`;
-        out += `<ellipse cx="${jc.x.toFixed(1)}" cy="${jc.y.toFixed(1)}" rx="2.6" ry="1.8" fill="${pal.peg}" stroke="${pal.stroke}" stroke-width="1.15" opacity="0.9"/>`;
+        out += `<polygon points="${quadPoints(j0, j1, j2, j3)}" fill="${pal.jointShade}" stroke="${pal.joint}" stroke-width="0.95" stroke-linejoin="round"/>`;
+        out += `<ellipse cx="${jc.x.toFixed(1)}" cy="${jc.y.toFixed(1)}" rx="2.0" ry="1.35" fill="${pal.peg}" stroke="${pal.joint}" stroke-width="0.8" opacity="0.62"/>`;
       });
     });
 
