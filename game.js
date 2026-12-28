@@ -123,13 +123,36 @@
       /* ==================== CALIBRATED 2.5D PERSPECTIVE GEOMETRY ==================== */
       const PERSP = {
         vbW: 400, vbH: 320,
-        topL: 52, topR: 348, topY: 16,
+        topL: 58, topR: 342, topY: 18,
         botL: 16, botR: 384, botY: 300,
-        uStops: [0, 0.34, 0.66, 1],
-        vStops: [0, 0.30, 0.615, 1],
-        rowScale: [0.88, 1.00, 1.12],
-        footRel: 0.78,
-        baseWPct: { 1: 12.6, 2: 16.8, 3: 21.6 }
+        uStops: [0, 1 / 3, 2 / 3, 1],
+        vStops: [0, 0.305, 0.635, 1],
+        rowScale: [0.89, 1.00, 1.11],
+        footRels: [0.71, 0.74, 0.75],
+        baseWPct: { 1: 11.4, 2: 15.8, 3: 20.8 }
+      };
+
+      function projectUV(u, v) {
+        const y = PERSP.topY + (PERSP.botY - PERSP.topY) * v;
+        const leftX = PERSP.topL + (PERSP.botL - PERSP.topL) * v;
+        const rightX = PERSP.topR + (PERSP.botR - PERSP.topR) * v;
+        return { x: leftX + (rightX - leftX) * u, y: y };
+      }
+
+      const PERSP_ANCHORS = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const uMid = (PERSP.uStops[c] + PERSP.uStops[c + 1]) * 0.5;
+          const vFoot = PERSP.vStops[r] + (PERSP.vStops[r + 1] - PERSP.vStops[r]) * PERSP.footRels[r];
+          const pt = projectUV(uMid, vFoot);
+          PERSP_ANCHORS.push({
+            idx: r * 3 + c, row: r, col: c,
+            x: pt.x, y: pt.y,
+            xPct: (pt.x / PERSP.vbW) * 100,
+            yPct: (pt.y / PERSP.vbH) * 100,
+            scale: PERSP.rowScale[r]
+          });
+        }
       };
 
       function projectUV(u, v) {
@@ -495,6 +518,7 @@
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[resolved] || '#68B8E0');
         updateHeaderIcons();
+        if (state.screen === 'game' && isUsingPerspective()) renderPerspBoardSVG();
         if (!forceParticles && !themeChanged) return;
         const container = document.getElementById('ambientParticles');
         container.innerHTML = '';
@@ -638,6 +662,7 @@
         document.body.classList.toggle('view-flat', isFlat);
         document.body.classList.toggle('view-game', isGame);
         document.body.classList.toggle('view-lobby', !isGame);
+        document.body.classList.toggle('mode-local', isGame && state.mode === 'local');
       }
 
       function isGrandChampion() {
@@ -1018,8 +1043,9 @@
           y = rect.top + (a.yPct / 100) * rect.height - 34;
         } else {
           const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
-          x = rect.left + rect.width * (0.061 + (c + 0.5) * 0.292);
-          y = rect.top + rect.height * (0.061 + (r + 0.5) * 0.292);
+          const flatCenters = [58 / 360, 180 / 360, 302 / 360];
+          x = rect.left + rect.width * flatCenters[c];
+          y = rect.top + rect.height * flatCenters[r] - 22;
         }
         const div = document.createElement('div');
         div.className = 'fx-float-text font-title text-xl px-2.5 py-0.5 rounded-full bg-[#FFFDF7] border-2 border-[#4A3728] shadow';
@@ -1086,20 +1112,20 @@
             else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
 
             const wPct = PERSP.baseWPct[top.size] * a.scale;
-            const hPct = wPct * 1.18 * (400 / 320);
+            const hPct = wPct * 1.15 * (400 / 320);
             const prof = state.profiles[top.owner];
 
             // Ground Contact Shadow (stays on grass when piece lifts)
-            const shW = wPct * 0.70;
-            const shH = shW * 0.36 * (400 / 320);
+            const shW = wPct * 0.72;
+            const shH = shW * 0.34 * (400 / 320);
             const shadowEl = document.createElement('div');
             shadowEl.style.position = 'absolute';
             shadowEl.style.left = a.xPct + '%';
-            shadowEl.style.top = (a.yPct + 0.4) + '%';
+            shadowEl.style.top = (a.yPct - 0.2) + '%';
             shadowEl.style.width = shW + '%';
             shadowEl.style.height = shH + '%';
             shadowEl.style.borderRadius = '50%';
-            shadowEl.style.background = 'radial-gradient(ellipse at center, rgba(34, 62, 24, 0.44) 0%, rgba(34, 62, 24, 0.20) 56%, rgba(34, 62, 24, 0) 76%)';
+            shadowEl.style.background = 'radial-gradient(ellipse at center, rgba(28, 56, 20, 0.42) 0%, rgba(28, 56, 20, 0.18) 56%, rgba(28, 56, 20, 0) 76%)';
             shadowEl.style.transform = isSelected ? 'translate(-50%, -50%) scale(0.84)' : 'translate(-50%, -50%)';
             shadowEl.style.opacity = isBeingDragged ? '0.2' : (isSelected ? '0.52' : '1');
             shadowEl.style.zIndex = String(8 + a.row * 10);
@@ -1107,13 +1133,26 @@
             shadowEl.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
             layer.appendChild(shadowEl);
 
+            // Golden Ground Halo strictly BEHIND winning character (zIndex 9 < piece zIndex 10)
+            if (isWinCell) {
+              const haloEl = document.createElement('div');
+              haloEl.className = 'win-ground-halo';
+              haloEl.style.left = a.xPct + '%';
+              haloEl.style.top = (a.yPct - 0.5) + '%';
+              haloEl.style.width = (wPct * 1.06) + '%';
+              haloEl.style.height = (wPct * 0.42 * (400 / 320)) + '%';
+              haloEl.style.zIndex = String(9 + a.row * 10);
+              haloEl.style.animationDelay = (winPos * 0.09).toFixed(2) + 's';
+              layer.appendChild(haloEl);
+            }
+
             const el = document.createElement('div');
             el.style.position = 'absolute';
             el.style.left = a.xPct + '%';
             el.style.top = a.yPct + '%';
             el.style.width = wPct + '%';
             el.style.height = hPct + '%';
-            el.style.transform = 'translate(-50%, -96.4%)' + (isSelected ? ' translateY(-10%) scale(1.06)' : '');
+            el.style.transform = 'translate(-50%, -98%)' + (isSelected ? ' translateY(-10%) scale(1.06)' : '');
             el.style.zIndex = String(10 + a.row * 10);
             el.style.opacity = isBeingDragged ? '0.25' : '1';
             el.style.pointerEvents = 'none';
@@ -1150,7 +1189,10 @@
             if (activeSize > 0 && canPlaceOnCell(activeSize, idx, fromIdx)) {
               const isGob = state.board[idx].length > 0;
               if (drag.active && drag.hoverCell === idx) cell.classList.add(isGob ? 'cell-highlight-gobble' : 'cell-highlight-empty');
-              else cell.style.background = isGob ? 'rgba(247,166,76,0.22)' : 'rgba(130,214,118,0.2)';
+              else {
+                cell.style.background = isGob ? 'rgba(247,166,76,0.22)' : 'rgba(130,214,118,0.20)';
+                cell.style.borderRadius = '12px';
+              }
             }
 
             const st = state.board[idx];
@@ -1169,16 +1211,37 @@
               else if (isScared) expr = 'scared';
               else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
 
-              const pct = top.size === 3 ? 80 : top.size === 2 ? 64 : 48;
+              const pct = top.size === 3 ? 76 : top.size === 2 ? 60 : 45;
               const prof = state.profiles[top.owner];
+
+              // Ground contact shadow centered neatly in the grass cell
+              const shEl = document.createElement('div');
+              shEl.className = 'flat-piece-shadow';
+              shEl.style.width = (pct * 0.72) + '%';
+              shEl.style.height = (pct * 0.22) + '%';
+              shEl.style.opacity = isBeingDragged ? '0.2' : (isSelected ? '0.52' : '1');
+              cell.appendChild(shEl);
+
+              // Winning golden ground halo strictly BEHIND character (zIndex 1 < piece zIndex 2)
+              if (isWinCell) {
+                const haloEl = document.createElement('div');
+                haloEl.className = 'win-ground-halo';
+                haloEl.style.width = (pct * 1.02) + '%';
+                haloEl.style.height = (pct * 0.34) + '%';
+                haloEl.style.animationDelay = (winPos * 0.09).toFixed(2) + 's';
+                cell.appendChild(haloEl);
+              }
+
               const wrap = document.createElement('div');
               wrap.style.width = pct + '%';
               wrap.style.height = pct + '%';
               wrap.style.position = 'relative';
+              wrap.style.zIndex = '2';
               wrap.style.opacity = isBeingDragged ? '0.25' : '1';
-              wrap.style.transform = isSelected ? 'translateY(-6px) scale(1.07)' : '';
-              wrap.style.filter = 'drop-shadow(0 4px 3px rgba(40,30,20,0.25))';
+              wrap.style.transform = isSelected ? 'translateY(-8%) scale(1.07)' : 'translateY(-3%)';
+              wrap.style.filter = 'drop-shadow(0 2px 2px rgba(34,26,16,0.18))';
               wrap.style.pointerEvents = 'none';
+              wrap.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
 
               let fxCls = '';
               if (isWinCell) fxCls = 'piece-win-cheer';
@@ -1187,7 +1250,7 @@
               else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) fxCls = 'piece-uncover-pop';
 
               const buriedDots = (!state.rules.fogMemory && st.length > 1)
-                ? `<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);display:flex;gap:3px;">${Array(st.length - 1).fill('<span style="width:5px;height:5px;border-radius:50%;background:#4A3728;opacity:0.65;"></span>').join('')}</div>`
+                ? `<div style="position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);display:flex;gap:3px;">${Array(st.length - 1).fill('<span style="width:5px;height:5px;border-radius:50%;background:#4A3728;opacity:0.65;"></span>').join('')}</div>`
                 : '';
 
               const cheerDelay = isWinCell ? ` style="animation-delay:${(winPos * 0.09).toFixed(2)}s;"` : '';
@@ -1205,6 +1268,21 @@
         const list = state.reserves[player];
         const prof = state.profiles[player];
         const canInteract = isMyTurnInteractive() && state.turn === player && !state.lockedTouchPiece;
+        const isBottom = containerId === 'bottomReserveRow';
+        const vw = Math.min(window.innerWidth || 390, 440);
+
+        let sizeMap;
+        let fitScale = 1;
+        if (state.mode === 'local') {
+          sizeMap = { 3: 54, 2: 44, 1: 35 };
+          fitScale = Math.min(1, (vw - 38) / 332);
+        } else if (isBottom) {
+          sizeMap = { 3: 60, 2: 49, 1: 39 };
+          fitScale = Math.min(1, (vw - 36) / 362);
+        } else {
+          sizeMap = { 3: 44, 2: 36, 1: 28 };
+          fitScale = Math.min(1, (vw - 44) / 280);
+        }
 
         list.forEach(function (sz, idx) {
           const slot = document.createElement('div');
@@ -1212,7 +1290,7 @@
           const isDragged = drag.active && drag.source === 'reserve' && drag.player === player && drag.index === idx;
 
           slot.className = 'reserve-slot' + (isSelected ? ' selected' : '') + (!canInteract ? ' disabled' : '');
-          const w = sz === 3 ? 48 : sz === 2 ? 39 : 31;
+          const w = Math.round((sizeMap[sz] || 36) * fitScale);
           const h = Math.round(w * 1.12);
           slot.style.width = w + 'px';
           slot.style.height = h + 'px';
@@ -1269,13 +1347,30 @@
 
         const topPill = document.getElementById('topTurnPill');
         const botPill = document.getElementById('bottomTurnPill');
-        if (state.turn === topP && !state.winner) {
-          topPill.textContent = state.aiBusy ? '고민 중...' : '✦ 내 차례 ✦';
-          topPill.className = 'turn-ribbon-active';
+        if (state.winner) {
+          if (state.winner === topP) {
+            topPill.textContent = '승리!';
+            topPill.className = 'turn-ribbon-win';
+            botPill.textContent = '종료';
+            botPill.className = 'turn-ribbon-wait';
+          } else if (state.winner === botP) {
+            botPill.textContent = '승리!';
+            botPill.className = 'turn-ribbon-win';
+            topPill.textContent = '종료';
+            topPill.className = 'turn-ribbon-wait';
+          } else {
+            topPill.textContent = '무승부';
+            topPill.className = 'turn-ribbon-wait';
+            botPill.textContent = '무승부';
+            botPill.className = 'turn-ribbon-wait';
+          }
+        } else if (state.turn === topP) {
+          topPill.textContent = state.aiBusy ? '고민 중...' : '내 차례';
+          topPill.className = state.aiBusy ? 'turn-ribbon-thinking' : 'turn-ribbon-active';
           botPill.textContent = '대기 중';
           botPill.className = 'turn-ribbon-wait';
-        } else if (!state.winner) {
-          botPill.textContent = '✦ 내 차례 ✦';
+        } else {
+          botPill.textContent = '내 차례';
           botPill.className = 'turn-ribbon-active';
           topPill.textContent = '대기 중';
           topPill.className = 'turn-ribbon-wait';
