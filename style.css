@@ -1281,6 +1281,8 @@ body.view-game.view-flat.theme-night   #meadowBg { background-image: url('./asse
   width: 96.6667%;
   height: 96.6667%;
   gap: 5.1724%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 
 /* 4. Hand-Painted Wooden Top Bar, Bottom Bar & Reserve Benches */
@@ -1313,50 +1315,7 @@ body.theme-night   .wood-bottombar { background-image: url('./assets/stages/wood
 body.theme-sunset .reserve-bench-plank { background-image: url('./assets/stages/bench_sunset.webp') !important; }
 body.theme-night  .reserve-bench-plank { background-image: url('./assets/stages/bench_night.webp') !important; }
 
-/* 5. Hand-Painted UI Skin Assets (Buttons, Ribbons, Plaques, Icon Circles, Close X) */
-.wood-banner {
-  background-image: url('./assets/ui/wood_banner.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 10px 30px 14px 30px !important;
-  filter: drop-shadow(0 4px 3px rgba(56, 30, 12, 0.36));
-}
-.wood-banner::before,
-.wood-banner::after {
-  display: none !important;
-}
 
-
-
-
-
-.pill-parchment {
-  background-image: url('./assets/ui/parchment_btn.webp') !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 6px 13px !important;
-  filter: drop-shadow(0 2.5px 2px rgba(48, 26, 10, 0.34));
-}
-.pill-parchment:active {
-  transform: translateY(2px);
-  filter: drop-shadow(0 1px 1px rgba(48, 26, 10, 0.34));
-}
-
-
-
-/* Hand-painted Wooden Framed Parchment Modal (9-slice border-image for crisp corners at any height!) */
-.parchment-modal {
-  border: 14px solid transparent !important;
-  border-image: url('./assets/ui/modal_frame.webp') 78 fill stretch !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 14px 24px rgba(32, 18, 6, 0.48));
-}
 
 
 /* ==========================================================================
@@ -1726,15 +1685,16 @@ body.mode-local #bottomReserveRow {
   box-shadow: 0 1.5px 3px rgba(42, 26, 12, 0.10);
 }
 
-/* 6. Flat Board Piece Alignment & Ground Contact Shadow */
+/* 6. Flat Board Piece Alignment & Ground Contact Shadow (Safari-safe zero-expansion cells) */
 .flat-cell {
+  min-width: 0;
+  min-height: 0;
   overflow: visible;
 }
 .flat-piece-shadow {
   position: absolute;
   left: 50%;
-  bottom: 11%;
-  transform: translateX(-50%);
+  transform: translate(-50%, 50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(24, 52, 18, 0.36) 0%, rgba(24, 52, 18, 0.15) 56%, rgba(24, 52, 18, 0) 76%);
   pointer-events: none;
@@ -1758,7 +1718,6 @@ body.mode-local #bottomReserveRow {
 }
 .flat-cell .win-ground-halo {
   left: 50%;
-  bottom: 11%;
   top: auto;
   z-index: 1;
   animation: winFlatHaloPulse 1.05s ease-in-out infinite;

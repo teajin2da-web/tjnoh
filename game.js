@@ -1188,35 +1188,43 @@
               else if (isScared) expr = 'scared';
               else if (state.lastMoveFx && state.lastMoveFx.uncovered === idx) expr = 'dizzy';
 
-              const pct = top.size === 3 ? 76 : top.size === 2 ? 60 : 45;
+              const wPct = top.size === 3 ? 72 : top.size === 2 ? 57 : 43;
+              const hPct = top.size === 3 ? 76 : top.size === 2 ? 61 : 46;
+              const footBotPct = top.size === 3 ? 12 : top.size === 2 ? 17 : 23;
               const prof = state.profiles[top.owner];
 
-              // Ground contact shadow centered neatly in the grass cell
+              // Ground contact shadow glued directly beneath the character's actual feet
               const shEl = document.createElement('div');
               shEl.className = 'flat-piece-shadow';
-              shEl.style.width = (pct * 0.72) + '%';
-              shEl.style.height = (pct * 0.22) + '%';
+              shEl.style.bottom = (footBotPct - 1.5) + '%';
+              shEl.style.width = (wPct * 0.72) + '%';
+              shEl.style.height = (wPct * 0.22) + '%';
+              shEl.style.transform = isSelected ? 'translate(-50%, 50%) scale(0.84)' : 'translate(-50%, 50%)';
               shEl.style.opacity = isBeingDragged ? '0.2' : (isSelected ? '0.52' : '1');
               cell.appendChild(shEl);
 
-              // Winning golden ground halo strictly BEHIND character (zIndex 1 < piece zIndex 2)
+              // Winning golden ground halo strictly BEHIND character, centered on its feet
               if (isWinCell) {
                 const haloEl = document.createElement('div');
                 haloEl.className = 'win-ground-halo';
-                haloEl.style.width = (pct * 1.02) + '%';
-                haloEl.style.height = (pct * 0.34) + '%';
+                haloEl.style.bottom = (footBotPct - 1) + '%';
+                haloEl.style.width = (wPct * 1.04) + '%';
+                haloEl.style.height = (wPct * 0.34) + '%';
                 haloEl.style.animationDelay = (winPos * 0.09).toFixed(2) + 's';
                 cell.appendChild(haloEl);
               }
 
+              // Absolute positioning inside fixed-size grid cell prevents Safari row stretching
               const wrap = document.createElement('div');
-              wrap.style.width = pct + '%';
-              wrap.style.height = pct + '%';
-              wrap.style.position = 'relative';
+              wrap.style.position = 'absolute';
+              wrap.style.left = '50%';
+              wrap.style.bottom = footBotPct + '%';
+              wrap.style.width = wPct + '%';
+              wrap.style.height = hPct + '%';
               wrap.style.zIndex = '2';
               wrap.style.opacity = isBeingDragged ? '0.25' : '1';
-              wrap.style.transform = isSelected ? 'translateY(-8%) scale(1.07)' : 'translateY(-3%)';
-              wrap.style.filter = 'drop-shadow(0 2px 2px rgba(34,26,16,0.18))';
+              wrap.style.transform = isSelected ? 'translate(-50%, -8%) scale(1.06)' : 'translateX(-50%)';
+              wrap.style.filter = 'drop-shadow(0 1.5px 2px rgba(34,26,16,0.16))';
               wrap.style.pointerEvents = 'none';
               wrap.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
 
