@@ -2212,6 +2212,87 @@ body.view-game:not(.view-flat).theme-night .reserve-bench-plank {
   filter: brightness(0.78) saturate(0.84) hue-rotate(-6deg) drop-shadow(0 6px 8px rgba(6, 18, 18, 0.56));
 }
 
+
+/* ==================== V7.5 iOS PWA FULL-HEIGHT & MODAL TOP-BLUR CLEARANCE ==================== */
+:root {
+  --app-h: 100dvh;
+}
+
+html {
+  height: var(--app-h, 100dvh) !important;
+  min-height: 100lvh;
+  background: linear-gradient(
+    180deg,
+    var(--topbar-cap) 0px,
+    var(--topbar-cap) 140px,
+    var(--lobby-meadow-bot) 140px,
+    var(--lobby-meadow-bot) 100%
+  ) !important;
+}
+
+body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto !important;
+  height: var(--app-h, 100dvh) !important;
+  min-height: 100lvh;
+  background: transparent !important;
+}
+
+#meadowBg {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto !important;
+  height: var(--app-h, 100dvh) !important;
+  min-height: 100lvh;
+}
+
+body.view-game:not(.view-flat) #meadowBg {
+  top: calc(var(--safe-top) + 36px) !important;
+  height: calc(var(--app-h, 100dvh) - var(--safe-top) - 36px) !important;
+  min-height: calc(100lvh - var(--safe-top) - 36px);
+}
+
+.screen-layer {
+  top: var(--vv-top, 0px);
+  left: 0;
+  right: 0;
+  bottom: auto !important;
+  height: var(--app-h, 100dvh) !important;
+  min-height: 100lvh;
+}
+
+/* Modal backdrop: full height (no bottom gap) + clear iOS status-bar blur at top */
+.modal-backdrop {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: var(--app-h, 100dvh) !important;
+  min-height: 100lvh;
+  padding: calc(var(--safe-top) + 44px) 12px calc(var(--safe-bot) + 16px) 12px !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.cartoon-modal {
+  margin-top: 0 !important;
+  max-height: calc(var(--app-h, 100dvh) - var(--safe-top) - var(--safe-bot) - 62px) !important;
+}
+
+.cartoon-modal-paper {
+  max-height: 100% !important;
+  padding: 25px 13px 12px 13px !important;
+}
+
+.result-modal-card {
+  margin-top: 56px !important;
+  max-height: calc(var(--app-h, 100dvh) - var(--safe-top) - var(--safe-bot) - 82px);
+}
+
 </style>
 </head>
 <body class="theme-day">
@@ -2258,7 +2339,7 @@ body.view-game:not(.view-flat).theme-night .reserve-bench-plank {
   <main id="lobbyScreen" class="screen-layer">
     <header class="wood-topbar">
       <div class="wood-topbar-inner">
-        <div class="version-parchment">tjnoh_ver.20261231</div>
+        <div class="version-parchment">tjnoh_ver.20261231_v75</div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="btnLobbyTheme" type="button" title="초원 테마" class="wood-icon-btn"></button>
           <button id="btnLobbyBgm" type="button" title="오르골 BGM" class="wood-icon-btn"></button>
@@ -3573,6 +3654,18 @@ window.GOBBLET_ASSETS = {
             const vv = window.visualViewport;
             const vvTop = (vv && vv.offsetTop > 1 && vv.offsetTop < 160) ? Math.round(vv.offsetTop) : 0;
             root.style.setProperty('--vv-top', vvTop + 'px');
+
+            // iOS Standalone PWA(black-translucent) bottom ~57pt shortfall recovery
+            const vvH = (vv && vv.height) || window.innerHeight;
+            let fullH = Math.max(window.innerHeight, vvH);
+            if (portrait && isStandalone && isIOS) {
+              const physH = Math.max(window.screen.height || 0, window.screen.width || 0);
+              const gap = physH - fullH;
+              if (gap > 0 && gap <= 110) fullH = physH;
+            }
+            if (fullH > 200) {
+              root.style.setProperty('--app-h', Math.round(fullH) + 'px');
+            }
           }
         }
 
@@ -3719,7 +3812,7 @@ window.GOBBLET_ASSETS = {
             display: 'fullscreen',
             display_override: ['fullscreen', 'standalone'],
             orientation: 'portrait',
-            background_color: '#C77C3A',
+            background_color: '#6B9438',
             theme_color: '#C77C3A',
             icons: [
               { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any' },
@@ -3883,8 +3976,7 @@ window.GOBBLET_ASSETS = {
         const topColor = THEME_META_COLORS[resolved] || '#C77C3A';
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', topColor);
-        document.documentElement.style.backgroundColor = topColor;
-        document.body.style.backgroundColor = topColor;
+        document.documentElement.style.setProperty('--topbar-cap', topColor);
         updateHeaderIcons();
         if (state.screen === 'game' && isUsingPerspective()) renderPerspBoardSVG();
         if (!forceParticles && !themeChanged) return;
